@@ -1,0 +1,44 @@
+L=57.50 step=5.043e-03 frac=0.29 t=24
+it 0: PRIMAL eq 4.59e+01 mineig -2.99e-01 supp 2.23e-01 f1 2.47e-14 | cons A 0.00e+00 P 0.00e+00 S 0.00e+00 | |xp|=1.62e+00 |c|=2.04e+02 t=30
+it 5: PRIMAL eq 4.59e+01 mineig -5.44e-01 supp 1.65e-01 f1 1.79e-14 | cons A 1.98e+01 P 1.03e+00 S 1.02e+00 | |xp|=3.41e+00 |c|=2.26e+02 t=71
+it 10: PRIMAL eq 4.59e+01 mineig -1.61e+00 supp 1.13e-01 f1 1.81e-14 | cons A 1.33e+01 P 1.05e+00 S 1.04e+00 | |xp|=5.10e+00 |c|=2.34e+02 t=108
+it 15: PRIMAL eq 4.59e+01 mineig -2.78e+00 supp 1.17e-01 f1 1.78e-14 | cons A 1.18e+01 P 1.07e+00 S 1.05e+00 | |xp|=5.75e+00 |c|=2.29e+02 t=145
+it 20: PRIMAL eq 4.60e+01 mineig -3.86e+00 supp 1.52e-01 f1 1.82e-14 | cons A 1.07e+01 P 1.07e+00 S 1.06e+00 | |xp|=6.31e+00 |c|=2.44e+02 t=186
+it 25: PRIMAL eq 4.60e+01 mineig -4.80e+00 supp 1.70e-01 f1 1.74e-14 | cons A 9.29e+00 P 1.07e+00 S 1.05e+00 | |xp|=7.31e+00 |c|=2.76e+02 t=238
+it 30: PRIMAL eq 4.61e+01 mineig -5.58e+00 supp 1.56e-01 f1 1.84e-14 | cons A 8.17e+00 P 1.05e+00 S 1.04e+00 | |xp|=8.32e+00 |c|=2.94e+02 t=276
+it 35: PRIMAL eq 4.61e+01 mineig -6.17e+00 supp 1.33e-01 f1 1.90e-14 | cons A 7.59e+00 P 1.04e+00 S 1.02e+00 | |xp|=8.98e+00 |c|=2.86e+02 t=311
+it 40: PRIMAL eq 4.61e+01 mineig -6.54e+00 supp 1.24e-01 f1 1.80e-14 | cons A 7.32e+00 P 1.02e+00 S 9.97e-01 | |xp|=9.32e+00 |c|=2.75e+02 t=358
+it 45: PRIMAL eq 4.61e+01 mineig -6.72e+00 supp 1.30e-01 f1 1.79e-14 | cons A 7.17e+00 P 1.01e+00 S 9.78e-01 | |xp|=9.51e+00 |c|=2.87e+02 t=404
+it 50: PRIMAL eq 4.61e+01 mineig -6.73e+00 supp 1.37e-01 f1 1.75e-14 | cons A 7.13e+00 P 1.01e+00 S 9.59e-01 | |xp|=9.57e+00 |c|=3.18e+02 t=441
+it 55: PRIMAL eq 4.61e+01 mineig -6.57e+00 supp 1.36e-01 f1 1.84e-14 | cons A 7.25e+00 P 1.00e+00 S 9.39e-01 | |xp|=9.40e+00 |c|=3.45e+02 t=478
+it 60: PRIMAL eq 4.61e+01 mineig -6.24e+00 supp 1.31e-01 f1 1.91e-14 | cons A 7.51e+00 P 9.99e-01 S 9.20e-01 | |xp|=9.07e+00 |c|=3.55e+02 t=516
+it 65: PRIMAL eq 4.61e+01 mineig -5.79e+00 supp 1.36e-01 f1 1.82e-14 | cons A 7.81e+00 P 9.95e-01 S 9.03e-01 | |xp|=8.72e+00 |c|=3.52e+02 t=552
+it 70: PRIMAL eq 4.61e+01 mineig -5.23e+00 supp 1.50e-01 f1 2.11e-14 | cons A 8.09e+00 P 9.92e-01 S 8.90e-01 | |xp|=8.41e+00 |c|=3.42e+02 t=583
+it 75: PRIMAL eq 4.61e+01 mineig -4.58e+00 supp 1.54e-01 f1 1.79e-14 | cons A 8.45e+00 P 9.88e-01 S 8.80e-01 | |xp|=8.04e+00 |c|=3.32e+02 t=613
+it 80: PRIMAL eq 4.61e+01 mineig -3.86e+00 supp 1.46e-01 f1 1.78e-14 | cons A 8.88e+00 P 9.83e-01 S 8.73e-01 | |xp|=7.65e+00 |c|=3.26e+02 t=644
+it 85: PRIMAL eq 4.61e+01 mineig -3.08e+00 supp 1.44e-01 f1 1.88e-14 | cons A 9.21e+00 P 9.77e-01 S 8.75e-01 | |xp|=7.37e+00 |c|=3.25e+02 t=675
+it 90: PRIMAL eq 4.61e+01 mineig -2.32e+00 supp 1.57e-01 f1 1.78e-14 | cons A 9.34e+00 P 9.73e-01 S 8.87e-01 | |xp|=7.27e+00 |c|=3.27e+02 t=706
+it 95: PRIMAL eq 4.61e+01 mineig -2.29e+00 supp 1.71e-01 f1 1.89e-14 | cons A 9.31e+00 P 9.70e-01 S 9.03e-01 | |xp|=7.30e+00 |c|=3.31e+02 t=742
+it 100: PRIMAL eq 4.61e+01 mineig -2.26e+00 supp 1.73e-01 f1 1.83e-14 | cons A 9.21e+00 P 9.69e-01 S 9.20e-01 | |xp|=7.37e+00 |c|=3.36e+02 t=779
+it 105: PRIMAL eq 4.60e+01 mineig -2.23e+00 supp 1.66e-01 f1 1.83e-14 | cons A 9.06e+00 P 9.69e-01 S 9.34e-01 | |xp|=7.50e+00 |c|=3.43e+02 t=813
+it 110: PRIMAL eq 4.60e+01 mineig -2.17e+00 supp 1.58e-01 f1 1.77e-14 | cons A 8.86e+00 P 9.68e-01 S 9.44e-01 | |xp|=7.67e+00 |c|=3.48e+02 t=853
+it 115: PRIMAL eq 4.60e+01 mineig -2.10e+00 supp 1.53e-01 f1 1.83e-14 | cons A 8.66e+00 P 9.66e-01 S 9.49e-01 | |xp|=7.85e+00 |c|=3.52e+02 t=886
+it 120: PRIMAL eq 4.60e+01 mineig -2.02e+00 supp 1.48e-01 f1 1.80e-14 | cons A 8.53e+00 P 9.62e-01 S 9.50e-01 | |xp|=7.98e+00 |c|=3.57e+02 t=918
+it 125: PRIMAL eq 4.60e+01 mineig -1.92e+00 supp 1.47e-01 f1 1.79e-14 | cons A 8.45e+00 P 9.58e-01 S 9.48e-01 | |xp|=8.05e+00 |c|=3.64e+02 t=951
+it 130: PRIMAL eq 4.60e+01 mineig -1.82e+00 supp 1.52e-01 f1 1.72e-14 | cons A 8.43e+00 P 9.52e-01 S 9.43e-01 | |xp|=8.07e+00 |c|=3.72e+02 t=984
+it 135: PRIMAL eq 4.60e+01 mineig -1.70e+00 supp 1.56e-01 f1 1.76e-14 | cons A 8.48e+00 P 9.46e-01 S 9.36e-01 | |xp|=8.02e+00 |c|=3.76e+02 t=1024
+it 140: PRIMAL eq 4.60e+01 mineig -1.57e+00 supp 1.55e-01 f1 1.76e-14 | cons A 8.66e+00 P 9.40e-01 S 9.28e-01 | |xp|=7.86e+00 |c|=3.77e+02 t=1063
+it 145: PRIMAL eq 4.60e+01 mineig -1.44e+00 supp 1.52e-01 f1 1.78e-14 | cons A 8.92e+00 P 9.34e-01 S 9.19e-01 | |xp|=7.62e+00 |c|=3.77e+02 t=1097
+it 150: PRIMAL eq 4.60e+01 mineig -1.30e+00 supp 1.60e-01 f1 1.75e-14 | cons A 9.22e+00 P 9.29e-01 S 9.12e-01 | |xp|=7.37e+00 |c|=3.78e+02 t=1133
+it 155: PRIMAL eq 4.60e+01 mineig -1.15e+00 supp 1.76e-01 f1 1.80e-14 | cons A 9.53e+00 P 9.27e-01 S 9.07e-01 | |xp|=7.13e+00 |c|=3.81e+02 t=1168
+it 160: PRIMAL eq 4.60e+01 mineig -1.27e+00 supp 1.89e-01 f1 1.76e-14 | cons A 9.86e+00 P 9.28e-01 S 9.04e-01 | |xp|=6.89e+00 |c|=3.84e+02 t=1203
+it 165: PRIMAL eq 4.60e+01 mineig -1.40e+00 supp 1.94e-01 f1 1.79e-14 | cons A 1.02e+01 P 9.34e-01 S 9.05e-01 | |xp|=6.68e+00 |c|=3.86e+02 t=1236
+it 170: PRIMAL eq 4.60e+01 mineig -1.46e+00 supp 1.95e-01 f1 1.75e-14 | cons A 1.04e+01 P 9.45e-01 S 9.11e-01 | |xp|=6.52e+00 |c|=3.87e+02 t=1268
+it 175: PRIMAL eq 4.60e+01 mineig -1.44e+00 supp 1.93e-01 f1 1.77e-14 | cons A 1.05e+01 P 9.61e-01 S 9.21e-01 | |xp|=6.46e+00 |c|=3.87e+02 t=1307
+it 180: PRIMAL eq 4.60e+01 mineig -1.36e+00 supp 1.88e-01 f1 1.73e-14 | cons A 1.05e+01 P 9.80e-01 S 9.35e-01 | |xp|=6.48e+00 |c|=3.90e+02 t=1342
+it 185: PRIMAL eq 4.60e+01 mineig -1.24e+00 supp 1.82e-01 f1 1.75e-14 | cons A 1.03e+01 P 9.99e-01 S 9.48e-01 | |xp|=6.62e+00 |c|=3.96e+02 t=1378
+it 190: PRIMAL eq 4.60e+01 mineig -1.55e+00 supp 1.78e-01 f1 1.74e-14 | cons A 9.92e+00 P 1.01e+00 S 9.60e-01 | |xp|=6.85e+00 |c|=4.04e+02 t=1418
+it 195: PRIMAL eq 4.60e+01 mineig -1.99e+00 supp 1.76e-01 f1 1.68e-14 | cons A 9.54e+00 P 1.02e+00 S 9.68e-01 | |xp|=7.13e+00 |c|=4.15e+02 t=1453
+it 200: PRIMAL eq 4.60e+01 mineig -2.40e+00 supp 1.72e-01 f1 1.76e-14 | cons A 9.18e+00 P 1.03e+00 S 9.72e-01 | |xp|=7.41e+00 |c|=4.26e+02 t=1487
+partial saved
+done t=1487

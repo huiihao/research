@@ -1,0 +1,25 @@
+jiyong base good cuts: 34
+monomials: 190
+TOP single-monomial deformations of the 34/35 state:
+  x0^3         c=1 good 34/35 sumdev 0.05859
+  x0^3         c=2 good 34/35 sumdev 0.05859
+  x0^3         c=3 good 34/35 sumdev 0.05859
+  x1^3         c=1 good 34/35 sumdev 0.05859
+  x1^3         c=2 good 34/35 sumdev 0.05859
+  x1^3         c=3 good 34/35 sumdev 0.05859
+  x2^3         c=1 good 34/35 sumdev 0.05859
+  x2^3         c=2 good 34/35 sumdev 0.05859
+  x2^3         c=3 good 34/35 sumdev 0.05859
+  x3^3         c=1 good 34/35 sumdev 0.05859
+  x3^3         c=2 good 34/35 sumdev 0.05859
+  x3^3         c=3 good 34/35 sumdev 0.05859
+  x4^3         c=1 good 34/35 sumdev 0.05859
+  x4^3         c=2 good 34/35 sumdev 0.05859
+  x4^3         c=3 good 34/35 sumdev 0.05859
+  x5^3         c=1 good 34/35 sumdev 0.05859
+  x5^3         c=2 good 34/35 sumdev 0.05859
+  x5^3         c=3 good 34/35 sumdev 0.05859
+  x6^3         c=1 good 34/35 sumdev 0.05859
+  x6^3         c=2 good 34/35 sumdev 0.05859
+good-count distribution: {34: 24, 26: 6, 25: 16, 24: 10, 22: 28, 21: 2, 20: 36, 19: 1, 18: 24, 16: 15, 15: 1, 14: 33, 13: 4, 12: 3, 11: 3, 10: 9, 9: 12, 8: 20, 7: 13, 6: 2, 5: 81, 4: 24, 3: 8, 2: 25, 1: 164, 0: 6}
+time 97.5s

@@ -1,0 +1,7 @@
+Weight-only qudit relaxation baseline (lovasz_x_K.py, CLARABEL, q=16, D=4):
+  control n=4 delta=3 K=1: status=optimal, free=16, blocks=9 blockdim=22,
+      max equality residual 1.94e-09, min block eigenvalue -1.94e-09  (FEASIBLE)
+  control n=6 delta=4 K=1: status=optimal, free=46, blocks=16 blockdim=50,
+      max equality residual 3.64e-09, min block eigenvalue -3.64e-09  (FEASIBLE)
+  target  n=7 delta=4 K=4: status=optimal, free=109, blocks=20 blockdim=70,
+      max equality residual 9.80e-10, min block eigenvalue -9.80e-10  (FEASIBLE, no certificate)

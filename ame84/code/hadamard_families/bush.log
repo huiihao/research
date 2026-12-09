@@ -1,0 +1,10 @@
+Bush m=16 order=256 (K = Sylvester H16, natural row order)
+ checks: {'diag_blocks_J': True, 'offdiag_zero_sums': True, 'hadamard_exact': True, 'residual': 0.0}
+Bush(K=H16 Sylvester, natural)                Hres=0.00e+00 good= 8/35 total=1.5195312500 (= 389.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.52734375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 2, 6, 7) loss=0.05859375
+      S=(0, 2, 5, 6) loss=0.05859375
+      S=(0, 2, 3, 6) loss=0.05859375

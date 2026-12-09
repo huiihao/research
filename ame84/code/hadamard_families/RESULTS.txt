@@ -1,0 +1,258 @@
+RESULTS: Classical Hadamard families of order 256 tested for 4-unitarity (AME(8,4))
+Directory: D:\lefttosolve\agents\hadamard_families
+Date: 2026-12-02
+
+================================================================================
+CONVENTIONS (validated against the group's reported benchmark numbers)
+================================================================================
+* H is a 256x256 complex Hadamard: |H_ij|=1 and H H^dagger = 256 I.
+* Flat state amplitudes: A = (H/256).reshape((4,)*8) (C order, MSB-first base-4
+  digits). Row index r = i0*64+i1*16+i2*4+i3 (parties 0..3), column
+  c = i4*64+i5*16+i6*4+i7 (parties 4..7).
+* For a 4-subset S, M_S = transpose(A, S + complement).reshape(256,256),
+  rho_S = M_S M_S^dagger, loss_S = ||rho_S - I/256||_F^2.
+* One representative per complement pair (the 4-subsets containing 0): 35 cuts.
+* A cut is GOOD if loss_S < 1e-9.  Total is reported both raw and in units of
+  1/256 (i.e. total*256).
+* Tester benchmarks reproduced exactly:
+    Sylvester H_2^{otimes 8}:       8/35 good, total 4.3945312500 = 1125.000/256
+    DFT_256:                       8/35 good, total 2.5246973226 = 646.322515/256
+    cyclic Singer (255,127,63):    1/35 good, total 0.6453380883 = 165.206551/256
+  The last number matches the reported "165.2/256", fixing the convention.
+
+GOOD-CUT PATTERNS (sets of cuts with loss < 1e-9, reps containing party 0)
+* Sylvester, all Bush(K=H16 Sylvester), all McFarland, all Williamson:
+    (0,1,2,3),(0,1,2,7),(0,1,3,6),(0,1,6,7),(0,2,3,5),(0,2,5,7),(0,3,5,6),(0,5,6,7)
+  = transversals of the matching (0,4),(1,5),(2,6),(3,7).
+* DFT_256: 8 cuts = transversals of the "reversal" matching
+  (0,7),(1,6),(2,5),(3,4).
+* cyclic Singer: only the trivial cut (0,1,2,3).
+
+================================================================================
+1. BUSH-TYPE HADAMARD MATRICES OF ORDER 256 (standard explicit construction)
+================================================================================
+Standard construction used (Kharaghani 1985; Bush/Verheiden projective-plane
+family): let K be a Hadamard matrix of order 2u=16 normalized so that column 0
+is all ones, let L be a Latin square of order 16 with constant diagonal 0, and
+put C_l = c_l c_l^T (c_l = l-th column of K).  Then
+    H[(i,a),(j,b)] = C_{L_ij}[a,b] = K[a,L_ij] K[b,L_ij]
+is a Bush-type Hadamard matrix of order (2u)^2 = 4u^2 = 256:
+  - diagonal blocks (i=j, L_ii=0) equal J_16,
+  - off-diagonal blocks C_l (l != 0) have zero row and column sums,
+  - H H^T = 256 I (verified exactly in integer arithmetic, residual 0).
+The group/block-circulant case L_ij = j-i reproduces Kharaghani's block-circulant
+construction.  (Parameter note: order 4u^2=256 with u=8 needs a Latin square /
+Hadamard of order 2u=16, not an affine plane of order u=8; an affine plane of
+order 8 would give a Bush-type matrix of order 64.  The Desarguesian affine
+plane of order 16 corresponds to the additive-group Latin square Z2^4, tested.)
+
+1a. Group-block special case (L_ij = j-i), K = Sylvester H16, block group G any
+    group of order 16 (9 groups tested; all exact Bush-type Hadamards):
+      Z16         8/35 good, total  389/256
+      Z8xZ2       8/35 good, total  421/256
+      Z4xZ4       8/35 good, total  549/256
+      Z4xZ2xZ2    8/35 good, total  549/256
+      Z2^4        8/35 good, total  549/256
+      D16         8/35 good, total  293/256
+      Q16         8/35 good, total  293/256
+      SD16        8/35 good, total  287/256
+      M16         8/35 good, total  327/256
+
+1b. General Latin-square sweep: 11 choices of K (Sylvester, Singer(15,7,3),
+    DFT16, two McFarland (16,6,2) regular Hadamards, and three complex BH(16,4)
+    matrices F4xF4, F4xH4, H4xF4) x 10 Latin squares of order 16 (the 9 groups
+    above plus the non-associative octonion loop) = 110 matrices, all verified
+    exactly as Bush-type Hadamards.  Good-cut counts take only the values
+    4, 6, 8 (maximum 8).  Lowest total loss found:
+      K = Singer(15,7,3), L = octonion-loop: 4/35 good, total 117.290527/256.
+    Other low totals (all 4/35 good): Singer K with other Latin squares,
+    totals 121.827-170.854/256.
+
+1c. Random-labeling samples: 72 further matrices using random Latin squares
+    (intercalate trades preserving constant diagonal 0) and random column
+    permutations of K.  Maximum good count 8; minimum total 125.483/256.
+
+1d. Complex Bush-type BH(256,4): the complex version
+    H[(i,a),(j,b)] = K[a,L_ij] * conj(K[b,L_ij]) with K in {F4xF4, F4xH4, H4xF4}
+    gives exact complex Hadamards with mu_4 entries, diagonal blocks J and
+    off-diagonal zero sums.  All 30 matrices have exactly the same loss values
+    as the real Sylvester-K Bush matrices for the same L (max 8 good,
+    totals 287-549/256), indicating local equivalence.
+
+================================================================================
+2. McFARLAND (q=2, s=3): (256,120,56) MENON DIFFERENCE SETS
+================================================================================
+Construction: E=GF(2)^4 (15 hyperplanes H_i of size 8), K any group of order 16
+with nonidentity elements a_i, G = E x K, D = union_i (H_i x {a_i}) of size 120.
+Every bijection hyperplanes -> nonidentity elements gives a (256,120,56)
+difference set (verified exactly: difference counts 120 at identity, 56 at every
+nonidentity element).  N[g,h] = 1[h g^{-1} in D] satisfies NN^T = 64 I + 56 J,
+and H = 2N - J is an exactly verified regular Hadamard matrix of order 256
+(row sum -16).
+
+* 9 groups K of order 16, identity assignment: all 8/35 good;
+  totals 259-459/256 (Z16 335, Z8xZ2 355, Z4xZ4 459, Z4xZ2xZ2 459, Z2^4 459,
+  D16 265, Q16 265, SD16 259, M16 289, all in units of 1/256).
+* Random sweep: 900 trials (100 random hyperplane assignments for each of the
+  9 groups).  Every single matrix has exactly 8/35 good cuts, and the set of the
+  8 good cuts is IDENTICAL in all 900 cases (the Sylvester matching pattern
+  above).  Total loss varies from 185.500/256 (minimum, K=SD16) to 459.000/256.
+
+================================================================================
+3. CYCLIC SINGER (255,127,63): LABELING SWEEP
+================================================================================
+D = { i in Z_255 : Tr_{GF(2^8)/GF(2)}(alpha^i) = 0 }, alpha a primitive element
+(polynomial x^8+x^4+x^3+x^2+1, 0x11D).  H = [[1,1^T],[1,2N-J]] exact Hadamard.
+* Natural labeling: 1/35 good, total 165.206551/256.
+* All 128 multipliers k*D ((k,255)=1): every one 1/35 good; min total 163.362/256.
+* All 255 translations D+s: every one 1/35 good.
+* 200 random affine maps kD+s: every one 1/35 good.
+Total loss varies slightly (min 0.6381328 = 163.362/256) but the good-cut count
+is always exactly 1.
+
+================================================================================
+4. NON-CYCLIC GROUPS OF ORDER 255: NONE EXIST
+================================================================================
+A (255,127,63) difference set requires a group of order 255.  Every group of
+order 255 is cyclic:
+  - n_17 = 1 (Sylow: n_17 = 1 mod 17 and divides 15), so Z_17 is normal.
+  - By Schur-Zassenhaus, G = Z_17 x| K with |K|=15; any group of order 15 is
+    cyclic (Sylow 3 and 5 both normal), so K = Z_15.
+  - The action K -> Aut(Z_17) = Z_16 has image of order dividing gcd(15,16)=1,
+    hence is trivial.  So G = Z_17 x Z_15 = Z_255.
+Therefore the requested "(255,127,63) difference sets in non-cyclic groups"
+does not exist.  The only group is Z_255; the Singer set and its
+multiplier/translation/affine labelings are covered in section 3.
+
+================================================================================
+5. SPENCE CONSTRUCTIONS: NO ORDER-256 CASE
+================================================================================
+* Spence 1975 ("Hadamard matrices from relative difference sets"):
+  orders 4n (n = 1 mod 4, n and n-2 prime powers) or 8n (n = 3 mod 4,
+  n and n-2 prime powers).  For order 256: 4n=256 => n=64 (prime power but
+  64 = 0 mod 4, and n-2=62 not a prime power); 8n=256 => n=32 (0 mod 4,
+  n-2=30 not a prime power).  No case applies.
+* SageMath's skew Spence constructions: order 4(1+q+q^2) = 256 has no prime-power
+  solution (q^2+q-63=0, discriminant 253); the other variant needs q=127 = 5 mod 8,
+  but 127 = 7 mod 8.  No case applies.
+No explicit Spence Hadamard matrix of order 256 was obtained.
+
+================================================================================
+6. WILLIAMSON ARRAYS FROM EXPLICIT ORDER-64 SEQUENCES
+================================================================================
+Data: cs.uwaterloo.ca/~cbright/willsat/williamson-64.txt (archived at Zenodo
+DOI 10.5281/zenodo.1172259; Bright-Kotsireas-Ganesh SAT enumeration of
+Williamson matrices), 15304 lines, each four +-1 sequences of length 64.
+Used strictly as numeric data; downloaded to downloads_jsc/.
+
+For each set A,B,C,D (verified symmetric and sum_X PAF_X(s)=0 for s=1..63), the
+Williamson array with circulant blocks
+    [ A  B  C  D; -B  A -D  C; -C  D  A -B; -D -C  B  A ]
+is a Hadamard matrix of order 256; H H^T = 256 I was verified exactly for every
+matrix tested.
+* First 300 sets: all 8/35 good, identical 8-cut set, min total 201.676/256.
+* Stratified sample of 400 sets spread over all 15304 lines (every 38th line):
+  all 8/35 good, identical 8-cut set, min total 208.824/256.
+No Williamson-based matrix exceeded 8/35.
+
+================================================================================
+7. BUTSON-TYPE BH(256,4)
+================================================================================
+* F4^{otimes 4} = F_4^{otimes 4} (F4[j,k]=i^{jk}): exact BH(256,4); 8/35 good,
+  total 1125.000/256 (same as Sylvester; local equivalence).
+* Complex Bush-type BH(256,4) from BH(16,4) and Latin squares: exact complex
+  Hadamards; max 8/35 good (same loss values as the corresponding real
+  Sylvester-K Bush matrices).
+* Group-developed BH(n,4) (functions f: G -> Z_4 with all nonzero derivatives
+  balanced) were exhaustively searched for EVERY group of order 4 and 8:
+  order 4: Z2^2, Z4; order 8: Z8, Z4xZ2, Z2^3, D8, Q8 (all 256 resp. 65536
+  functions each).  NO example exists in any of these groups.  Every quadratic
+  form on Z4^2 was also checked: none.  This route therefore gives no explicit
+  BH(256,4).  (The "generalized bent" condition in the literature is a
+  different, Fourier-magnitude condition and does not give group-developed
+  matrices.)
+
+================================================================================
+8. TENSOR-PRODUCT / FACTOR-CUT ANALYSIS
+================================================================================
+If H = A (x) B, a 4-cut S splits into S_A, S_B and is good iff both induced
+partial marginals are maximally mixed.
+* H_16 candidates: good 2-cuts (out of 6) are at most 4
+  (Sylvester 4, DFT16 4, McFarland 4; Singer(15,7,3) 2).  Hence H_16 (x) H_16
+  has at most 4*4/2 = 8 good 4-cuts.  No flat AME(4,4) factor was found.
+* H_64 candidates: good 3-cuts (out of 20) are at most 8
+  (Sylvester64, DFT64, all 5 McFarland64, all 5 Bush64, H4/F4 x Sylvester/DFT/
+  McFarland, H8xH8, H2xH32 all exactly 8; Singer64 2; H4/F4 x Singer 4).
+  Hence H_4 (x) B_64 has at most 8 good 4-cuts.
+* Verified predictions:
+    H4 (x) Sylvester64: 8/35 good, total 1125.000/256
+    H4 (x) DFT64:       8/35 good, total  770.052/256
+    H4 (x) Singer64:    2/35 good, total  366.532/256
+
+================================================================================
+9. SUMMARY OF THE NUMERICAL EVIDENCE
+================================================================================
+* Number of distinct explicit Hadamard matrices of order 256 tested (all
+  exactly Hadamard-verified): 9 (Bush groups) + 110 (Bush Latin) + 72 (Bush
+  random) + 9 (McFarland identity) + 900 (McFarland random) + 583 (Singer
+  labelings) + 700 (Williamson samples) + 4 benchmarks + tensor products
+  ~ 2400 matrices (some overlap in equivalence classes, all distinct matrices
+  as constructed).
+* MAXIMUM good-cut count found in ANY tested matrix: 8/35.
+* No matrix passed all 35 cuts (loss < 1e-10); therefore the independent
+  second-script re-verification protocol was never triggered.
+* Lowest total loss found: 117.290527/256 (Bush-type, K=Singer(15,7,3),
+  L=octonion loop), but this matrix has only 4/35 good cuts.
+* Lowest total loss among 8/35-good matrices: 185.500/256 (McFarland, K=SD16).
+
+================================================================================
+10. WHAT IS AND IS NOT ESTABLISHED
+================================================================================
+ESTABLISHED (numerically, exact integer Hadamard checks where applicable):
+* All listed explicit matrices are genuine Hadamard matrices of order 256
+  (Bush axioms verified exactly; McFarland difference sets verified exactly;
+  Williamson sequences verified).
+* None of the tested matrices has more than 8 of the 35 4-cuts exactly unitary;
+  none is an AME(8,4) flat state.
+* The cyclic Singer (255,127,63) construction gives 1/35 for every multiplier,
+  translation, and sampled affine labeling (583 distinct matrices).
+* All 900 McFarland (256,120,56) difference-set matrices give the same 8 good
+  cuts, with total loss in [185.5/256, 459/256].
+* Groups of order 255 are necessarily cyclic, so the requested non-cyclic
+  (255,127,63) construction is impossible.
+* No Spence construction produces order 256.
+
+NOT ESTABLISHED / CAVEATS:
+* This is NOT a proof that no classical (real or Butson-type) Hadamard matrix of
+  order 256 can be 4-unitary.  Only the explicit families and labelings above
+  were tested.
+* Basis-labeling freedom matters: arbitrary row/column permutations of a
+  Hadamard matrix preserve the Hadamard property but NOT the 4-cut losses
+  (only local, per-party permutations do).  Our negative results concern the
+  standard algebraic labelings plus the sampled labelings listed; a complete
+  search over all 256! labelings was not attempted.
+* The group's near-solution (34/35 exact, total 3/256) is not a classical
+  Hadamard matrix from these families.
+* 9 of the 14 groups of order 16 were implemented; several (not all five)
+  equivalence classes of H_16 were used.
+* A direct Verheiden construction from the projective plane of order 16 was not
+  implemented separately; the standard explicit Kharaghani construction
+  (H_16 + Latin square of order 16, including the Desarguesian affine-plane
+  Latin square Z2^4) was implemented and tested.
+
+================================================================================
+FILE MANIFEST (all in D:\lefttosolve\agents\hadamard_families)
+================================================================================
+core.py                 tester: conventions, losses, benchmarks constructions
+bench.py, bench output   benchmark validation (Sylvester, DFT, F4^4, Singer)
+bush.py                 Kharaghani Bush construction + Bush-axiom checker
+bush_groups.py          group-based Bush variants (9 groups of order 16)
+bush_latin.py           Latin-square Bush construction (real and complex mu_4)
+bush_random.py          random Latin squares / column permutations
+mcfarland.py            McFarland q=2,s=3 difference sets and H=2N-J
+mcfarland_sweep.py      random hyperplane-assignment sweep (900 matrices)
+singer_sweep.py         multipliers/translations/affine labelings (583 matrices)
+factor_cuts.py          H_16/H_64 factor cut spectra and tensor-product checks
+wills_test.py           Williamson-array Hadamard matrices from order-64 data
+downloads_jsc/          downloaded Williamson data (used as data only)
+*.log                   raw run logs with exact per-matrix numbers

@@ -1,0 +1,48 @@
+STAGE 4: local Sp(2,Z4) module, Clifford phases, global block bound
+
+1. LOCAL STRUCTURE.
+   - 16 Weyl labels (a,b) in Z4^2; |Sp(2,Z4)|=48; 16 orbitals on ordered label
+     pairs (the local centralizer algebra has dimension 16).
+   - Permutation character chi(g)=#fixed labels: values {1:16, 4:16, 2:12,
+     8:3, 16:1} over the 48 elements; <chi,chi> = 16, so C^16 decomposes with
+     multiplicities n_i satisfying sum n_i^2 = 16 and sum n_i d_i = 16.
+     The invariant subspace has dimension 3 (the three label orbits:
+     {0}, 12 primitive, 3 order-2), so n_triv = 3.
+   - The exact irrep labels (d_i, n_i) require the Sp(2,Z4) character table,
+     not computed here; the constraint sum n_i^2=16, sum n_i d_i=16, n_triv=3
+     leaves a small set of possibilities.
+   - PROJECTIVE CLIFFORD PHASES: for U P(a,b) U^dag = chi P(S(a,b)) the phases
+     are nontrivial and label dependent.  Examples (angle/(pi/2) mod 4 counts):
+       F (ququart Fourier): {1:8, i:2, -1:4, -i:2}, residual 0;
+       Z:                   {1:4, i:4, -1:4, -i:4}, residual 0.
+     The 2-cocycle is nontrivial; the phases cannot all be gauged away.
+
+2. GLOBAL BOUND (Sp(2,Z4) wr S7).
+   The moment matrix over the 16^7 Weyl labels is invariant under the group
+   action.  The PSD blocks m_rho satisfy sum_rho m_rho^2 = dim of the
+   commutant = number of group orbits on ordered label pairs.
+   - Without phases: 170,544 orbits -> sum m^2 = 170,544 -> m_max <= 412.
+   - With projective phases: the commutant is the set of matrices commuting
+     with the monomial unitaries D_g P_g; this is a SUBSPACE of the phase-free
+     commutant (the phases add linear conditions), so sum m^2 <= 170,544 and
+     m_max <= 412 still holds; the true count is likely smaller.
+   Hence the largest PSD block stays <= 412 (tractable, within a few thousand)
+   even with the projective phases.
+
+3. EXPLICIT BLOCK CONSTRUCTION: NOT completed; blocked on
+   (a) the Sp(2,Z4) character table / local irrep labels,
+   (b) the wreath-product branching (Specht_7 with local Sp irreps),
+   (c) the twisted group algebra for the projective phases (the phase-corrected
+       orbit count and the explicit block projectors).
+   What the corrected bound requires: enumerate the phase-trivial orbits of the
+   monomial action (twisted Burnside), and construct the block projectors from
+   the irreps of the twisted wreath product.
+
+4. TRACTABILITY VERDICT: the full Sp(2,Z4) wr S7 PSD has largest block <= 412
+   (<= a few thousand, tractable), provided the explicit decomposition is built.
+   The S7-only route remains intractable (stage 3: 86 GB trivial block,
+   18.8 TB largest S7 block).  The construction of the Sp blocks is the
+   remaining representation-theory task; no solver was run at this scale.
+
+Files: stage4_local.py (local orbitals, permutation character, Clifford phases),
+       results_stage4.txt.

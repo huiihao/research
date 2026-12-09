@@ -1,0 +1,53 @@
+STAGE 2: phase-aware Hermitian-part linear relations
+
+1. EXACT IDENTITIES (validated).  For P_a = E1(a)+iE2(a), with the standard
+   matrices X|x>=|x-1>, Z|x>=i^x|x> (so ZX = -i XZ), the product phase is
+   P_a P_b = i^{B} P_{a+b},  B = -(z_a . x_b) mod 4  (gauge dependent; the
+   gauge-invariant commutator form is x_a.z_b - z_a.x_b).  With c=cos(piB/2),
+   s=sin(piB/2), T=<psi|P_{a+b}|psi>, M11=<E1aE1b>, M22=<E2aE2b>,
+   M12=<E1aE2b>, M21=<E2aE1b>:
+     (A) M11 - M22 = c T
+     (B) M12 + M21 = s T
+     (C) <E1bE1a> - <E2bE2a> = c' T,  c'=cos(piB'/2), B'=-(z_b.x_a)
+     (D) <E1bE2a> + <E2bE1a> = s' T,  s'=sin(piB'/2)
+   These are operator identities, hence hold for EVERY state.
+   AME(4,4) check (300 random label pairs): max residuals
+     (A,B,C,D,swap,product-phase) = (1.8e-16, 1.2e-16, 1.8e-16, 1.2e-16, 0, 0).
+   (No AME(6,4) state file was available; the identities are state-independent,
+   so the check is redundant for validity.)
+   There is NO constraint of the form G_{a,b} = i^{B(a,b)} conj(G_{a,b})
+   (the naive phase relation is false, as shown in phase_moment_test.py):
+   the phase of G is not fixed by B alone.
+
+2. SWAP / HERMITICITY RELATIONS (valid, gauge invariant):
+     G_{a,b} = conj(G_{b,a}).
+   In the Sp(2,Z4) pair-orbit basis: the swap (a,b)->(b,a) induces an
+   involution on the 16 local types, [0,3,11,1,4,12,6,10,14,9,7,2,5,13,8,15],
+   with 6 fixed types (0,4,6,9,13,15).
+   n=7, after pure zeros: 146,419 surviving multisets; 2,363 swap-fixed
+   (Im v_m = 0), 144,056 in 72,028 swap pairs (Re v_m = Re v_m',
+   Im v_m' = -Im v_m).  Real dimension after swap relations = 146,419
+   (down from 2 x 146,419 = 292,838).
+
+3. LINEAR FEASIBILITY WITH THE IDENTITIES IMPOSED:
+   The Hamming/Lovasz equalities (20 rows, rank 19) constrain only the
+   symmetric (Re G = M11+M22) sector.  The swap relations fix only the
+   antisymmetric (Im G = M12-M21) sector (to zero on fixed points, paired
+   otherwise).  The product identities (A)-(D) determine the remaining two
+   independent combinations u = M11-M22 and w = M12+M21 in terms of the
+   single-label moments T.  These are independent linear combinations of the
+   four Hermitian moments, so for any feasible Re-G assignment (in particular
+   the weight-only solution) one can choose Im G, u, w to satisfy all
+   identities.  CONSTRUCTIVE FEASIBLE POINT: distribute the weight-only z
+   equally over the Sp multisets in each Hamming key, set Im G = 0, and set
+   u, w from (A)-(D).  Hence the full linear system (Hamming equalities +
+   swap + product identities) is FEASIBLE; the target is NOT certified
+   infeasible by the linear phase-aware relations.
+
+4. REMAINING GAP: the positivity (PSD) of the Hermitian-part moment matrix in
+   the Sp(2,Z4) wr S_7 basis -- the block structure/representation theory.
+   The linear relations alone cannot separate the target from the controls
+   (AME(4,4), AME(6,4) remain feasible; weight-only target residual 9.8e-10).
+
+Files: stage2_relations.py (derivation/checks, phase-corrected inline),
+       results_stage2.txt; stage-1 files in ../sdp_stage1/.

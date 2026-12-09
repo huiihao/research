@@ -1,0 +1,24 @@
+L=6.00e+01 sigma=tau=1.500e-02 t=32
+it 0: rank 0.00e+00 | dual eq 4.59e+01 mieig -2.99e-01 | PRIMAL eq 4.59e+01 mineig -2.99e-01 supp 2.23e-01 | f1 2.47e-14 |x|=1.62e+00 |ct|=2.04e+02 t=37
+it 5: rank 1.00e+00 | dual eq 2.57e-01 mieig -1.25e-15 | PRIMAL eq 4.59e+01 mineig -1.66e+00 supp 1.83e-01 | f1 1.72e-14 |x|=7.09e+01 |ct|=2.08e+02 t=85
+it 10: rank 1.00e+00 | dual eq 5.38e-02 mieig -1.40e-15 | PRIMAL eq 4.60e+01 mineig -3.05e+00 supp 1.14e-01 | f1 1.82e-14 |x|=7.12e+01 |ct|=2.17e+02 t=138
+it 15: rank 1.01e+00 | dual eq 1.70e-02 mieig -1.11e-15 | PRIMAL eq 4.61e+01 mineig -3.94e+00 supp 8.55e-02 | f1 1.76e-14 |x|=7.13e+01 |ct|=2.32e+02 t=193
+it 20: rank 1.01e+00 | dual eq 1.14e-02 mieig -1.22e-15 | PRIMAL eq 4.61e+01 mineig -4.22e+00 supp 7.51e-02 | f1 1.75e-14 |x|=7.14e+01 |ct|=2.51e+02 t=247
+it 25: rank 1.01e+00 | dual eq 8.28e-03 mieig -1.15e-15 | PRIMAL eq 4.62e+01 mineig -3.88e+00 supp 7.30e-02 | f1 1.77e-14 |x|=7.15e+01 |ct|=2.73e+02 t=299
+it 30: rank 1.01e+00 | dual eq 5.93e-03 mieig -1.26e-15 | PRIMAL eq 4.62e+01 mineig -4.22e+00 supp 7.52e-02 | f1 1.76e-14 |x|=7.15e+01 |ct|=2.97e+02 t=350
+it 35: rank 1.01e+00 | dual eq 4.28e-03 mieig -1.27e-15 | PRIMAL eq 4.62e+01 mineig -4.34e+00 supp 7.95e-02 | f1 1.75e-14 |x|=7.15e+01 |ct|=3.23e+02 t=400
+it 40: rank 1.01e+00 | dual eq 4.39e-03 mieig -1.69e-15 | PRIMAL eq 4.62e+01 mineig -4.35e+00 supp 8.24e-02 | f1 1.77e-14 |x|=7.16e+01 |ct|=3.48e+02 t=452
+it 45: rank 1.01e+00 | dual eq 4.80e-03 mieig -1.49e-15 | PRIMAL eq 4.62e+01 mineig -4.32e+00 supp 8.18e-02 | f1 1.78e-14 |x|=7.16e+01 |ct|=3.70e+02 t=502
+it 50: rank 1.01e+00 | dual eq 4.78e-03 mieig -1.33e-15 | PRIMAL eq 4.62e+01 mineig -4.28e+00 supp 7.99e-02 | f1 1.77e-14 |x|=7.16e+01 |ct|=3.88e+02 t=554
+it 55: rank 1.01e+00 | dual eq 4.68e-03 mieig -7.79e-16 | PRIMAL eq 4.63e+01 mineig -4.22e+00 supp 7.97e-02 | f1 1.80e-14 |x|=7.16e+01 |ct|=4.03e+02 t=603
+it 60: rank 1.01e+00 | dual eq 4.55e-03 mieig -1.71e-15 | PRIMAL eq 4.63e+01 mineig -4.14e+00 supp 8.22e-02 | f1 1.81e-14 |x|=7.16e+01 |ct|=4.17e+02 t=651
+it 65: rank 1.01e+00 | dual eq 4.40e-03 mieig -1.35e-15 | PRIMAL eq 4.63e+01 mineig -4.05e+00 supp 8.71e-02 | f1 1.83e-14 |x|=7.17e+01 |ct|=4.33e+02 t=712
+it 70: rank 1.01e+00 | dual eq 4.22e-03 mieig -1.21e-15 | PRIMAL eq 4.63e+01 mineig -3.95e+00 supp 9.31e-02 | f1 1.77e-14 |x|=7.17e+01 |ct|=4.52e+02 t=765
+it 75: rank 1.01e+00 | dual eq 4.01e-03 mieig -1.52e-15 | PRIMAL eq 4.63e+01 mineig -3.84e+00 supp 9.83e-02 | f1 1.75e-14 |x|=7.17e+01 |ct|=4.74e+02 t=818
+it 80: rank 1.01e+00 | dual eq 3.79e-03 mieig -1.56e-15 | PRIMAL eq 4.63e+01 mineig -3.71e+00 supp 1.01e-01 | f1 1.75e-14 |x|=7.17e+01 |ct|=4.97e+02 t=868
+it 85: rank 1.01e+00 | dual eq 3.54e-03 mieig -8.16e-16 | PRIMAL eq 4.63e+01 mineig -3.58e+00 supp 1.02e-01 | f1 1.76e-14 |x|=7.18e+01 |ct|=5.17e+02 t=917
+it 90: rank 1.01e+00 | dual eq 3.27e-03 mieig -1.39e-15 | PRIMAL eq 4.63e+01 mineig -3.43e+00 supp 1.03e-01 | f1 1.70e-14 |x|=7.18e+01 |ct|=5.34e+02 t=965
+it 95: rank 1.01e+00 | dual eq 2.98e-03 mieig -8.67e-16 | PRIMAL eq 4.63e+01 mineig -3.27e+00 supp 1.04e-01 | f1 1.74e-14 |x|=7.18e+01 |ct|=5.47e+02 t=1019
+it 100: rank 1.01e+00 | dual eq 2.68e-03 mieig -8.37e-16 | PRIMAL eq 4.63e+01 mineig -3.11e+00 supp 1.07e-01 | f1 1.81e-14 |x|=7.18e+01 |ct|=5.57e+02 t=1070
+partial saved
+done t=1070

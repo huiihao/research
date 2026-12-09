@@ -1,0 +1,9 @@
+﻿chi_0 = (1+0j)
+sum |chi|^2 = 256.0  expected 256
+direct spot-check max error: 0.0
+A_i: [  1.   0.   0.  60. 195.]  sum: 256.0
+j=0: lhs=1.0000000000 rhs=1.0000000000 EQUAL
+j=1: lhs=0.0000000000 rhs=0.0000000000 EQUAL
+j=2: lhs=0.0000000000 rhs=0.0000000000 EQUAL
+j=3: lhs=60.0000000000 rhs=60.0000000000 EQUAL
+j=4: lhs=195.0000000000 rhs=195.0000000000 EQUAL

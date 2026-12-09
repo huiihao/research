@@ -1,0 +1,121 @@
+=== Kharaghani_Singer: bare loss 0.575336 (147.286/256) good 4 ===
+  [Kharaghani_Singer|warm] start loss 0.143634 (36.770/256) good 1
+         it     1 loss 0.14363384 (36.770/256) good 1/35 min 8.44e-34
+         it    83 loss 0.13086722 (33.502/256) good 1/35 min 9.92e-34
+         it   166 loss 0.12915038 (33.062/256) good 1/35 min 9.85e-34
+         it   249 loss 0.12838900 (32.868/256) good 1/35 min 9.27e-34
+  [Kharaghani_Singer|warm] end loss 0.128366651 (32.8619/256) good 1 good10 1 max 6.224e-03 [163s]
+  [Kharaghani_Singer|rand0] start loss 0.145579 (37.268/256) good 1
+         it     1 loss 0.14557926 (37.268/256) good 1/35 min 8.79e-34
+         it    60 loss 0.13361981 (34.207/256) good 1/35 min 9.31e-34
+         it   120 loss 0.13062186 (33.439/256) good 1/35 min 8.72e-34
+         it   180 loss 0.12926586 (33.092/256) good 1/35 min 8.99e-34
+  [Kharaghani_Singer|rand0] end loss 0.129251356 (33.0883/256) good 1 good10 1 max 6.264e-03 [118s]
+  [Kharaghani_Singer|rand1] start loss 0.144838 (37.079/256) good 1
+         it     1 loss 0.14483848 (37.079/256) good 1/35 min 9.23e-34
+         it    60 loss 0.13270427 (33.972/256) good 1/35 min 8.58e-34
+         it   120 loss 0.12971578 (33.207/256) good 1/35 min 8.41e-34
+         it   180 loss 0.12862742 (32.929/256) good 1/35 min 9.47e-34
+  [Kharaghani_Singer|rand1] end loss 0.128611823 (32.9246/256) good 1 good10 1 max 6.453e-03 [106s]
+=== Kharaghani_Singer: BEST loss 0.128366651 (32.8619/256) good 1 ===
+=== Kharaghani_McF16_Z4: bare loss 0.728516 (186.500/256) good 8 ===
+  [Kharaghani_McF16_Z4|warm] start loss 0.141602 (36.250/256) good 1
+         it     1 loss 0.14160156 (36.250/256) good 1/35 min 8.41e-34
+         it    83 loss 0.11515511 (29.480/256) good 1/35 min 9.69e-34
+         it   166 loss 0.10629580 (27.212/256) good 1/35 min 8.57e-34
+         it   249 loss 0.09911427 (25.373/256) good 1/35 min 8.40e-34
+  [Kharaghani_McF16_Z4|warm] end loss 0.099007301 (25.3459/256) good 1 good10 1 max 4.698e-03 [119s]
+  [Kharaghani_McF16_Z4|rand0] start loss 0.147137 (37.667/256) good 1
+         it     1 loss 0.14713729 (37.667/256) good 1/35 min 8.85e-34
+         it    60 loss 0.12209954 (31.257/256) good 1/35 min 8.71e-34
+         it   120 loss 0.11670147 (29.876/256) good 1/35 min 9.28e-34
+         it   180 loss 0.11328839 (29.002/256) good 1/35 min 8.64e-34
+  [Kharaghani_McF16_Z4|rand0] end loss 0.113227526 (28.9862/256) good 1 good10 1 max 4.593e-03 [77s]
+  [Kharaghani_McF16_Z4|rand1] start loss 0.146830 (37.588/256) good 1
+         it     1 loss 0.14682989 (37.588/256) good 1/35 min 9.17e-34
+         it    60 loss 0.12289482 (31.461/256) good 1/35 min 9.36e-34
+         it   120 loss 0.11742346 (30.060/256) good 1/35 min 8.91e-34
+         it   180 loss 0.11372327 (29.113/256) good 1/35 min 8.96e-34
+  [Kharaghani_McF16_Z4|rand1] end loss 0.113659494 (29.0968/256) good 1 good10 1 max 4.612e-03 [77s]
+=== Kharaghani_McF16_Z4: BEST loss 0.099007301 (25.3459/256) good 1 ===
+=== BushLatin_Singer_OctonionLoop: bare loss 0.458166 (117.291/256) good 4 ===
+  [BushLatin_Singer_OctonionLoop|warm] start loss 0.141843 (36.312/256) good 1
+         it     1 loss 0.14184284 (36.312/256) good 1/35 min 8.29e-34
+         it    83 loss 0.12893231 (33.007/256) good 1/35 min 8.97e-34
+         it   166 loss 0.12633819 (32.343/256) good 1/35 min 9.23e-34
+         it   249 loss 0.12461505 (31.901/256) good 1/35 min 8.97e-34
+  [BushLatin_Singer_OctonionLoop|warm] end loss 0.124552903 (31.8855/256) good 1 good10 1 max 5.626e-03 [134s]
+  [BushLatin_Singer_OctonionLoop|rand0] start loss 0.145855 (37.339/256) good 1
+         it     1 loss 0.14585502 (37.339/256) good 1/35 min 9.00e-34
+         it    60 loss 0.13150204 (33.665/256) good 1/35 min 8.39e-34
+         it   120 loss 0.12835240 (32.858/256) good 1/35 min 8.58e-34
+         it   180 loss 0.12716186 (32.553/256) good 1/35 min 8.25e-34
+  [BushLatin_Singer_OctonionLoop|rand0] end loss 0.127144924 (32.5491/256) good 1 good10 1 max 5.893e-03 [91s]
+  [BushLatin_Singer_OctonionLoop|rand1] start loss 0.146154 (37.415/256) good 1
+         it     1 loss 0.14615356 (37.415/256) good 1/35 min 9.26e-34
+         it    60 loss 0.13188241 (33.762/256) good 1/35 min 8.94e-34
+         it   120 loss 0.12898953 (33.021/256) good 1/35 min 8.79e-34
+         it   180 loss 0.12768367 (32.687/256) good 1/35 min 8.99e-34
+  [BushLatin_Singer_OctonionLoop|rand1] end loss 0.127669638 (32.6834/256) good 1 good10 1 max 5.893e-03 [77s]
+=== BushLatin_Singer_OctonionLoop: BEST loss 0.124552903 (31.8855/256) good 1 ===
+=== BushLatin_Singer_SD16: bare loss 0.475887 (121.827/256) good 4 ===
+  [BushLatin_Singer_SD16|warm] start loss 0.142490 (36.477/256) good 1
+         it     1 loss 0.14248991 (36.477/256) good 1/35 min 8.37e-34
+         it    83 loss 0.12932709 (33.108/256) good 1/35 min 8.68e-34
+         it   166 loss 0.12635339 (32.346/256) good 1/35 min 8.86e-34
+         it   249 loss 0.12541218 (32.106/256) good 1/35 min 9.05e-34
+  [BushLatin_Singer_SD16|warm] end loss 0.125399087 (32.1022/256) good 1 good10 1 max 5.340e-03 [102s]
+  [BushLatin_Singer_SD16|rand0] start loss 0.145616 (37.278/256) good 1
+         it     1 loss 0.14561572 (37.278/256) good 1/35 min 9.11e-34
+         it    60 loss 0.13154681 (33.676/256) good 1/35 min 8.65e-34
+         it   120 loss 0.12833833 (32.855/256) good 1/35 min 8.68e-34
+         it   180 loss 0.12683520 (32.470/256) good 1/35 min 8.56e-34
+  [BushLatin_Singer_SD16|rand0] end loss 0.126818717 (32.4656/256) good 1 good10 1 max 5.607e-03 [74s]
+  [BushLatin_Singer_SD16|rand1] start loss 0.146230 (37.435/256) good 1
+         it     1 loss 0.14623008 (37.435/256) good 1/35 min 9.21e-34
+         it    60 loss 0.13100680 (33.538/256) good 1/35 min 9.02e-34
+         it   120 loss 0.12841023 (32.873/256) good 1/35 min 8.96e-34
+         it   180 loss 0.12725716 (32.578/256) good 1/35 min 8.74e-34
+  [BushLatin_Singer_SD16|rand1] end loss 0.127236491 (32.5725/256) good 1 good10 1 max 5.600e-03 [75s]
+=== BushLatin_Singer_SD16: BEST loss 0.125399087 (32.1022/256) good 1 ===
+=== BushLatin_Sylvester_SD16: bare loss 1.121094 (287.000/256) good 8 ===
+  [BushLatin_Sylvester_SD16|warm] start loss 0.118164 (30.250/256) good 1
+         it     1 loss 0.11816406 (30.250/256) good 1/35 min 8.52e-34
+         it    83 loss 0.09303651 (23.817/256) good 1/35 min 8.84e-34
+         it   166 loss 0.08666101 (22.185/256) good 1/35 min 8.44e-34
+         it   249 loss 0.08644191 (22.129/256) good 1/35 min 8.39e-34
+  [BushLatin_Sylvester_SD16|warm] end loss 0.086441069 (22.1289/256) good 1 good10 1 max 4.936e-03 [104s]
+  [BushLatin_Sylvester_SD16|rand0] start loss 0.159512 (40.835/256) good 1
+         it     1 loss 0.15951178 (40.835/256) good 1/35 min 8.95e-34
+         it    60 loss 0.12143626 (31.088/256) good 1/35 min 8.77e-34
+         it   120 loss 0.11481628 (29.393/256) good 1/35 min 8.63e-34
+         it   180 loss 0.11145338 (28.532/256) good 1/35 min 9.05e-34
+  [BushLatin_Sylvester_SD16|rand0] end loss 0.111419833 (28.5235/256) good 1 good10 1 max 5.399e-03 [67s]
+  [BushLatin_Sylvester_SD16|rand1] start loss 0.160554 (41.102/256) good 1
+         it     1 loss 0.16055445 (41.102/256) good 1/35 min 9.25e-34
+         it    60 loss 0.12079631 (30.924/256) good 1/35 min 9.82e-34
+         it   120 loss 0.11415231 (29.223/256) good 1/35 min 1.01e-33
+         it   180 loss 0.11145314 (28.532/256) good 1/35 min 9.98e-34
+  [BushLatin_Sylvester_SD16|rand1] end loss 0.111423086 (28.5243/256) good 1 good10 1 max 5.104e-03 [65s]
+=== BushLatin_Sylvester_SD16: BEST loss 0.086441069 (22.1289/256) good 1 ===
+=== BushLatin_DFT16_OctonionLoop: bare loss 0.903577 (231.316/256) good 8 ===
+  [BushLatin_DFT16_OctonionLoop|warm] start loss 0.128483 (32.892/256) good 1
+         it     1 loss 0.12848271 (32.892/256) good 1/35 min 4.07e-32
+         it    83 loss 0.11612766 (29.729/256) good 1/35 min 4.07e-32
+         it   166 loss 0.11182546 (28.627/256) good 1/35 min 4.07e-32
+         it   249 loss 0.10882131 (27.858/256) good 1/35 min 4.07e-32
+  [BushLatin_DFT16_OctonionLoop|warm] end loss 0.108707148 (27.8290/256) good 1 good10 1 max 4.656e-03 [90s]
+  [BushLatin_DFT16_OctonionLoop|rand0] start loss 0.153847 (39.385/256) good 1
+         it     1 loss 0.15384711 (39.385/256) good 1/35 min 4.07e-32
+         it    60 loss 0.12419241 (31.793/256) good 1/35 min 4.08e-32
+         it   120 loss 0.11863187 (30.370/256) good 1/35 min 4.07e-32
+         it   180 loss 0.11614686 (29.734/256) good 1/35 min 4.07e-32
+  [BushLatin_DFT16_OctonionLoop|rand0] end loss 0.116114010 (29.7252/256) good 1 good10 1 max 5.078e-03 [69s]
+  [BushLatin_DFT16_OctonionLoop|rand1] start loss 0.154437 (39.536/256) good 1
+         it     1 loss 0.15443706 (39.536/256) good 1/35 min 4.06e-32
+         it    60 loss 0.12401265 (31.747/256) good 1/35 min 4.07e-32
+         it   120 loss 0.11829779 (30.284/256) good 1/35 min 4.06e-32
+         it   180 loss 0.11629143 (29.771/256) good 1/35 min 4.07e-32
+  [BushLatin_DFT16_OctonionLoop|rand1] end loss 0.116264254 (29.7636/256) good 1 good10 1 max 4.795e-03 [65s]
+=== BushLatin_DFT16_OctonionLoop: BEST loss 0.108707148 (27.8290/256) good 1 ===
+worker B done at 19:12:23

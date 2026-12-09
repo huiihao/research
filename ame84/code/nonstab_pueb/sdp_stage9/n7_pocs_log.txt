@@ -1,0 +1,15 @@
+﻿N=170544 blocks=815 t=0
+dropping 1 zero eq rows
+row norms finite: True True
+eq rows 150, ineq rows 6; t=2
+Gram cond 1.67e+17
+python : D:\lefttosolve\agents\nonstab_pueb\sdp_stage9\n7_pocs.py:105: ComplexWarning: Casting complex values to real d
+iscards the imaginary part
+At line:1 char:352
++ ... nonstab_pueb\sdp_stage9; python n7_pocs.py *> n7_pocs_log.txt; Write- ...
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\lefttosolve\... imaginary part:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  rineq=max(0.0,float(np.max(Bin-In@x)))
+FEASIBLE at it 90: eq 4.06e-07 ineq 0.00e+00 mineig -9.72e-16

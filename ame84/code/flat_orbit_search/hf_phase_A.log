@@ -1,0 +1,121 @@
+=== H4xDFT64: bare loss 3.008016 (770.052/256) good 8 ===
+  [H4xDFT64|warm] start loss 0.083784 (21.449/256) good 6
+         it     1 loss 0.08378439 (21.449/256) good 6/35 min 3.15e-31
+         it    83 loss 0.07349834 (18.816/256) good 1/35 min 3.15e-31
+         it   166 loss 0.07335079 (18.778/256) good 3/35 min 3.15e-31
+         it   249 loss 0.07335076 (18.778/256) good 3/35 min 3.15e-31
+  [H4xDFT64|warm] end loss 0.073350758 (18.7778/256) good 3 good10 3 max 4.244e-03 [110s]
+  [H4xDFT64|rand0] start loss 0.175190 (44.849/256) good 1
+         it     1 loss 0.17519024 (44.849/256) good 1/35 min 3.15e-31
+         it    60 loss 0.11688508 (29.923/256) good 1/35 min 3.15e-31
+         it   120 loss 0.10871125 (27.830/256) good 1/35 min 3.15e-31
+         it   180 loss 0.10522454 (26.937/256) good 1/35 min 3.14e-31
+  [H4xDFT64|rand0] end loss 0.105182118 (26.9266/256) good 1 good10 1 max 4.436e-03 [91s]
+  [H4xDFT64|rand1] start loss 0.169427 (43.373/256) good 1
+         it     1 loss 0.16942653 (43.373/256) good 1/35 min 3.15e-31
+         it    60 loss 0.11760089 (30.106/256) good 1/35 min 3.15e-31
+         it   120 loss 0.10947352 (28.025/256) good 1/35 min 3.15e-31
+         it   180 loss 0.10551318 (27.011/256) good 1/35 min 3.15e-31
+  [H4xDFT64|rand1] end loss 0.105462282 (26.9983/256) good 1 good10 1 max 4.471e-03 [79s]
+=== H4xDFT64: BEST loss 0.073350758 (18.7778/256) good 3 ===
+=== F4xDFT64: bare loss 3.008016 (770.052/256) good 8 ===
+  [F4xDFT64|warm] start loss 0.082404 (21.095/256) good 6
+         it     1 loss 0.08240398 (21.095/256) good 6/35 min 3.15e-31
+         it    83 loss 0.07910125 (20.250/256) good 1/35 min 3.15e-31
+         it   166 loss 0.07616017 (19.497/256) good 1/35 min 3.15e-31
+         it   249 loss 0.07251447 (18.564/256) good 1/35 min 3.15e-31
+  [F4xDFT64|warm] end loss 0.072479077 (18.5546/256) good 1 good10 1 max 9.023e-03 [120s]
+  [F4xDFT64|rand0] start loss 0.175261 (44.867/256) good 1
+         it     1 loss 0.17526065 (44.867/256) good 1/35 min 3.15e-31
+         it    60 loss 0.11671111 (29.878/256) good 1/35 min 3.15e-31
+         it   120 loss 0.10863292 (27.810/256) good 1/35 min 3.15e-31
+         it   180 loss 0.10495957 (26.870/256) good 1/35 min 3.15e-31
+  [F4xDFT64|rand0] end loss 0.104910324 (26.8570/256) good 1 good10 1 max 4.255e-03 [75s]
+  [F4xDFT64|rand1] start loss 0.169289 (43.338/256) good 1
+         it     1 loss 0.16928900 (43.338/256) good 1/35 min 3.15e-31
+         it    60 loss 0.11722410 (30.009/256) good 1/35 min 3.15e-31
+         it   120 loss 0.10966121 (28.073/256) good 1/35 min 3.15e-31
+         it   180 loss 0.10593604 (27.120/256) good 1/35 min 3.15e-31
+  [F4xDFT64|rand1] end loss 0.105883067 (27.1061/256) good 1 good10 1 max 4.476e-03 [60s]
+=== F4xDFT64: BEST loss 0.072479077 (18.5546/256) good 1 ===
+=== H4xSinger64: bare loss 1.431765 (366.532/256) good 2 ===
+  [H4xSinger64|warm] start loss 0.116203 (29.748/256) good 1
+         it     1 loss 0.11620331 (29.748/256) good 1/35 min 8.37e-34
+         it    83 loss 0.11251823 (28.805/256) good 1/35 min 1.00e-33
+         it   166 loss 0.11155451 (28.558/256) good 1/35 min 9.23e-34
+         it   249 loss 0.11131555 (28.497/256) good 1/35 min 8.84e-34
+  [H4xSinger64|warm] end loss 0.111313870 (28.4964/256) good 1 good10 1 max 3.654e-03 [84s]
+  [H4xSinger64|rand0] start loss 0.155269 (39.749/256) good 1
+         it     1 loss 0.15526859 (39.749/256) good 1/35 min 8.87e-34
+         it    60 loss 0.12673297 (32.444/256) good 1/35 min 8.51e-34
+         it   120 loss 0.12332930 (31.572/256) good 1/35 min 8.32e-34
+         it   180 loss 0.12116691 (31.019/256) good 1/35 min 8.45e-34
+  [H4xSinger64|rand0] end loss 0.121128188 (31.0088/256) good 1 good10 1 max 3.789e-03 [68s]
+  [H4xSinger64|rand1] start loss 0.151184 (38.703/256) good 1
+         it     1 loss 0.15118357 (38.703/256) good 1/35 min 9.15e-34
+         it    60 loss 0.12724657 (32.575/256) good 1/35 min 8.62e-34
+         it   120 loss 0.12228196 (31.304/256) good 1/35 min 8.80e-34
+         it   180 loss 0.11946516 (30.583/256) good 1/35 min 8.87e-34
+  [H4xSinger64|rand1] end loss 0.119434781 (30.5753/256) good 1 good10 1 max 3.743e-03 [79s]
+=== H4xSinger64: BEST loss 0.111313870 (28.4964/256) good 1 ===
+=== F4xSinger64: bare loss 1.431765 (366.532/256) good 2 ===
+  [F4xSinger64|warm] start loss 0.116288 (29.770/256) good 1
+         it     1 loss 0.11628819 (29.770/256) good 1/35 min 8.42e-34
+         it    83 loss 0.11315475 (28.968/256) good 1/35 min 8.61e-34
+         it   166 loss 0.11210423 (28.699/256) good 1/35 min 8.83e-34
+         it   249 loss 0.11183359 (28.629/256) good 1/35 min 9.39e-34
+  [F4xSinger64|warm] end loss 0.111832588 (28.6291/256) good 1 good10 1 max 3.753e-03 [109s]
+  [F4xSinger64|rand0] start loss 0.155335 (39.766/256) good 1
+         it     1 loss 0.15533543 (39.766/256) good 1/35 min 9.49e-34
+         it    60 loss 0.12690037 (32.486/256) good 1/35 min 8.84e-34
+         it   120 loss 0.12328637 (31.561/256) good 1/35 min 8.57e-34
+         it   180 loss 0.12187325 (31.200/256) good 1/35 min 8.54e-34
+  [F4xSinger64|rand0] end loss 0.121854587 (31.1948/256) good 1 good10 1 max 3.801e-03 [53s]
+  [F4xSinger64|rand1] start loss 0.151208 (38.709/256) good 1
+         it     1 loss 0.15120835 (38.709/256) good 1/35 min 9.08e-34
+         it    60 loss 0.12701462 (32.516/256) good 1/35 min 9.19e-34
+         it   120 loss 0.12287154 (31.455/256) good 1/35 min 8.73e-34
+         it   180 loss 0.12055353 (30.862/256) good 1/35 min 8.69e-34
+  [F4xSinger64|rand1] end loss 0.120520185 (30.8532/256) good 1 good10 1 max 3.769e-03 [57s]
+=== F4xSinger64: BEST loss 0.111832588 (28.6291/256) good 1 ===
+=== Singer256: bare loss 0.645338 (165.207/256) good 1 ===
+  [Singer256|warm] start loss 0.125430 (32.110/256) good 1
+         it     1 loss 0.12542953 (32.110/256) good 1/35 min 8.46e-34
+         it    83 loss 0.12192517 (31.213/256) good 1/35 min 8.90e-34
+         it   166 loss 0.12141005 (31.081/256) good 1/35 min 9.50e-34
+         it   249 loss 0.12123211 (31.035/256) good 1/35 min 9.48e-34
+  [Singer256|warm] end loss 0.121228941 (31.0346/256) good 1 good10 1 max 3.712e-03 [74s]
+  [Singer256|rand0] start loss 0.127865 (32.733/256) good 1
+         it     1 loss 0.12786485 (32.733/256) good 1/35 min 8.86e-34
+         it    60 loss 0.12318485 (31.535/256) good 1/35 min 8.90e-34
+         it   120 loss 0.12234549 (31.320/256) good 1/35 min 9.52e-34
+         it   180 loss 0.12191310 (31.210/256) good 1/35 min 9.54e-34
+  [Singer256|rand0] end loss 0.121906170 (31.2080/256) good 1 good10 1 max 3.726e-03 [53s]
+  [Singer256|rand1] start loss 0.127594 (32.664/256) good 1
+         it     1 loss 0.12759387 (32.664/256) good 1/35 min 9.27e-34
+         it    60 loss 0.12314217 (31.524/256) good 1/35 min 8.64e-34
+         it   120 loss 0.12236941 (31.327/256) good 1/35 min 9.66e-34
+         it   180 loss 0.12195993 (31.222/256) good 1/35 min 9.92e-34
+  [Singer256|rand1] end loss 0.121954465 (31.2203/256) good 1 good10 1 max 3.737e-03 [53s]
+=== Singer256: BEST loss 0.121228941 (31.0346/256) good 1 ===
+=== McFarland256_SD16: bare loss 1.011719 (259.000/256) good 8 ===
+  [McFarland256_SD16|warm] start loss 0.119263 (30.531/256) good 1
+         it     1 loss 0.11926270 (30.531/256) good 1/35 min 8.66e-34
+         it    83 loss 0.10137046 (25.951/256) good 1/35 min 9.12e-34
+         it   166 loss 0.09673382 (24.764/256) good 1/35 min 8.53e-34
+         it   249 loss 0.09560715 (24.475/256) good 1/35 min 8.28e-34
+  [McFarland256_SD16|warm] end loss 0.095585916 (24.4700/256) good 1 good10 1 max 4.698e-03 [74s]
+  [McFarland256_SD16|rand0] start loss 0.154104 (39.451/256) good 1
+         it     1 loss 0.15410417 (39.451/256) good 1/35 min 8.94e-34
+         it    60 loss 0.12199078 (31.230/256) good 1/35 min 9.01e-34
+         it   120 loss 0.11556466 (29.585/256) good 1/35 min 9.00e-34
+         it   180 loss 0.11289519 (28.901/256) good 1/35 min 8.67e-34
+  [McFarland256_SD16|rand0] end loss 0.112860577 (28.8923/256) good 1 good10 1 max 4.795e-03 [54s]
+  [McFarland256_SD16|rand1] start loss 0.154884 (39.650/256) good 1
+         it     1 loss 0.15488350 (39.650/256) good 1/35 min 9.20e-34
+         it    60 loss 0.12115424 (31.015/256) good 1/35 min 9.29e-34
+         it   120 loss 0.11641703 (29.803/256) good 1/35 min 9.35e-34
+         it   180 loss 0.11350390 (29.057/256) good 1/35 min 9.02e-34
+  [McFarland256_SD16|rand1] end loss 0.113468939 (29.0480/256) good 1 good10 1 max 4.760e-03 [54s]
+=== McFarland256_SD16: BEST loss 0.095585916 (24.4700/256) good 1 ===
+worker A done at 19:06:37

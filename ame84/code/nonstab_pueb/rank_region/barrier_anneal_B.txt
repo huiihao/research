@@ -1,0 +1,18 @@
+=== rand 0 1e-3 1e-4 60 0.005 ===
+[rand s0 e0.001 l0.0001] it 30 L2 0.088151210 (22.5667/256) maxd 0.6521/256 minEv 6.28e-09 ranks [256] lam 2.98e-06 [42s]
+[rand s0 e0.001 l0.0001] it 40 L2 0.086282718 (22.0884/256) maxd 0.6378/256 minEv 7.10e-09 ranks [256] lam 9.25e-07 [55s]
+[rand s0 e0.001 l0.0001] it 50 L2 0.084879730 (21.7292/256) maxd 0.6271/256 minEv 1.82e-08 ranks [256] lam 2.87e-07 [67s]
+[rand s0 e0.001 l0.0001] it 59 L2 0.083858962 (21.4679/256) maxd 0.6194/256 minEv 2.34e-09 ranks [256] lam 1.00e-07 [80s]
+[rand s0] DONE best L2 0.083858962 (21.467894/256) maxd 2.419447e-03 minEv 2.343e-09 ranks [256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_rand_s0_e0.001_l0.0001.npy
+=== rank128_five 0 1e-3 1e-4 60 0.005 ===
+[rank128_five s0 e0.001 l0.0001] it 30 L2 0.090483606 (23.1638/256) maxd 0.6822/256 minEv 1.50e-09 ranks [256] lam 2.98e-06 [37s]
+[rank128_five s0 e0.001 l0.0001] it 40 L2 0.088417907 (22.6350/256) maxd 0.6633/256 minEv 2.69e-09 ranks [256] lam 9.25e-07 [48s]
+[rank128_five s0 e0.001 l0.0001] it 50 L2 0.086834197 (22.2296/256) maxd 0.6486/256 minEv 3.82e-10 ranks [256] lam 2.87e-07 [60s]
+[rank128_five s0 e0.001 l0.0001] it 59 L2 0.085661624 (21.9294/256) maxd 0.6377/256 minEv 4.03e-09 ranks [256] lam 1.00e-07 [71s]
+[rank128_five s0] DONE best L2 0.085661624 (21.929376/256) maxd 2.491208e-03 minEv 4.031e-09 ranks [256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_rank128_five_s0_e0.001_l0.0001.npy
+=== rank128_seven 0 1e-3 1e-4 60 0.005 ===
+[rank128_seven s0 e0.001 l0.0001] it 30 L2 0.090067941 (23.0574/256) maxd 0.6931/256 minEv 6.08e-10 ranks [256] lam 2.98e-06 [41s]
+[rank128_seven s0 e0.001 l0.0001] it 40 L2 0.088044072 (22.5393/256) maxd 0.6708/256 minEv 2.09e-09 ranks [256] lam 9.25e-07 [48s]
+[rank128_seven s0 e0.001 l0.0001] it 50 L2 0.086507927 (22.1460/256) maxd 0.6547/256 minEv 1.28e-08 ranks [256] lam 2.87e-07 [55s]
+[rank128_seven s0 e0.001 l0.0001] it 59 L2 0.085379569 (21.8572/256) maxd 0.6432/256 minEv 5.37e-09 ranks [256] lam 1.00e-07 [61s]
+[rank128_seven s0] DONE best L2 0.085379569 (21.857170/256) maxd 2.512557e-03 minEv 5.372e-09 ranks [256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_rank128_seven_s0_e0.001_l0.0001.npy

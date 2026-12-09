@@ -1,0 +1,4 @@
+### scaled x qudit target weight-only
+X-SCALED n=8 q=16 D=4 delta=5 parity=False solver=SCS
+  status=optimal free=112 blocks=25 blockdim=95
+  max equality residual 3.60e-08 | min block eigenvalue -3.60e-08

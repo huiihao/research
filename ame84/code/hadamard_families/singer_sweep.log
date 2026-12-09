@@ -1,0 +1,19 @@
+Singer D natural                              Hres=0.00e+00 good= 1/35 total=0.6453380883 (= 165.206551/256)
+    worst bad cuts:
+      S=(0, 3, 4, 7) loss=0.07334502
+      S=(0, 1, 4, 5) loss=0.07334502
+      S=(0, 2, 4, 6) loss=0.04811302
+      S=(0, 3, 4, 5) loss=0.02056669
+      S=(0, 1, 5, 6) loss=0.02056669
+      S=(0, 3, 6, 7) loss=0.02054368
+--- multipliers k*D ---
+multiplier sweep: max good 1 at mult1 min total 0.6381327956914902
+good-count distribution over multipliers: Counter({1: 128})
+--- translations D+s ---
+translation sweep: max good 1 good-count distribution: Counter({1: 255})
+min total over translations: 0.6442452445626259
+--- random affine maps kD+s ---
+affine sample: max good 1 good-count distribution: Counter({1: 200})
+
+OVERALL max good: 1
+OVERALL min total: 0.6381327956914902

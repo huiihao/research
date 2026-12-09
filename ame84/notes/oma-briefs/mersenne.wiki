@@ -1,0 +1,8 @@
+#REDIRECT [[Mersenne prime]]
+
+{{redirect category shell|
+{{R to subtopic}}
+{{R with Wikidata item}}
+}}
+
+[[Category:Integer sequences]]

@@ -1,0 +1,948 @@
+                                                Absolutely maximally entangled states in composite dimensions beyond product
+                                                                                constructions
+                                                                                                    Palash Pandya1, 2
+                                                   1
+                                                       Center for Theoretical Physics, Polish Academy of Sciences, Aleja Lotników 32/46, 02-668 Warsaw, Poland
+                                                                      2
+                                                                        Center for Quantum-Enabled Computing, Center for Theoretical Physics,
+                                                                     Polish Academy of Sciences, Aleja Lotników 32/46, 02-668 Warsaw, Poland
+                                                                                               (Dated: December 2, 2026)
+                                                               Absolutely maximally entangled (AME) states in a composite local dimension can exist even when
+                                                            one of the local factors admits no AME state, so that no product construction is available. Such
+                                                            states are superpositions of product branches whose interference cancels on every balanced cut. We
+                                                            compare two ways of achieving this. In coupled constructions a uniform mixed state of the small
+                                                            factor is attached to projected branches of an AME parent, which removes the interference on every
+                                                            cut. In mixed-phase constructions the two factors cancel it together. We state the coupling for
+arXiv:2612.00509v1 [quant-ph] 30 Nov 2026
+
+
+
+
+                                                            arbitrary seed dimension and spectrum and construct low-rank ternary, four-level and six-level seeds.
+                                                            They give AME(11, 30), AME(11, d) for every integer d > 10 except possibly 12, and AME(13, d) for
+                                                            every integer d ≥ 421. Writing Kitamura’s mixed-phase form over odd finite fields, we obtain an
+                                                            AME(13, 26) state, below the thirteen-party range of the published coupled-branch families, whose
+                                                            coupling is given by Hermite interpolation. Finally, six-level examples show both continuous freedom
+                                                            and local isolation. Exact deformation tests give families containing uncountably many inequivalent
+                                                            states, while Kitamura’s AME(9, 6) state and 210 further nine-party states are locally isolated among
+                                                            all AME states, up to local unitaries.
+
+
+                                                                I.   INTRODUCTION                               when N is divisible by four [21]. Whenever AME(N, 2)
+                                                                                                                or AME(N, 3) is missing, an AME(N, 2q) or AME(N, 3q)
+                                               A pure state of N parties, each with d levels, is abso-          state therefore cannot be a product of a state of all small
+                                            lutely maximally entangled, AME(N, d), if every reduc-              registers and a state of all large registers.
+                                            tion to k = ⌊N/2⌋ parties is maximally mixed,                          Two kinds of construction go beyond such products.
+                                                                                                                The first superposes product branches. Shi, Zhang, Zhao
+                                                         ρA = TrAc |ψ⟩⟨ψ| =
+                                                                               IA
+                                                                                  ,     |A| = k.         (1)    and Li paired logical states of the Steane code with
+                                                                               dk                               odd-dimensional graph states to obtain AME(7, 6) and,
+                                            Any group of at most half of the parties then sees a                more generally, AME(7, 2q) [22]. Kitamura’s AME(11, 10)
+                                            completely random state, and all information sits in corre-         state [23] and the AME(9, 10) state of the Atlas li-
+                                            lations with the rest. This makes AME states the natural            brary [24], reported in Ref. [25], pair several qubit states
+                                            resource for quantum secret sharing, perfect tensors in             with five-level states whose cross terms vanish. In Ref. [26]
+                                            holographic codes and teleportation between arbitrary               we turned this into explicit families AME(N, 2q) for odd
+                                            groups of parties [1–4]. Circuit and analog preparation             N and large odd prime powers q, and completed the clas-
+                                            protocols are available for selected small AME states [5, 6].       sification at nine parties. The second kind uses a single
+                                            More generally, a density matrix, pure or mixed, is called          phase formula. Kitamura found an AME(9, 6) state in
+                                            k-uniform when all its k-party reductions are maximally             which every amplitude has the same modulus and the
+                                            mixed [7, 8]. An AME state is a pure ⌊N/2⌋-uniform                  phase is a sign times a power of e2πi/3 , and proved it
+                                            state.                                                              in Lean by a cancellation certificate [27]. Hontarenko
+                                               For which N and d AME states exist is a long-standing            and Życzkowski described the six-level states of Shi et
+                                            question, collected in the table of Huber and Wyderka [9].          al. and Kitamura through complex Hadamard blocks and
+                                            When d = q is a prime power, Reed–Solomon codes give                fractional Latin squares [28].
+                                            AME(N, q) for all N ≤ q + 1 [10, Theorem 2], and for                   The two approaches are complementary, and this paper
+                                            odd q the range extends to N ≤ 2q [11, Theorem 1].                  puts them in one picture. In both, a reduced state of
+                                            Composite dimensions are harder. If d = rq, the tensor              the superposition contains interference between branches,
+                                            product of an AME(N, r) and an AME(N, q) state is                   and the interference must cancel. Coupled constructions
+                                            AME(N, d) [12, 13], but this needs both factors. For r = 2          let the large factor remove all of it on every cut. This is
+                                            this fails at once: AME states of qubits exist only for             modular and proves infinite families at once, but it needs
+                                            N = 2, 3, 5, 6 [7, 14–16]. For r = 3 there is no AME(N, 3)          many orthogonal branches, hence a large q. At thirteen
+                                            for N = 8, 12 ≤ N ≤ 14 and N ≥ 16 [17, Sec. IX], and the            parties, for example, the families of Ref. [26] start at
+                                            cases N = 11, 15 are open [9]. Standard six-dimensional             q = 17. In mixed-phase states the two factors cancel the
+                                            Pauli stabilizer states and pure Z6 graph states factor, up         interference together. This can reach smaller q, but each
+                                            to local changes of basis, into binary and ternary parts            state is a finite combinatorial object that has to be found
+                                            and inherit the qubit obstruction [18–20]. Independently,           and verified.
+                                            canonical Zd graph states with even d cannot be AME                    The new results are the following. (i) Low-rank uniform
+                                                                                                                             2
+
+mixtures of ternary, four-level and six-level parties, which    themselves products, their two parts can divide the cuts
+serve as small factors in the coupling (Proposition 1). (ii)    between them, each removing the cross terms that the
+A six-level mixture obtained by merging branches whose          other leaves. (c) In the third way, cross terms that survive
+interference is removed by different factors on different       individually cancel in the sum. In the mixed-phase states
+cuts, and from it an AME(11, 30) state. (iii) Explicit          of Sec. IV the branches are labelled by binary strings. The
+thresholds: AME(11, d) for every d > 10 except pos-             sum over the traced q-level digits removes some coherences
+sibly 12, and AME(13, d) for every d ≥ 421. (iv) An             outright, and the sum over traced binary strings cancels
+AME(13, 26) state of mixed-phase form, with a closed-           the rest as a whole.
+form coupling and a short proof. (v) Exact deformation             Vanishing of the large factor’s off-diagonal blocks is
+and isolation results for six-level mixed-phase states of       a property of the q-level states alone and is supplied by
+seven and nine parties.                                         a standard object, as shown in Sec. III. The other two
+   Section II explains the common picture. Section III          ways require weaker conditions on each factor but a joint
+states the coupling for any small factor and builds the         design.
+seeds. Section IV writes mixed-phase states over any
+odd finite field, shows how the coupled construction sits
+inside them and gives the AME(13, 26) state. Section V           III.   COUPLING WITH ANY SMALL FACTOR
+examines how much freedom such states have. Section VI
+collects the limits of both approaches and open cases.                            A.    The construction
+Proofs, data and the sources of all parent states are in
+the appendices.                                                    Branches with maximally mixed diagonal blocks and
+                                                                vanishing off-diagonal blocks come from an AME state
+                                                                with one more party [2, 13, 26, 31, 32]. Let Φ be AME(N +
+      II.   HOW INTERFERENCE BETWEEN                            1, q) on N physical parties and one reference, and project
+             BRANCHES DISAPPEARS                                                                          √
+                                                                the reference onto basis states, |vµ ⟩ = q ⟨µ|ref |Φ⟩. For
+                                                                N = 2k + 1, the reference together with any k physical
+   Let each party hold an r-level system and a q-level          parties forms at most half of the N + 1 parties, so its
+system, identified with one rq-level system by |b⟩r |j⟩q ↔      reduction is maximally mixed. Read in the basis of the
+|qb + j⟩rq . A reduction to a set A keeps both systems of       reference, this says exactly that the q projected states
+every party in A. Consider a superposition of product           have maximally mixed diagonal blocks and vanishing off-
+branches,                                                       diagonal blocks on every k-set [26, App. A]. We call Φ the
+                       Xp                                       parent. It supplies up to q such branches. The parents
+                |Ψ⟩ =        λµ |uµ ⟩ ⊗ |vµ ⟩,           (2)    used in this paper and their sources are listed in Table II
+                        µ                                       of Appendix A.
+                                                                   On the small side a k-uniform mixture is all that is
+where uµ are N -party states of the small systems, vµ of        needed. Diagonalizing it gives orthonormal uµ and prob-
+the large ones, and λµ are probabilities. Its reduction to      abilities λµ , and Eq. (2) with one parent branch per
+A is                                                            eigenvector gives an AME state (Fig. 2). We call the
+           Xp                                                   mixture the seed.
+     ρA =        λµ λν TrAc |uµ ⟩⟨uν | ⊗ TrAc |vµ ⟩⟨vν |. (3)
+            µ,ν                                                 Theorem 1. Let N = 2k + 1. If there is a k-uniform
+                                                                density matrix of N parties with local dimension r and
+The terms with µ = ν are diagonal in the branch in-             rank R, and an AME(N + 1, q) state with q ≥ R, then an
+dices. For µ ̸= ν, the partial traces TrAc |uµ ⟩⟨uν | and       AME(N, rq) state exists.
+TrAc |vµ ⟩⟨vν | will be called off-diagonal blocks in the                                          PR
+branch indices. Their tensor products are the interference      Proof. Write the seed as ρ = µ=1 λµ |uµ ⟩⟨uµ | with or-
+terms. For Ψ to be AME, the full sum must equal the max-        thonormal uµ , and take R projected branches v1 , . . . , vR of
+imally mixed state on every cut. Related constructions          the parent, which is possible because R ≤ q. They satisfy
+combine classical MDS codewords with uniform quantum            TrAc |vµ ⟩⟨vν | = δµν IA /q k on every k-party set A, and tak-
+bases [29], or build uniform states of parties with unequal     ing the trace shows thatPthey are orthonormal. Define Ψ
+local dimensions from codes and phase matrices [30].            by Eq. (2). Its norm is µ λµ = 1. For every k-party set
+   The interference can disappear in three ways, illustrated    A, Eq. (3) gives ρA =          µ λµ TrA |uµ ⟩⟨uµ | ⊗ IA /q =
+                                                                                             P                            k
+                                                                                                        c
+
+in Fig. 1. In the first two a cross term vanishes because one   TrAc ρ ⊗ IA /q k = IA /(rq)k , because ρ is k-uniform. Since
+of its two off-diagonal blocks vanishes. (a) In a coupled       k = ⌊N/2⌋, the state Ψ is AME(N, rq).
+construction the q-level states have vanishing off-diagonal
+blocks for every pair of branches and every cut, and their         For qubits, r = 2, with arbitrary probabilities this
+diagonal   blocks are IA /q k . Equation (3) then becomes      is Proposition II.1 of Ref. [26], following Refs. [22, 23],
+     µ λµ TrA |uµ ⟩⟨uµ | ⊗IA /q . The small states need not     and the identity behind it holds in any dimension [32].
+                                 k
+  P
+               c
+
+be AME, or even orthogonal. Only their mixture must             Theorem 1 extends this mechanism to general r and spec-
+be k-uniform. (b) When the branches of one factor are           trum. It shows that the small factor enters only through
+                                                                                                                                          3
+
+  (a) One block vanishes                          (b) Either block vanishes                    (c) Contributions cancel
+  Coupled construction                            Merged seed for AME(11, 30)                  Mixed-phase state
+
+       All cross terms, on every cut               333 cuts                                        Trace out j ∈ Ac
+
+
+      any         ⊗     0      =        0                0     ⊗     any     =       0               +    +           −   =         0
+
+     small             large           cross         qubit          qutrit       cross term      xj = 0          xj = 1       one entry
+     factor           factor           term
+                                                   Other 129 cuts                               sign +1         sign −1         of ρA
+        The small factor’s mixture                                                                After the q-level sum survives,
+    supplies the uniform diagonal part.                 ̸= 0   ⊗      0      =       0                summing over xj gives
+                                                                                                           t + (−t) = 0.
+                                                     qubit          qutrit       cross term
+      Zero before adding terms                          Zero before adding terms                   Zero after adding terms
+
+
+FIG. 1. Where interference disappears. In (a) and (b), squares represent off-diagonal blocks after tracing the complement of A,
+and ⊗ combines the factors. A square marked 0 vanishes. A dashed square marked “any” is unrestricted and may also vanish.
+(a) The large factor removes every cross term on every cut. (b) The merged six-level seed uses the qubit zero on 333 cuts and
+the qutrit zero on the other 129, before coupling to a five-level parent. (c) For an entry surviving the q-level sum, the sum
+over a traced binary digit xj whose factor in Eq. (7) vanishes pairs contributions with signs +1 and −1 at xj = 0 and 1. Only
+the outlined off-diagonal entry, of magnitude |t| in each contribution, is shown cancelling. Other entries and the shading are
+schematic. AME also requires the diagonal sum to be maximally mixed.
+
+
+          r levels, rank R
+    seed: P                            parent Φ: AME(N +1, q)                             B.   Seeds of small rank
+     ρ=       λ |u ⟩⟨uµ |
+            µ µ µ
+                                         project the reference
+          k-uniform                       onto R ≤ q labels
+                                                                          An isolated party. If g is AME(2k, r), then Ir /r on one
+        uµ , λµ                                    vµ
+                                                                       extra party times |g⟩⟨g| is k-uniform on 2k + 1 parties,
+                                                                       with rank r. For qutrits this gives a rank-three seed at
+                         P p
+                  |Ψ⟩ =     µ
+                                 λµ |uµ ⟩ ⊗ |vµ ⟩
+       off-diagonal blocks of the vµ vanish on every k-set             eleven parties from AME(10, 3). A rank-three eleven-
+                        so ρA = IA /(rq)k                              qutrit mixture of this uniformity was also obtained earlier
+                                                                       from orthogonal arrays [34].
+FIG. 2. The coupling of Theorem 1. Each eigenvector of the                Stabilizer mixtures. For prime local dimension p, a
+small-factor mixture is paired with one projected branch of            stabilizer code projector with code space of dimension
+the parent. The weights λµ may be unequal. The rank R                  pκ , normalized to trace one, has rank pκ . It is k-uniform
+decides how many parent branches are needed, and hence the             exactly when every nonidentity stabilizer acts on more
+smallest usable q.                                                     than k parties. Every such mixture is the reduction of a
+                                                                       graph state on N + κ vertices, of which κ are reference
+                                                                       vertices that are traced out [35, 36]. Uniformity becomes
+the rank of a uniform mixture. The proof uses neither                  a rank condition on the adjacency matrix: for every set
+a field structure nor a flat spectrum, nor that r and q                A of k physical vertices, the block connecting A to all
+are coprime, and q need not be a prime power. Within                   other vertices, references included, must have rank k. For
+this mechanism the condition q ≥ R cannot be relaxed.                  four-level parties we use binary graphs on pairs of qubits
+The bound concerns the number K of orthonormal q-                      and count supports by physical parties, which includes
+level branches satisfying TrT |vµ ⟩⟨vν | = δµν IA /q k on every        stabilizers outside a scalar F4 -linear description. A local
+k-party set A, where T = Ac . It is a property of the                  search on this condition reproduces the known AME(9, 3)
+branches and does not depend on their weights. Purifying               state and the qubit mixtures of Refs. [23, 26], and finds
+their equal mixture and applying strong subadditivity                  the following.
+to a split into k, k and 1 parties gives K ≤ q [26]. For
+even N , at most one branch can satisfy this condition                 Proposition 1. There are 6-uniform ternary stabilizer
+with k = N/2. Across a balanced cut, each branch has a                 mixtures of 13 parties with rank 9, 7-uniform ternary
+coefficient matrix proportional to a unitary, so the partial           stabilizer mixtures of 15 parties with rank 27, and 6-
+trace between two distinct branches cannot vanish.                     uniform four-level mixtures of 13 parties with rank 4.
+   Which small factors r have k-uniform mixtures of small                The graphs are given in Appendix B. The four-level
+rank? Pure AME states have rank one. When AME(N, r)                    seeds come from an exhaustive search over graphs invari-
+is missing, the best substitute is a mixture of rank as small          ant under a cyclic shift of the parties. No such graph is
+as possible. Uniform mixtures have been constructed from               AME(13, 4), but the best ones fail on only 12 of the 792
+Pauli operators and from orthogonal arrays [33, 34], but               cuts through party 0, each by a single dimension. Adding
+for coupling their rank is what matters.                               two reference qubits repairs all of them.
+                                                                                                                             4
+
+   Products and rank reduction. Taking tensor products
+                                                                TABLE I. Consequences of the constructions. Here q is a
+of corresponding local subsystems preserves k-uniformity
+                                                                prime power and (r, R) the local dimension and rank of the
+and multiplies the ranks. For the products of qubit and         seed. The integer-coverage rows combine pure states, parents,
+qutrit seeds at thirteen and fifteen parties, two commuting     seeds and products. The last column lists the dimensions for
+logical operators of order six define a positive, normalized    which the state is written out in this paper, together with its
+density matrix on the product seed’s support. It has            data in Appendix D or in the companion repository [41]. The
+the same k-party reductions and unequal eigenvalues,            last row is obtained by mixed-phase cancellation (Sec. IV).
+with rank reduced from 144 to 64 and from 216 to 96,
+respectively. Theorem 1 therefore applies.                      N      local dimension          seed (r, R)       written out
+   Lower bounds on the rank. Weight distributions of a k-       11     3q, q ≥ 5                (3, 3)
+uniform mixture obey the quantum MacWilliams identity           11     6q, q ≥ 5                (6, 3), merged    30
+and shadow inequalities [15, 17]. Linear programming            11     every d > 10, d ̸= 12    all
+on these quantities bounds the parameters of pure k-            13     3q, q ≥ 9                (3, 9)            39, 87
+uniform states [37]. For mixtures we work with average          13     4q, q ≥ 5                (4, 4)
+marginal purities and add constraints that follow from a        13     every d ≥ 421            all
+bounded rank, among them Tr ρ2 ≥ 1/R. Exact rational            15     3q, q ≥ 27               (3, 27)           87
+certificates then give lower bounds, for instance rank at
+                                                                13     26                       mixed phase       26
+least 3 for ternary mixtures at thirteen parties, and they
+reproduce the qubit bounds of Ref. [26]. The program and
+the certificates are given in Appendix C. The constructed
+ranks are still far from these bounds (Table III).                                D.    Existence ranges
+
+
+                                                                   Table I lists the consequences. At eleven parties a
+      C.     Cancellation divided between factors:              rank-three ternary seed and parents AME(12, q) give
+                       AME(11,30)
+                                                                AME(11, 3q) for every prime power q ≥ 5, and the merged
+                                                                seed gives AME(11, 6q) for the same q. Together with the
+   Seeds can also be lowered in rank by merging branches.       known pure states [9], Kitamura’s AME(11, 10) [23] and
+If two orthonormal branches ϕi , ϕj of a k-uniform equal        products, every integer d > 10 is covered except d = 12.
+mixture have vanishing off-diagonal blocks on every k-set,      At thirteen and fifteen parties, AME(N, 3) is missing or
+their normalized equal superposition can replace the pair,      unknown, and the ternary seeds give AME(13, 3q) for
+with the pair’s total weight, and every required reduction      prime powers q ≥ 9 and AME(15, 3q) for q ≥ 27. The
+stays the same. For product branches ϕ = u ⊗ w the              four-level seed gives AME(13, 4q) for every prime power
+off-diagonal block vanishes if either factor’s does, and the    q ≥ 5, where the case q = 8 uses the AME(14, 8) state
+two factors may do this on different cuts.                      of the Hermitian self-dual [14, 7, 8]64 code of Grassl and
+   At eleven parties take the two qubit branches u0 , u1        Rötteler [39, Sec. VI F]. Combining all seeds, their ten-
+obtained by projecting the reference qubit of a twelve-         sor powers and products of the resulting states covers
+qubit graph state whose eleven-qubit reductions are 5-          AME(13, d) for every integer d ≥ 421 (Appendix H).
+uniform, and the qutrit states wa,b = Z aθ+be0 |G3 ⟩ for a ∈    Existence for all sufficiently large d is known: for fixed
+F2 , b ∈ F3 . Here G3 is AME(10, 3) with an isolated qutrit     N , Keevash’s partite decomposition theorem [40, The-
+at party 0, and Z is the qutrit phase operator applied          orem 1.7] gives an orthogonal array OA(dk , N, d, k) of
+to each party with exponents given by a vector θ ∈ F11    3 .   index one for every sufficiently large d, and its equal
+The qubit off-diagonal block TrAc |u0 ⟩⟨u1 | vanishes on 333    superposition is AME(N, d) [10, Theorem 2]. That argu-
+of the 462 five-party cuts, and the qutrit off-diagonal         ment gives no numerical bound, and the new point here
+blocks TrAc |w0,b ⟩⟨w1,b | vanish on all 129 cuts where the     is an explicit threshold. The thresholds are upper bounds.
+qubit off-diagonal block does not (Fig. 1b). √  The merged      The Huber–Wyderka table lists dimensions up to eleven
+six-level vectors hb = (u0 ⊗ w0,b + u1 ⊗ w1,b )/ 2 therefore    only [9], and we found no earlier construction of the states
+form a 5-uniform mixture of rank three. Coupling it to          above.
+three branches of an AME(12, 5) parent [38] gives the
+state
+
+                     1 X X
+           |Ψ30 ⟩ = √           |ua ⟩ ⊗ |wa,b ⟩ ⊗ |vb ⟩   (4)          IV.    CANCELLATION CUT BY CUT:
+                      6 a∈F b∈F                                                MIXED-PHASE STATES
+                            2    3
+
+
+
+of eleven 30-level parties. Enumerating all 310 vectors θ          The merged seed of AME(11, 30) already lets its two
+with θ0 = 1 and testing the 129 cuts gives 32 that work.        factors cancel interference on different cuts. We now
+The graphs, one such θ and the 129 cuts are listed in           impose this cooperation directly on the amplitudes of the
+Appendix D.                                                     final state.
+                                                                                                                                        5
+
+                  A.    The phase form                           Definition 1. A traced party j gives the entry a vanishing
+                                                                 factor if
+  Let the small factor be a qubit, r = 2, and let q be an                      σj = 1      and          TrFq /Fp (cj ) = 0.
+odd prime power. Each party holds a binary digit xi and
+a digit yi ∈ Fq . Following Kitamura [27], give every basis        For fixed values of the other traced binary digits, the
+state an amplitude of the same modulus, with a sign and          two values of xj give opposite contributions to the selected
+a q-level phase,                                                 matrix entry. Summing over xj therefore sets that entry
+                                                                 to zero.
+         ψ(x, y) = (2q)−N/2 (−1)fG (x) χ fΓ (x, y) ,    (5)
+                                                  
+                                                                   If β = 0, the binary sum cannot vanish, so Eq. (6)
+                                                                 must force δ = 0. This means that every CT A has full
+                                  !
+                             H B
+                       Γ=            .                           column rank, so that the q-level graph state of C is itself
+                            BT C                                 AME [12]. For β =  ̸ 0 there is then at most one soluble δ.
+
+Here χ(z) = e2πi TrFq /Fp (z)/p is the standard additive char-   Proposition 2. The state (5) is AME if and only if
+acter of Fq , equal to e2πiz/p when q = p is prime. For          every CT A has full column rank, and on every balanced
+                                                                 cut every nonzero β for which Eq. (6) is soluble has a
+a
+Psymmetric matrix M with zero diagonal, fM (v) =                 vanishing factor.
+   i<j Mij vi vj contributes one term for each pair of entries
+of v. The matrix G over F2 pairs binary digits in the sign.         This criterion expresses the cancellation used in Kita-
+The 2N × 2N matrix Γ over Fq acts on all digits (x, y),          mura’s Lean certificate for AME(9, 6) [27], whose phase
+with the binary digits read as the elements 0, 1 of Fq . Its     structure is also described in Refs. [26, 28]. The two-step
+blocks come from three N × N matrices: H and C, sym-             summation above proves it over any odd finite field. It
+metric with zero diagonal, pair binary digits and q-level        reduces AME to finitely many exact conditions. A ran-
+digits, respectively, while B is arbitrary and ties the binary   domized search that anneals C, chooses G and solves for
+digit of one party to the q-level digit of another. Splitting    B and H, without starting from a known state, produces
+the sum by blocks gives fΓ (x, y) = fH (x) + xT By + fC (y).     states satisfying Proposition 2 at (N, 2q) = (7, 6), (9, 6),
+   Read as Eq. (2), the state is a superposition of 2N           (7, 10), (9, 10), (11, 10) and (7, 18), the last over F9 [41].
+branches, one for each binary string x. The branch x             These dimensions were already known to admit AME
+pairs the basis state |x⟩, weighted by its sign, with the        states. The examples show that the method is not tied
+q-level graph state of C multiplied by the x-dependent           to six levels.
+phases χ(xT By). The matrix B determines these phases
+and hence which off-diagonal branch blocks vanish on a
+given cut.                                                       C.   The coupled construction inside the phase form
+
+                                                                    Take a parent graph over Fq on N + 1 vertices whose
+             B.    How a coherence cancels
+                                                                 graph state is AME, let C be its restriction to the physical
+                                                                 vertices and τ the row of the reference vertex, and put
+  Retain a balanced set A of k parties and trace its             B = ατ T for a vector α ∈ FN  q and H = 0. Each branch
+complement T . An off-diagonal entry of ρA compares              x is then the parent branch with reference label α · x.
+two retained labels (xA , yA ) and (x′A , yA
+                                           ′
+                                             ). Write β =        The binary strings with the same label span orthogonal
+xA − xA ∈ {0, ±1} for the signed binary difference and
+        ′           A
+                                                                 subspaces, and the weighted mixture of these subspaces
+δ = yA − yA ′
+              ∈ FAq . The entry is a sum over the traced         is the seed of Sec. III. For different reference labels, the
+digits, and the sum splits into two steps (Fig. 1c).             partial traces between the parent branches vanish on
+  The q-level sum. Summing χ over the traced q-level             every cut. For equal labels, the parent supplies a diagonal
+digits gives zero unless a linear equation holds,                block instead, and any remaining coherence must vanish
+                                                                 through the binary sum.
+                     CT A δ = −BAT
+                                T
+                                   β,                     (6)
+                                                                 Definition 2. For η ∈ FN 2 , the stabilizer element of the
+where subscripts select rows and columns. If Eq. (6) has         qubit graph state |G⟩ is
+no solution, the entry vanishes.
+                                                                              N         N
+  The binary sum. If Eq. (6) is soluble, the remaining                        Y          Y      G
+                                                                                                        ηi
+                                                                       Sη =         Xi         Zj ij          = (−1)fG (η) X η Z Gη .
+sum over the traced binary digits factorizes into one term
+                                                                              i=1        j=1
+per traced party,
+                  Y                                              For η ≠ 0 its weight is wt(Sη ) = | supp(η) ∪ supp(Gη)|,
+                      1 + (−1)σj χ(cj ) ,               (7)
+                                       
+                                                                 and Sη is low-weight when wt(Sη ) ≤ k.
+                  j∈T
+                                                                   The stabilizer expansion |G⟩⟨G| = 2−N η Sη shows
+                                                                                                             P
+
+with σ = GT A |β| mod 2 and c = HT A β + BT A δ. A factor        that |G⟩ is k-uniform exactly when every nonidentity
+vanishes exactly when σj = 1 and TrFq /Fp (cj ) = 0, which       stabilizer element has weight greater than k [12, Secs. 2.3
+for a prime field means cj = 0.                                  and 3.2].
+                                                                                                                                                6
+
+Proposition 3. With B = ατ T and H = 0, the state (5)                               12
+                                                                                             0
+                                                                                                     1
+                             P nonidentity Sη of weight
+is AME if and only if, for every
+                                                                           11                                2
+at most k, every signed sum i∈I ±αi is nonzero, where                                                                  Q: nonzero squares
+I = supp(η) ∩ supp(α).                                                                                                 N : nonsquares and 0
+                                                                      10                                         3
+   The proof is in Appendix E. With the qubit graph of                                                               sign: Paley graph (gray)
+an existing eleven-qubit two-branch mixture and αi = 1                 9                                         4   13-level graph: Q–N ,
+on five parties and zero elsewhere, every signed sum is ±1                                                           weight 1/(a − b)
+or ±3. This gives AME(11, 2q) in the same phase form                            8                        5
+                                                                                                                     coupling B: Eq. (8)
+for every odd prime power q of characteristic at least five.                             7       6
+   In this form the coupled construction is a special case:
+B has rank one and the labels α · x play the role of branch      FIG. 3. The thirteen parties of the AME(13, 26) state, labelled
+indices. Its limitation is also visible. The number of           by F13 . Gray edges form the Paley graph, which sets the binary
+distinct labels is at most q, and the rank of the binary         signs. The 13-level graph joins every nonzero square (filled)
+mixture must not exceed it. At thirteen parties a 6-             to every nonsquare or 0 (open) with Cauchy weight 1/(a − b).
+uniform qubit mixture has rank at least nine, a stabilizer       The maps a 7→ ua + v with u a nonzero square preserve the
+                                                                 Paley graph, and they organize the proof.
+one at least sixteen, and the explicit seed of Ref. [26] needs
+a parent with q ≥ 17. The lower bound of nine leaves
+room for a nonstabilizer seed of rank at most thirteen,          therefore cancelled. What remains are binary differences
+but none is known. Here we instead use a B of higher             with GT A |β| = 0, which are orthogonal to the Paley graph
+rank, which lets the q-level factor distinguish branches         on this cut. For these Eq. (6) must be insoluble, a single
+differently on different cuts. Proposition 2 still applies,      scalar condition per cut and difference.
+but B must now be found by search.                                  The Cauchy structure makes this scalar explicit. The
+                                                                 left kernel of CT A is given by partial fractions, and the
+                                                                 rows of B are built from its derivatives and residues, as
+                    D.    AME(13,26)
+                                                                 derived in Appendix F. Put ϵ0 = −1 and ϵa = 1 for a =     ̸ 0.
+                                                                 The confluent Cauchy, or Hermite, coupling defined there
+   At N = 13 and q = 13 the search succeeds, and the             with row weights 5ϵa gives the rows of Eq. (8) in N , and
+solution has a closed form. Label the parties by the             in a row a ∈ Q it gives 3a/(a − b)2 . Adding 10Ca· to that
+elements of F13 . Let Q = {1, 3, 4, 9, 10, 12} be the nonzero    row yields 3b/(a − b)2 . This addition is a local controlled
+squares and N = F13 \ Q the nonsquares together with             translation of the 13-level digit, a local unitary. A partial-
+0. Every ingredient of Eq. (5) is then defined by the            fraction identity then reduces the scalar condition to
+arithmetic of F13 (Fig. 3).                                            X                                     Y
+                                                                           ϵi βi PA′ (ai ) ̸= 0,  PA (z) =      (z − ai ). (9)
+   • The sign is that of the Paley graph: Gab = 1 when
+                                                                       i∈A                                                   i∈A
+     a − b is a nonzero square.
+                                                                 Here PA′ (ai ) = j∈A,j̸=i (ai − aj ), so each retained party
+                                                                                             Q
+   • The 13-level graph is bipartite between Q and N ,           contributes the product of its label differences to the other
+     with Cauchy weights Cab = Cba = 1/(a − b) for               retained parties. The same reduction holds over any odd
+     a ∈ Q, b ∈ N , and Cab = 0 inside each part.                finite field for N = 2k + 1 distinct labels split into k
+   • The coupling B vanishes on the columns in Q and             and k + 1 parties (Appendix F). Because β ranges over
+     on the diagonal. For b ∈ N and a ̸= b,                      all signed vectors with a given support, the signs ϵi can
+                                                                 be absorbed into β. The split into Q and N no longer
+                                                                 appears either. What is left depends only on the binary
+               
+               3b/(a − b) , a ∈ Q,
+                           2
+
+         Bab = 9/(a − b),      a ∈ N , a ̸= 0,    (8)            graph and the labels.
+                                                                    Verification. For the Paley graph there are 2496 pairs
+                 8/(0 − b),    a = 0,
+               
+               
+                                                                 (A, ±β) to check. The maps a 7→ ua + v with u a nonzero
+                                                                 square form a group of order 78. They do not preserve
+      and H = 0.
+                                                                 Q and N , but after the reduction above they need not.
+  Reduction to a scalar condition. Fix a cut. Every              They preserve the PPaley graph, and they multiply each
+square submatrix of a Cauchy matrix is invertible, so            unweighted sum i∈A βi PA′ (ai ) by the nonzero constant
+the 13-level graph is AME on its own, and the linear             u5 . The 2496 conditions fall into 32 orbits of size 78,
+equation (6) has a one-dimensional left kernel. Because          and all 32 representative sums are nonzero (Appendix G).
+B has no columns in Q, the right-hand side of Eq. (6)            Hence the state is AME(13, 26). Independently, an exact
+vanishes on the traced parties in Q. These rows of CT A          check of Proposition 2 on all 1716 balanced cuts finds
+form an invertible Cauchy block on the retained parties          no violation among 1 249 248 signed conditions. Direct
+in N , so every solution has δ = 0 there. The vector c           summation of individual coherences over all 27 · 137 ≈
+involves δ only through the columns of B, which lie in N ,       8 × 109 traced configurations, using no reduction at all,
+so every cj vanishes. Every soluble entry with σ = ̸ 0 is        confirms vanishing entries exactly.
+                                                                                                                             7
+
+   Minimality of q = 13. Dimension 26 is not a prime               Continuous families. The simplest motion acts on two
+power, no AME state of thirteen qubits exists, and the           qubit digits, ψt = eitZi Zj ψ with Zi = (−1)xi . It keeps all
+published coupled-branch families at thirteen parties start      amplitude moduli, and for any tensor product V of local
+at q = 17 [26]. The state was found by imposing the order-       Hermitian involutions a short calculation gives
+six symmetry of multiplication by squares and searching
+exhaustively, and the Hermite form was then recognized                    ρA (eitV ψ) =
+                                                                                           I
+                                                                                             + i sin t cos t [VA , MA ],   (11)
+in the solution. The bipartite reduction requires a 6 × 7                                 6k
+matrix all of whose square submatrices are invertible, that
+                                                                 where V = VA ⊗ VT and MA = TrT [(I ⊗ VT )|ψ⟩⟨ψ|]. If
+is, a [13, 6] MDS code over Fq , which does not exist for
+                                                                 the first derivative vanishes on every cut, the whole curve
+q ≤ 11 [42, 43]. Within this bipartite reduction there is
+                                                                 is AME. In terms of Proposition 2, consider a cut with i
+therefore no solution for q ∈ {5, 7, 9, 11}. A mixed-phase
+                                                                 retained and j traced. The derivative matters only when
+state at these parameters would need a different q-level
+                                                                 the retained binary label changes at i, and then it flips
+graph on thirteen parties, and the unrestricted existence
+                                                                 the binary sign at j. Cancellation fails precisely when the
+questions remain open.
+                                                                 factor associated with j is the only vanishing factor of
+                                                                 that entry. The phase variation eitZi Zj preserves AME for
+V.   FREEDOM INSIDE THE CONSTRUCTIONS                            every t if this never occurs on any balanced cut separating
+                                                                 i and j, in either orientation. For several such pairs, their
+                                                                 angles can be varied independently if and only if toggling
+   Once these cancellations produce an AME state, the
+                                                                 any subset of the corresponding edges in G gives an AME
+same equations decide which changes preserve it. In a
+                                                                 state. After removing phases confined to one side of
+coupled state the cross terms vanish identically, so multi-
+                                                                 the cut, each coherence is a Laurent polynomial in the
+plying each branch by its own phase keeps the state AME,
+                                                                 variables ze = e4ite , of degree at most one in each after
+and every coupled state lies on a torus of branch phases.
+                                                                 multiplying by a monomial, so its values at the corners
+With collective cancellation the binary signs and the q-
+                                                                 ze = ±1 decide it everywhere.
+level phases are tied together on every cut, and one may
+                                                                    A direction is essential when it is independent of the
+expect less freedom. For four six-level parties infinitely
+                                                                 tangent space of the local-unitary orbit. Three of the
+many inequivalent AME states are known, including real
+                                                                 213 nine-party states admit such a two-party phase curve
+ones [44–46]. We test the question on seven and nine                                                                       ¯
+                                                                 with an essential tangent direction. Along each curve J(t)
+six-level parties, where full local-unitary questions are
+                                                                 is a nonconstant trigonometric polynomial, so each curve
+computationally feasible. Two states are equivalent if
+                                                                 contains uncountably many inequivalent states. Two of
+they are related by local U (6) transformations and per-
+                                                                 the three curves are the same family, related by an explicit
+mutations of the parties.
+                                                                 local unitary at every angle, and the third is distinct from
+   Inequivalent states. The randomized search of Sec. IV
+                                                                 both at every angle. Most sampled seven-party states
+over F3 produced 213 nine-party states in 220 runs, each
+                                                                 admit essential exact curves of this kind. Phase curves
+run stopping after ten binary graphs, and 500 seven-party
+                                                                 eitZS ψ, with ZS a product of several Zi , preserve the
+states in 500 runs. To compare them we use an invariant
+                                                                 amplitude moduli, while real-amplitude curves (cos t I +
+that AME does not fix. Choose one party s and partition
+                                                                 sin t ZS )ψ change them. The state of Shi et al. consists of
+the remaining parties into two sets L, E of size k. Trace
+                                                                 sixteen branches whose cross terms vanish on every cut,
+out E and realign [47] the remaining matrix ρsL into a
+                                                                 so all sixteen branch phases are free, and eight of them
+matrix X that maps the pair of indices of s to the pair of
+                                                                 are essential.
+indices of L. Then
+                                                                    Isolated states. To look for motion beyond phases, we
+               J(s, L, E) = 62k Tr (XX † )2
+                                           
+                                                      (10)       replace the binary factor of Eq. (5) by arbitrary nor-
+                                                                 malized complex amplitudes γx , keeping C and B fixed.
+is unchanged by local unitaries, because those on E drop         Kitamura’s state and the other 210 nine-party states have
+out in the trace and those on s and L multiply X by              no essential tangent direction in this larger set. To exclude
+unitaries on its two sides. It belongs to the invariants built   motions outside it, we linearized the AME conditions on
+from partial transposition and realignment [44, 48, 49].         the full space of nine-party states. At all 211 states the
+Its mean J¯ over all partitions is also invariant under          kernel has real dimension 316, exactly the dimension of
+party permutations. For Eq. (5), quadratic elimination,          the local-unitary orbit. The upper bound comes from
+Gauss sums and enumeration of the remaining binary               exact ranks over finite fields (Appendix I), and the local-
+variables give J¯ exactly as a rational number. The 213          unitary directions give the matching lower bound. On
+nine-party states have 212 distinct means, and the one           a slice transverse to the orbit the linearized conditions
+coinciding pair is equivalent. The same computation gives        are then injective, so every AME(9, 6) state close enough
+J¯ = 153/1792 for Kitamura’s state, which differs from           to one of these states is obtained from it by local uni-
+all 213. Among the first hundred seven-party states the          taries. At the base points of the two families the kernel
+exact J multisets distinguish at least 99 classes, and a         has exactly one further dimension, the known curve. This
+numerical comparison separates all of them from the state        is the analogue of the defect of a unitary matrix with
+of Shi et al. [22].                                              fixed moduli [50], and of first-order deformation tests
+                                                                                                                             8
+
+for AME(4, 6) states [45]. A seven-party state with no           gramme under Grant Agreement No. 101080086 (NeQST).
+essential direction in the larger set has, by contrast, a full   We acknowledge ACK Cyfronet AGH (Poland) for award-
+kernel of dimension 930 by the same finite-field method,         ing this project access to the LUMI supercomputer, owned
+of which 246 come from local unitaries. Newton iterations        by the EuroHPC Joint Undertaking, hosted by CSC (Fin-
+along the extra directions converge to nearby numerical          land) and the LUMI consortium through the PLGrid
+solutions with different values of J, but no exact family        infrastructure, grant PLL/2026/020355.
+through this state has been certified.
+
+
+            VI.   LIMITS AND OUTLOOK
+                                                                                  AI USE STATEMENT
+   Coupling through vanishing off-diagonal blocks is mod-
+ular: any k-uniform mixture and any parent with enough              The author used the AI assistants Claude (Anthropic)
+branches combine, which gives infinite families with ex-         and Codex (OpenAI) to write and test the code in the
+plicit thresholds, at the cost of a parent with at least as      companion repository, run and cross-check the computa-
+many branches as the seed rank. Collective cancellation          tions, search the literature, and draft and edit the text.
+requires a joint design of both factors, but it reaches cases    The author checked the results and the text and takes
+such as AME(13, 26) that no known coupled construction           full responsibility for the content of this article.
+reaches.
+   This coupling requires q ≥ R. For even N , at most one
+branch can have maximally mixed half-system reductions
+and vanishing partial traces between distinct branches on
+every balanced cut. The constructed ternary ranks 9 and                         Appendix A: Parent states
+27 at thirteen and fifteen parties are far above the lower
+bounds 3 and 1, and a rank-three ternary seed at thirteen
+                                                                    Theorem 1 needs an actual AME(N + 1, q) parent. Ta-
+parties would extend AME(13, 3q) to every prime power
+                                                                 ble II lists the parents used in this paper and their sources.
+q ≥ 5. On the mixed-phase side, the bipartite Hermite
+                                                                 Tensor products of the listed parent states, grouping cor-
+form at thirteen parties needs q ≥ 13. It remains to deter-
+                                                                 responding local subsystems into one party, give parents
+mine which other particle numbers and local dimensions
+                                                                 whose local dimensions are the products of the constituent
+admit constructions of this form.
+                                                                 dimensions [13, Lemma 2]. For the last row there is a
+   Among the open cases are AME(13, 2q) for q ∈
+                                                                 direct argument. For even L = 2h ≤ q + 1, an extended
+{5, 7, 9, 11}, AME(11, 12) and the six-level cases at eight
+                                                                 Reed–Solomon [L, h, h + 1]q code has every set of h co-
+and ten parties. They require new ways to divide cancella-
+                                                                 ordinates independent. In the equal superposition of its
+tion between local registers. The open prime-dimensional
+                                                                 codewords, each retained word on an h-set therefore oc-
+cases AME(11, 3) and AME(15, 3) require pure states
+                                                                 curs exactly once, and distinct codewords never agree on
+instead, which would also give new seeds.
+                                                                 the complementary h coordinates, so every h-party reduc-
+                                                                 tion is maximally mixed [10]. The eight-level parents are
+                  DATA AVAILABILITY
+                                                                 the stabilizer states of the Hermitian self-dual [12, 6, 7]64
+                                                                 and [14, 7, 8]64 codes of Ref. [39], whose nonidentity stabi-
+                                                                 lizers act on at least seven and eight parties. The explicit
+   The code and data supporting this article are avail-          instances AME(13, 39), AME(13, 87) and AME(15, 87) of
+able in the companion repository [41]. It contains the           Table I use Cauchy-matrix parents over F13 and F29 , with
+data records of the appendices, the explicit AME(13, 39),        the extended form at (14, 13) [26, Lemma C.1].
+AME(13, 87) and AME(15, 87) states of Table I, the out-
+puts of the randomized phase search of Sec. IV, programs
+that check the AME(13, 26) state and every data block
+in the appendices exactly, and the code and data for the         TABLE II. The AME(L, q) parents used in the coupling. Here
+analysis of Sec. V.                                              q is a prime power and L = N + 1 the number of parent
+                                                                 parties.
+
+               ACKNOWLEDGMENTS                                            L         q                    source
+                                                                     12, 14         odd q ≥ 7            Ref. [11, Theorem 1]
+  This work was supported by the QuantERA II Pro-                        16         odd q ≥ 9            Ref. [11, Theorem 1]
+gramme (VERIqTAS project), which has received fund-                      12         5                    Ref. [38, Theorem 2]
+ing from the European Union’s Horizon 2020 research                      14         5                    Ref. [51, Sec. 6]
+and innovation programme under Grant Agreement No.                   12, 14         8                    Ref. [39, Sec. VI F]
+101017733. We also acknowledge funding from the Euro-            12, 14, 16         even q ≥ 16          Reed–Solomon [10]
+pean Union’s Horizon Europe research and innovation pro-
+                                                                                                                                  9
+
+                 Appendix B: Seed data
+                                                                    TABLE III. Rank of k-uniform ternary mixtures of N = 2k + 1
+                                                                    parties. The lower bounds hold for arbitrary spectra. The
+  Ternary seeds. Each seed is given by the adjacency                stabilizer bound is the first power of three not excluded by the
+matrix W of a graph on the N physical parties over F3               projector program, or at N = 11 by the classification of addi-
+and a label matrix Λ with κ independent rows. With                  tive codes. The last column is the smallest rank constructed
+ω3 = e2πi/3 , the branches                                          here.
+
+                         f   (x)+aT Λx                              N        lower bound        stabilizer bound      constructed
+      ua (x) = 3−N/2 ω3 W                ,    a ∈ Fκ3 ,     (B1)
+                                                                    11                 1                       3                3
+are orthonormal, and the seed is their equal mixture, of            13                 3                       3                9
+rank 3κ . It is k-uniform when, for every k-set A with com-         15                 1                       1               27
+plement T , the matrix obtained by stacking WT A on ΛA              17                 4                       9                –
+has column rank k. The two seeds, at thirteen and fifteen
+                                                                    19                 2                       3                –
+parties, are recorded in the file data/paper/seeds.txt of
+                                                                    21                 8                       9                –
+the companion repository [41]. In each record the header
+gives N , the field size, the number of prime-dimensional
+systems per party and κ. Then follow the N rows of W
+and the κ rows of Λ, as digit strings. All 1716 six-party           and 0 ≤ pl ≤ 1. In particular B0 = pN ≥ 1/R. The
+cuts of the first and all 6435 seven-party cuts of the second       first follows from the Cauchy–Schwarz inequality on the
+pass the rank test.                                                 support of ρ, summed over errors of fixed weight. The
+   Four-level seed. Party i ∈ Z13 holds two qubits (i, 0)           second follows by purifying with a reference of dimension
+and (i, 1), with no edges inside a party. Qubit (i, b) is           at most R, and the third from the same argument for one
+joined to (i + t, c) whenever (Dt )bc = 1, for t = 1, . . . , 6,    party. No flat spectrum is assumed. For a normalized
+and the graph is made symmetric. The record lists the six           projector one may add pN = 1/R, and this projector
+blocks D1 , . . . , D6 in row-major order, followed by the two      program gives the stabilizer column of Table III except
+reference rows on the 26 physical qubits, ordered by party          at N = 11. There the program allows rank one, and the
+and then qubit. Tracing the two reference qubits gives a            stabilizer bound 3 comes instead from the classification
+mixture of rank four. On every six-party set the stacked            of additive codes, which excludes a pure eleven-qutrit
+block of graph and reference rows has binary column rank            stabilizer state [52, Sec. VI].
+12, and all 1716 cuts pass. Its record is in the same file.            As an example we prove R ≥ 3 at N = 13, r = 3.
+                                                                    Assume R ≤ 2. Each quantity in the first column below
+                                                                    is nonnegative, where C1 = 2p12 − p1 and D8 = 3p8 − p9
+       Appendix C: Lower bounds on the rank                         are instances of the second and third conditions. The
+                                                                    second column is a positive multiplier.
+   We average marginal purities rather than the state,
+since averaging a state could change its rank. Let pl be            LP 8
+the average purity of the l-party reductions of an N -party         B1 48/50531
+mixture of local dimension r. For a k-uniform mixture               B3 4/42757
+pl = r−l for l ≤ k, and the remaining purities are variables.       B4 7/427570
+From them we form the quantum weight distributions                  B5 7/256542
+and the shadow coefficients,                                        S12 81/15548
+                                                                    S13 81/15548
+                        j
+                X
+                 N
+                                      
+                                       j l                          C1 51/7774
+         Aj =             (−1)j−l         r pl ,                    D8 486/299
+                  j                    l
+                      l=0                                           CONSTANT -1/23322
+                X     j             
+                 N                     j l
+         Bj =             (−1)j−l         r pN −l ,                 After substituting pl = 3−l for l ≤ 6, the weighted sum
+                  j                    l                            has zero coefficient for each of p7 , . . . , p13 and equals
+                      l=0
+                N                                                 −1/23322. A sum of nonnegative terms cannot be nega-
+               X     N                                              tive, so R ≤ 2 is impossible.
+         Sj =             pl [z j ](1 − z)l (1 + z)N −l . (C1)
+                      l
+                l=0
+
+A and B are related by the MacWilliams identity, and                          Appendix D: The AME(11,30) state
+S comes from the positive two-copy projectors onto the
+symmetric and antisymmetric local subspaces. All three
+are nonnegative [15, 17]. A rank of at most R adds the                The state is specified by the record in the file
+linear conditions                                                   data/paper/ame_11_30.txt of the companion reposi-
+                                                                    tory [41]. After the header come the eleven rows of the
+ Aj ≤ R Bj ,    pl /R ≤ pN −l ≤ Rpl ,        pl /r ≤ pl+1 ≤ rpl ,   binary graph G2 , its reference label ℓ, the eleven rows of
+                                                            (C2)    the ternary graph G3 , the phase vector θ, the eleven rows
+                                                                                                                            10
+
+of the five-level graph C and its reference label τ . Indices   least five. The same equal choice fails in characteristic
+start at zero. With ωn = e2πi/n , a ∈ F2 and b ∈ F3 , the       three, which does not rule out other choices there.
+branches are
+
+             ua (x) = 2−11/2 (−1)fG2 (x)+a ℓ·x ,                           Appendix F: The Hermite coupling
+                               f (t)+(aθ+be0 )·t
+            wa,b (t) = 3−11/2 ω3 G3              ,
+                                                                   Take N = 2k + 1 distinct labels ai in an odd finite
+                        −11/2 fC (y)+b τ ·y
+             vb (y) = 5       ω5            .           (D1)    field, split intoQsets Q and N of sizes k and k + 1, and
+                                                                write PS (z) = i∈S (z − ai ) for a set S of parties. The
+                                                    P30-level
+Each party groups its digits (xi , ti , yi ) into the           q-level graph is the bipartite Cauchy graph, Cij = Cji =
+label 5(3xi + ti ) + yi , and the state is 6−1/2 a,b ua ⊗       1/(ai − aj ) for i ∈ Q, j ∈ N , and zero inside each part.
+wa,b ⊗ vb .                                                     For row weights ςi the Hermite coupling is
+   The cuts on which the binary off-diagonal block survives
+have a short description. For a retained five-set A with
+                                                                          
+                                                                          −ςi PN (ai )/(ai − aj ) , i ∈ Q, j ∈ N ,
+                                                                                                  2
+complement T , the qubit off-diagonal block is nonzero
+                                                                          
+                                                                   Bij = ςi PN (ai )/(ai − aj ),
+                                                                                ′
+                                                                                                     i, j ∈ N , i ̸= j, (F1)
+exactly when ℓT lies in the binary column space of G2,T A .
+                                                                            0,                       otherwise,
+                                                                          
+This happens on 129 cuts. On each of them θT lies
+                                                                          
+outside the column space of G3,T A over F3 , so the qutrit
+off-diagonal block vanishes. The qutrit off-diagonal block      with H = 0. Its first case is a confluent Cauchy entry, the
+vanishes on 443 cuts in all, 314 of them shared with the        derivative of 1/(ai − z) at z = aj , which is the reason for
+333 cuts where the qubit block vanishes. The five-level         the name.
+graph augmented by τ has full rank on all 924 balanced            Fix a cut (A, T ). The block of CT A with rows T ∩ Q
+cuts of twelve parties, so it is an AME(12, 5) parent.          and columns A ∩ N is a square Cauchy matrix and hence
+                                                                invertible. The columns of B in Q vanish, so the right-
+                                                                hand side of Eq. (6) vanishes on the rows T ∩Q, and every
+         Appendix E: Proof of Proposition 3                     solution has δ = 0 on A ∩ N . Then BT A δ = 0, so c = 0,
+                                                                and every traced party with σj = 1 gives a vanishing
+ Fix a cut (A, T ) and a signed binary difference β on A.       factor. Only binary differences with GT A |β| = 0 remain,
+With B = ατ T , Eq. (6) reads                                   and for these Eq. (6) must be insoluble.
+                                                                  The left kernel of CT A is one-dimensional. It vanishes
+                   CT A δ = −τT (α · β).                (E1)    on T ∩ Q, and on T ∩ N it is given by partial fractions,
+
+The square matrix [CT A | τT ] is the matrix of a balanced               PA∩Q (aj )            X        ξj     PA∩Q (z)
+                                                                  ξj =                ,                      =           . (F2)
+cut of the parent, so it is invertible. Equation (6) is                  PT′ ∩N (aj )                 z − aj   PT ∩N (z)
+                                                                                             j∈T ∩N
+therefore soluble exactly when α · β = 0, and then its
+unique solution is δ = 0. With H = 0 this gives c = 0,          Equation (6) is soluble exactly P when P     ξ annihilates its
+so every traced party with σj = 1 gives a vanishing             right-hand side, that is, when i∈A βi j∈T ∩N ξj Bij =
+factor. Hence the entry vanishes unless α · β = 0 and           0. Differentiating the partial-fraction identity at ai for
+σ = GT A |β| = 0.                                               i ∈ A ∩ Q, and evaluating its removable value at ai for
+   Put η = |β|, extended by zero outside A. The condition       i ∈ A ∩ N , gives in both cases
+GT A η = 0 implies supp(Sη ) = supp(η) ∪ supp(Gη) ⊆ A,
+so Sη has weight at most k. Conversely, if a nonidentity
+                                                                                   X
+                                                                                        ξj Bij = ςi PA′ (ai ).           (F3)
+Sη has weight at most k, choose a k-set A containing its                           j∈T ∩N
+support. Then GT A η = 0, and every choice of signs on
+supp(η) gives a difference β of two binary strings with         The      state    is      therefore    AME     exactly   when
+|β| = η. The state is therefore AME exactly when α·β ̸= 0          i∈A ςi βi PA (ai ) ̸= 0 for every cut and every nonzero
+                                                                              ′
+                                                                P
+for every such η and every such β. Since this sum involves      signed β with GT A |β| = 0. If this sum vanished, the
+only I = supp(η) ∩ supp(α), this is the stated condition.       entry would survive, since no factor of Eq. (7) vanishes
+If I is empty the sum is zero and the state is not AME.         when σ = 0. This proves Eq. (9).
+The argument uses only the absolute-trace character, so           For the AME(13, 26) state, Q is the set of nonzero
+it holds over extension fields as well.                         squares, PN (z) = z(z 6 + 1), ςa = 5 for a ≠ 0 and ς0 =
+   For the eleven-party example in the main text, the           −5 = 8. At a nonzero a ∈ N , PN  ′
+                                                                                                    (a) = 7, and 5 · 7 = 9
+binary graph and the five parties with αi = 1 are given         in F13 . At zero PN  ′
+                                                                                       (0) = 1, which gives 8. In a row
+in the file data/paper/parent_label_example.txt of              a ∈ Q the formula gives 3a/(a − b)2 . The local translation
+the companion repository [41]. It has 66 nonidentity            ya 7→ ya + 10xa adds 10Ca· to that row, giving 3b/(a − b)2
+stabilizer elements Sη of weight at most five. The sets         by the identity 3a/(a − b)2 + 10/(a − b) = 3b/(a − b)2 in
+supp(η) intersect the five parties with αi = 1 in exactly       F13 . It creates no H term because C has no edges inside
+the five singletons and the ten triples, so the signed sums     Q and B has no columns in Q. These are the entries of
+are ±1 and ±3. These are nonzero in characteristic at           Eq. (8).
+                                                                                                                               11
+
+          Appendix G: The thirty-two orbits                         vanishing partial traces between distinct branches on
+                                                                    every five-party set. Such branches do not exist. Indeed,
+   The file data/paper/orbits_ame_13_26.txt of the                  let v1 , . . . , vK be orthonormal states of eleven four-level
+companion repository [41] lists one representative of each          parties with TrT |va ⟩⟨vb | = δab I/45 on every five-party
+orbit of the 2496 conditions of Sec. IV. Each line gives            set, and let ρ be their equal mixture. Purifying ρ with a
+the six retained labels in increasing order, with a,b,c             K-level reference shows that its average marginal purities
+for 10, 11, 12,                                                     are pl = 4−l and p11−l = (K4l )−1 for 0 ≤ l ≤ 5. With Si
+            P the signs of β on them, and the value                 the swap of the two copies of party i, the product of local
+F (A, β) = i∈A βi PA′ (i) in F13 . Under i 7→ ui + v, with
+u a nonzero square and v ∈ F13 , the value F is multiplied          antisymmetric projectors is positive, so
+by u5 , up to the global sign of β. For each row the 78                                    11          11
+images are distinct, so its stabilizer is trivial and the                                                     l 11
+                                                                                  h       Y        i X          
+                                                                         0 ≤ 2 Tr (ρ ⊗ ρ)
+                                                                               11             I−Si
+                                                                                                    =     (−1)     pl
+orbit has size 78. The 32 orbits are disjoint and together                                      2                l
+                                                                                          i=1         l=0
+contain all 2496 conditions. All listed values are nonzero.
+                                                                               27     1
+                                                                           =−       1−     ,                          (H1)
+                                                                              512      K
+                  Appendix H: Coverage                              which forces K = 1. The available ingredients therefore
+                                                                    leave d = 12 uncovered. The argument does not exclude
+   Thirteen parties. Write d = 2e2 3e3 m with gcd(m, 6) =           other seeds or AME(11, 12) itself. In particular, it does
+1. Assign to the parent the full power of two when e2 ≥ 3,          not exclude two orthonormal states of eleven six-level
+the full power of three when e3 ≥ 2, and every prime-               parties satisfying TrT |va ⟩⟨vb | = δab IA /65 for every five-
+power factor of m. All these factors have AME(14, ·)                party set A, with T = Ac .
+parents (Table II), so their product q is a parent dimension.          Fifteen parties. The available seeds are the qubit seed
+The residual seed dimension is r = d/q ∈ {1, 2, 3, 4, 6, 12},       and its tensor powers, of local dimension 2, 4, 8 and rank
+with available seed ranks R = 1, 16, 9, 4, 64, 36. The qubit        8, 64, 512, the ternary seed of rank 27 and the six-level
+seed is that of Ref. [26], the rank-64 seed is the six-level        seed of rank 96 obtained by rank reduction, possibly times
+seed obtained by rank reduction, and the rank-36 seed is            binary seeds. This gives the residual dimensions and ranks
+the product of the four-level and ternary seeds. Theorem 1
+applies whenever q ≥ R. Since the largest product rR                            r 1 2 4 8 3 6 12 24
+is 432, this holds for every d ≥ 432, and a direct check                        R 1 8 64 512 27 96 768 6144
+shows that it holds for every d ≥ 421. The last failure is
+d = 420, with r = 12 and q = 35 < 36. Together with                 Pure AME(15, 5) and AME(15, 7) states [55, 56] multiply
+AME(13, 26), the dimensions d ≥ 2 not covered by these              these dimensions by 5 or 7 without changing the rank.
+ingredients are                                                     Write d = 2e2 3e3 5e5 7e7 m with gcd(m, 210) = 1, and as-
+                                                                    sign to the parent the full power of two when e2 ≥ 4,
+  2, 3, 4, 6, 10, 12, 14, 15, 18, 21, 22, 24, 30, 42, 60, 66, 78,
+                                                                    the full powers of three, five and seven when their expo-
+  84, 102, 114, 132, 138, 150, 156, 174, 186, 204, 210, 222,        nents are at least two, and every prime-power factor of
+ 228, 246, 258, 276, 282, 294, 300, 318, 330, 348, 354, 366,        m. These have AME(16, ·) parents (Table II). The resid-
+                             372, 420.                              ual seed dimension is one of the eight values of r, times
+                                                                    an optional 5 and 7, so the largest product of residual
+  Eleven parties. Write d = 2e2 3e3 m with gcd(m, 6) = 1.           dimension and rank is 35 · 24 · 6144 = 5 160 960, and every
+Prime-power factors of m, 2e2 with e2 ≥ 2 and 3e3 with              d ≥ 5 160 960 is covered.
+e3 ≥ 2 have pure AME(11, ·) states. For odd prime powers
+q ≥ 7 they come from Ref. [11, Theorem 1], for q = 5 and
+q = 8 by projecting one party of the AME(12, q) parents,             Appendix I: Exact rank bounds for the linearized
+and for even q ≥ 16 from Reed–Solomon codes [10]. The                                   equations
+four-level state is that of the [[11, 0, 6]]4 code of Ref. [53,
+Table II], which is not a one-qudit code and does not give            The linearized AME conditions are real-linear, since
+AME(12, 4). An explicit form is the graph state over F4 =           a perturbation v of ψ enters the reductions through
+F2 [w]/(w2 + w + 1) whose symmetric circulant adjacency             TrT (vψ † ) + TrT (ψv † ). Treating v and v̄ as independent
+matrix has first row 00012222100, with 2 standing for               variables gives a complex-linear system whose complex
+w [54]. A single factor 2, 3 or 6 is absorbed by the rank-          kernel dimension equals the real kernel dimension of the
+two qubit seed [23, 26], the rank-three ternary seed or the         original map. After removing a common normalization,
+merged six-level seed, against a parent formed from the             the amplitudes of the six-level states lie in K = Q(ω)
+remaining factors. Checking the finitely many small cases,          with ω = e2πi/3 , so this system has a matrix M over K.
+with Kitamura’s AME(11, 10) [23], leaves only d ≤ 10 and            The state has a group of local stabilizers, translations of
+d = 12.                                                             the ternary digits and of those binary digits whose rows
+  For d = 12 the ternary seed would need three four-level           of B and H vanish, each compensated by local phases.
+branches with maximally mixed five-party reductions and             We block-diagonalize the system by the characters of this
+                                                                                                                          12
+
+group. A pair of conjugate sectors with complex ker-            from a nonzero minor over K, so
+nel dimension h contributes 2h real dimensions, and the
+self-conjugate zero sector contributes the complex kernel         rankFp Mp ≤ rankK M,      dim kerK M ≤ dim kerFp Mp .
+dimension of its doubled system once.                                                                                 (I1)
+                                                                In practice we reduce the sector Gram matrices M̄T M.
+                                                                Over the complex numbers their rank equals that of M
+                                                                by positivity, and reduction modulo p, with the conjugate
+                                                                coefficients specialized before reduction, can only lower
+                                                                it, so the same inequality holds. We used p = 1 000 003,
+                                                                999 979 and 999 961, and took for each block the smallest
+                                                                kernel dimension found. For the 211 nine-party states
+  For a prime p ≡ 1 (mod 3) choose ζ =  ̸ 1 with ζ 3 = 1        the sum is 316. The 1 + 9(62 − 1) = 316 local-unitary
+in Fp , and map ω 7→ ζ and ω̄ 7→ ζ    −1
+                                           after clearing       directions are independent at an AME state, which gives
+denominators. A nonzero minor after this reduction comes        the matching lower bound.
+
+
+
+
+ [1] W. Helwig, W. Cui, J. I. Latorre, A. Riera, and H.-K.           032601 (2021), arXiv:2009.12497.
+     Lo, Absolute maximal entanglement and quantum secret       [14] A. Higuchi and A. Sudbery, How entangled can two
+     sharing, Phys. Rev. A 86, 052335 (2012),                        couples get?, Physics Letters A 273, 213 (2000),
+     arXiv:1204.2289.                                                arXiv:quant-ph/0005013.
+ [2] F. Huber and M. Grassl, Quantum codes of maximal           [15] E. M. Rains, Quantum shadow enumerators, IEEE Trans.
+     distance and highly entangled subspaces, Quantum 4,             Inf. Theory 45, 2361 (1999), arXiv:quant-ph/9611001.
+     284 (2020), arXiv:1907.07733.                              [16] F. Huber, O. Gühne, and J. Siewert, Absolutely
+ [3] G. Rajchel-Mieldzioć, R. Bistroń, A. Rico,                      maximally entangled states of seven qubits do not exist,
+     A. Lakshminarayan, and K. Życzkowski, Absolutely                Phys. Rev. Lett. 118, 200502 (2017), arXiv:1608.06228.
+     maximally entangled pure states of multipartite quantum    [17] F. Huber, C. Eltschka, J. Siewert, and O. Gühne,
+     systems, Rep. Prog. Phys. 89, 057601 (2026),                    Bounds on absolutely maximally entangled states from
+     arXiv:2508.04777.                                               shadow inequalities, and the quantum MacWilliams
+ [4] Z. L. Lim and H.-K. Lo, Encrypted cloning, absolute             identity, J. Phys. A: Math. Theor. 51, 175301 (2018),
+     maximal entanglement and quantum secret sharing                 arXiv:1708.06298.
+     (2026), arXiv:2605.26866.                                  [18] S. Y. Looi and R. B. Griffiths, Tripartite entanglement
+ [5] B. Casas, G. Rajchel-Mieldzioć, S. A. Rather,                   in qudit stabilizer states and application in quantum
+     M. Płodzień, W. Bruzda, A. Cervera-Lierta, and                  error correction, Phys. Rev. A 84, 052306 (2011),
+     K. Życzkowski, Quantum circuits for high-dimensional            arXiv:1107.1761.
+     absolutely maximally entangled states, Quantum Sci.        [19] H. Cha, Non-existence of stabilizer absolutely maximally
+     Technol. 11, 025011 (2026), arXiv:2504.05394.                   entangled states across infinitely many configurations
+ [6] M. Płodzień, G. Rajchel-Mieldzioć, and K. Życzkowski,           (2026), arXiv:2603.13442.
+     Analog preparation of absolutely maximally entangled       [20] Z. Dahbi, Exact entanglement trade-offs in qutrit and
+     states (2026), arXiv:2611.37787.                                composite-dimensional stabilizer states (2026),
+ [7] A. J. Scott, Multipartite entanglement,                         arXiv:2605.05167.
+     quantum-error-correcting codes, and entangling power of    [21] J. Wójcik, O. Makuta, W. Bruzda, and R. Augusiak, On
+     quantum evolutions, Phys. Rev. A 69, 052330 (2004),             non-existence of absolutely maximally entangled
+     arXiv:quant-ph/0310137.                                         canonical graph states in even local dimensions (2026),
+ [8] D. Goyeneche and K. Życzkowski, Genuinely multipartite          arXiv:2603.18193.
+     entangled states and orthogonal arrays, Phys. Rev. A 90,   [22] F. Shi, X. Zhang, Q. Zhao, and L. Li, Complete
+     022316 (2014), arXiv:1404.3586.                                 existence classification of seven-partite absolutely
+ [9] F. Huber and N. Wyderka, Table of AME states (2026),            maximally entangled states (2026), arXiv:2608.01011.
+     Table website, source commit                               [23] K. Kitamura, A Lean proof of AME(11,10) (2026),
+     f88c4d3063397dbefa37252a2077088b7291815a (8 June                commit 6b7d009a43970587a3386b690221bec4339ce271,
+     2026), accessed 30 November 2026.                               22 September 2026.
+[10] W. Helwig and W. Cui, Absolutely maximally entangled       [24] Atlas contributors, Lean proof of an AME(9,10) state
+     states: Existence and applications (2013),                      (Open Quantum Problem 35) (2026),
+     arXiv:1306.2536.                                                facebookresearch/atlas-lean, commit 223d8bc0879b,
+[11] M. Hontarenko and K. Życzkowski, Absolutely                     and its adaptation in niketp03/atlas-fc-verified,
+     maximally entangled states for odd prime power local            AtlasFCSolutions/Oqp35.lean, commit 15e4b3a7584e.
+     dimension (2026), arXiv:2609.11796.                        [25] S. Moalla, A. Rammal, N. Patel, R. Munos, and
+[12] W. Helwig, Absolutely maximally entangled qudit graph           J. Kempe, h1: A taste of the bitter lesson in automated
+     states (2013), arXiv:1306.2879.                                 theorem proving (2026), arXiv:2610.35962.
+[13] F. Shi, M.-S. Li, L. Chen, and X. Zhang, k-uniform         [26] P. Pandya, Explicit absolutely maximally entangled
+     quantum information masking, Phys. Rev. A 104,                  states in dimensions twice a prime power (2026),
+                                                                                                                               13
+
+     arXiv:2611.17216.                                                  European Mathematical Society 14, 733 (2012).
+[27] K. Kitamura, A Lean proof of an AME(9,6) state (2026),        [43] S. Ball and J. De Beule, On sets of vectors of a finite
+     commit 500ee827dffbeed9bb2ed502adcd6690943a7463,                   vector space in which every subset of basis size is a basis
+     23 September 2026.                                                 ii, Des. Codes Cryptogr. 65, 5 (2012), arXiv:1201.5994.
+[28] M. Hontarenko and K. Życzkowski, Fractional and               [44] S. A. Rather, N. Ramadas, V. Kodiyalam, and
+     quantum Latin squares: real solutions of quantum 36                A. Lakshminarayan, Absolutely maximally entangled
+     officers problem (2026), arXiv:2610.17170.                         state equivalence and the construction of infinite
+[29] Z. Raissi, A. Teixidó, C. Gogolin, and A. Acín,                    quantum solutions to the problem of 36 officers of Euler,
+     Constructions of k-uniform and absolutely maximally                Phys. Rev. A 108, 032412 (2023), arXiv:2212.06737.
+     entangled states beyond maximum distance codes, Phys.         [45] P. Pandya, Euler’s thirty-six officers need not all be
+     Rev. Research 2, 033411 (2020), arXiv:1910.12789.                  entangled: real AME(4,6), families and classification
+[30] K. Feng, L. Jin, C. Xing, and C. Yuan, Constructions of            (2026), arXiv:2610.16673.
+     k-uniform states in heterogeneous systems, IEEE Trans.        [46] W. Bruzda, Geomagic square representation of a real
+     Inf. Theory 69, 5845 (2023), arXiv:2305.12769.                     AME(4, 6) state (2026), arXiv:2610.16882.
+[31] E. M. Rains, Quantum weight enumerators, IEEE Trans.          [47] K. Chen and L.-A. Wu, A matrix realignment method
+     Inf. Theory 44, 1388 (1998), arXiv:quant-ph/9612015.               for recognizing entanglement, Quantum Information and
+[32] K. V. Antipin, On generating r-uniform subspaces with              Computation 3, 193 (2003), arXiv:quant-ph/0205017.
+     the isometric mapping method, Modern Physics Letters          [48] U. T. Bhosale, K. V. Shuddhodan, and
+     A 39, 2350185 (2024), arXiv:2301.03120.                            A. Lakshminarayan, Using partial transpose and
+[33] W. Kłobus, A. Burchardt, A. Kołodziejski, M. Pandit,               realignment to generate local unitary invariants, Phys.
+     T. Vértesi, K. Życzkowski, and W. Laskowski, k-uniform             Rev. A 87, 052311 (2013), arXiv:1301.4082.
+     mixed states, Phys. Rev. A 100, 032112 (2019),                [49] N. Ramadas and A. Lakshminarayan, Local unitary
+     arXiv:1906.01311.                                                  equivalence of absolutely maximally entangled states
+[34] X. Zhang, S. Pang, S.-M. Fei, and Z.-J. Zheng, Purity              constructed from orthogonal arrays, J. Phys. A: Math.
+     and construction of arbitrary dimensional k-uniform                Theor. 58, 125301 (2025), arXiv:2411.04096.
+     mixed states, Advanced Quantum Technologies 7,                [50] W. Tadej and K. Życzkowski, Defect of a unitary matrix,
+     2400245 (2024), arXiv:2408.15515.                                  Linear Algebra and its Applications 429, 447 (2008),
+[35] M. Bahramgiri and S. Beigi, Graph states under the                 arXiv:math/0702510.
+     action of local clifford group in non-binary case (2006),     [51] S. Ball, Some constructions of quantum MDS codes, Des.
+     arXiv:quant-ph/0610267.                                            Codes Cryptogr. 89, 811 (2021), arXiv:1907.04391.
+[36] A. Ketkar, A. Klappenecker, S. Kumar, and P. K.               [52] L. E. Danielsen, On the classification of Hermitian
+     Sarvepalli, Nonbinary stabilizer codes over finite fields,         self-dual additive codes over GF(9), IEEE Trans. Inf.
+     IEEE Trans. Inf. Theory 52, 4892 (2006),                           Theory 58, 5500 (2012), arXiv:1106.2428.
+     arXiv:quant-ph/0508070.                                       [53] M. F. Ezerman, M. Grassl, S. Ling, F. Özbudak, and
+[37] Y. Ning, F. Shi, T. Luo, and X. Zhang, Linear                      B. Özkaya, Characterization of nearly self-orthogonal
+     programming bounds on k-uniform states, IEEE Trans.                Quasi-Twisted codes and related quantum codes, IEEE
+     Inf. Theory 72, 6702 (2026), arXiv:2503.02222.                     Trans. Inf. Theory 71, 499 (2025), arXiv:2405.15057.
+[38] S. Bevins and Y. Bidav, Symmetry-guided constructions         [54] M. Firsching and G. Žužić, AME(11,4) graph-state
+     of absolutely maximally entangled states in five open              construction,
+     cases (2026), arXiv:2608.05781.                                    FormalConjectures/OpenQuantumProblems/35.lean
+[39] M. Grassl and M. Rötteler, Quantum MDS codes over                  (2026), source commit
+     small fields, in Proc. 2015 IEEE Int. Symp. Inf. Theory            91bed229b434b68d66f5fd35cdcfee19a79985e8, definitions
+     (ISIT) (2015) pp. 1104–1108, arXiv:1502.05267.                     Gamma_row and graph_state, theorem
+[40] P. Keevash, The existence of designs II (2018),                    yes_AME_11_4.
+     arXiv:1802.05900.                                             [55] M. Grassl, Construction of a pure [[15, 0, 8]]5 stabilizer
+[41] P. Pandya, Companion code and data for “AME states                 code, Code Tables (2026), explicit symplectic stabilizer
+     in composite dimensions beyond product constructions”              matrix, accessed 30 November 2026.
+     (2026), github.com/palashpandya/ame-constructions-            [56] M. Grassl, Construction of a pure [[15, 0, 8]]7 stabilizer
+     composite.                                                         code, Code Tables (2026), explicit symplectic stabilizer
+[42] S. Ball, On sets of vectors of a finite vector space in            matrix, updated 21 October 2026, accessed 30 November
+     which every subset of basis size is a basis, Journal of the        2026.
+

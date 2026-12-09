@@ -1,0 +1,20 @@
+[Sylvester] 12 column-permutation trials done, elapsed 5.6s
+[Singer] 12 column-permutation trials done, elapsed 11.0s
+[DFT16] 12 column-permutation trials done, elapsed 17.1s
+[McF16_Z4] 12 column-permutation trials done, elapsed 24.4s
+[McF16_Z2^2] 12 column-permutation trials done, elapsed 31.3s
+[C_F4xF4] 12 column-permutation trials done, elapsed 37.1s
+
+Summary per H16 (over random column perms and random Latin squares):
+  Sylvester    good in [8, 8], total in [0.802734, 1.519531]
+  Singer       good in [4, 4], total in [0.490167, 0.571278]
+  DFT16        good in [8, 8], total in [0.756798, 1.335960]
+  McF16_Z4     good in [4, 8], total in [0.629700, 0.768066]
+  McF16_Z2^2   good in [8, 8], total in [0.796021, 0.943848]
+  C_F4xF4      good in [8, 8], total in [0.807373, 1.519531]
+Overall max good: 8
+Overall min total: 0.49016714096069336 with Singer Z16rand4 good 4
+H4 (x) Sylvester64: predicted good cuts gamma=8, actual good=8, total=4.394531 (= 1125.000/256)
+H4 (x) DFT64: predicted good cuts gamma=8, actual good=8, total=3.008016 (= 770.052/256)
+H4 (x) Singer64: predicted good cuts gamma=2, actual good=2, total=1.431765 (= 366.532/256)
+row-permutation invariance check max |loss difference|: 0.2798614501953125

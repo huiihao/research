@@ -1,0 +1,87 @@
+TENSOR-PRODUCT NO-GO FOR AME(8,4): NUMERICAL VERIFICATION LOG
+================================================================
+Date: 2026-12-03.  Directory: D:\lefttosolve\agents\mult_unitary\param_families\
+Companion proof: prop2_tensor_product_no_go.tex (Proposition 2 of the manuscript).
+
+Conventions
+-----------
+A complex Hadamard H of order 256 has |H_rc| = 1 and H H^dagger = 256 I.
+The flat 8-ququart state is T = H/256 (all 65536 amplitudes of modulus 1/256);
+for a 4|4 cut S the flattening M_S satisfies the AME condition iff
+M_S M_S^dagger = 256 I.  A cut is "good" if the numerical deviation
+||M_S M_S^dagger - 256 I||_F^2 is below 1e-10.  There are 35 unordered cuts.
+
+Tensor structures (factor orders are powers of two; k_f = log2(order) bits):
+  8 x 8 x 4   (k = 3,3,2)
+  16 x 16     (k = 4,4)
+  8 x 4 x 8   (k = 3,2,3)
+  4 x 4 x 4 x 4 (k = 2,2,2,2)
+A tensor product is specified by a row-bit partition (R_f) and a column-bit partition
+(C_f) of the 8 row bits and 8 column bits; the factor f acts on the bits R_f of the
+row index and C_f of the column index.  Parties are row bit pairs (0,1),(2,3),(4,5),
+(6,7) and column bit pairs, i.e. the eight parties of the state.
+
+Necessary balance condition (proved in the proposition):
+  For every cut S and every factor f:  |R_f cap S| + |C_f cap S| = k_f.
+A cut violating this can never be good (the factor reshuffling is rectangular with
+strictly more rows than columns, so it cannot have both left and right orthogonality).
+
+BALANCE-COUNT SCANS (all row/column bit alignments; counts are over the 70 ordered
+4-subsets, so the number of unordered cuts is half the count; max possible 70)
+----------------------------------------------------------------------------------
+Structure        alignments scanned    max balanced (ordered/70)   unordered
+8 x 8 x 4  [3,3,2]      560 x 560            40                       20
+8 x 4 x 8  [3,2,3]      560 x 560            same by relabeling       20
+4 x 4 x 4 x 4 [2,2,2,2] 105 x 105            36                       18
+16 x 16    [4,4]         70 x 70             70 (only the 256
+                                             one-bit-per-party
+                                             alignments), else 36     35 (special), 18 otherwise
+Other factor multisets: excluded by the constant-weight argument k_f/4 in Z
+(k_f must be in {0,4,8}); see the proposition.
+Key point: no alignment of [3,3,2] or [2,2,2,2] has all 35 cuts balanced; for [4,4]
+only the one-bit-per-party alignments (each factor has exactly one bit in each of the
+eight parties) balance all 35, and that case reduces to an order-16 4-unitary factor.
+
+ORDER-16 FACTOR PATTERN COUNTS (the [16,16] tensor-product good count is bounded by
+the number of good 4|4 patterns of an order-16 Hadamard; AME(8,2) = 35 patterns does
+not exist)
+----------------------------------------------------------------------------------
+Factor A_16                     good 4|4 patterns (unordered, out of 35)
+F16                             8
+Sylvester H16 = H2^{otimes 4}    8
+F4 (x) F4                       8
+H4 (x) H4                       8
+D8(a) (x) H2 (generic params)   2
+Phase-orbit optimization of F16: pattern loss 639146 -> 122536 in 300 Adam steps,
+  but good patterns 8 -> 1 (spectral-loss trap); Sylvester base stationary at 8.
+Best found: 8/35 patterns.
+
+DIRECT TENSOR-PRODUCT STATES (T = H/256, 35 unordered cuts; sumdev = sum over cuts of
+||rho_S - I/256||_F^2; no state reaches total loss < 1e-10, and the proposition proves
+none can)
+----------------------------------------------------------------------------------
+Structure / alignment / factors                         good/35   sumdev     maxdev
+16x16 one-bit-per-party F16 x F16                        8       2.4536459  0.9961
+16x16 one-bit-per-party H16 x H16                        8       4.3945313  0.9961
+16x16 one-bit-per-party F16 x H16                        8       3.0857     0.9961
+16x16 standard alignment F16 x F16                       8       3.1505     0.9961
+16x16 standard alignment H16 x H16                       8       4.3945313  0.9961
+ 8x8x4 standard F8 x F8 x F4                             2       2.3434625  0.2461
+ 8x8x4 standard H8 x H8 x H4                             8       4.3945313  0.9961
+ 4x4x4x4 standard F4 x F4 x F4 x F4                      8       4.3945313  0.9961
+
+Rank check (standard 16x16 alignment, F16 x F16), validating the factorization:
+  balanced cut  {0,1,2,3}: flattening rank 256 (minimal singular value 6.25e-2);
+  unbalanced cut {0,1,2,4}: flattening rank 16 (minimal singular value 8.7e-34).
+
+Reproduction
+------------
+families.py          Dita order-8 family D8^(4)(a,b,c,d) (arXiv:0901.0982 Eq.(11)),
+                     Fourier/Sylvester bases, tensor-product builder with general
+                     row/column bit partitions; verifies D8 is Hadamard to ~1e-15.
+balance_scan.py      exhaustive balance-count scans over alignments (table above).
+factor_patterns.py   order-16 good-pattern counts and direct [16,16] states.
+opt_order16.py       phase-orbit optimization of order-16 factors (spectral trap).
+H256_F16xF16.npy, H256_H16xH16.npy, H256_F8xF8xF4_standard.npy: the saved best
+                     tensor-product Hadamards (flat states = H/256).
+best_order16_F16.npy, best_order16_Sylvester16.npy: optimized order-16 factors.

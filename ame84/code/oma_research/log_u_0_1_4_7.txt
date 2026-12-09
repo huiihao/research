@@ -1,0 +1,4 @@
+[near s0 rank128] call 0 others 5.182756e-02 (13.2679/256) dU 3.906250e-03 (1.0000/256) total 0.055734 (14.2679/256) [23s]
+[near s0 rank128] call 1 others 3.633485e-02 (9.3017/256) dU 3.906250e-03 (1.0000/256) total 0.040241 (10.3017/256) [40s]
+[near s0 rank128] call 2 others 2.369168e-02 (6.0651/256) dU 3.906250e-03 (1.0000/256) total 0.027598 (7.0651/256) [57s]
+[near s0] DONE best others 2.36916783e-02 (6.065070/256) saved D:/lefttosolve/oma-research/rank128_near_s0_u0147.npy

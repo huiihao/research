@@ -1,0 +1,60 @@
+STAGE 5: Sp(2,Z4) character table, local modules, phase-aware local commutant
+
+1. GROUP DATA (Sp(2,Z4), order 48; brute-force conjugacy + Burnside-Dixon):
+   - 10 conjugacy classes, sizes [6,8,6,8,6,6,1,3,3,1].
+   - Irreducible degrees: [1,1,1,1,2,2,3,3,3,3], sum d^2 = 48.
+   - (Four 1-dim irreps -> abelianisation order 4; two central classes -> |Z|=2.
+     Isomorphism type not pinned by SmallGroups here; the class/degree data
+     above are the exact group invariants needed for the module decompositions.)
+   - Methods validated: class-algebra associativity error 0.0, multiplication
+     operators commute (0.0), 10 common eigenvectors = 10 irreps.
+
+2. LOCAL PERMUTATION MODULE C^16 (16 Weyl labels):
+   C^16 = 3 * triv  +  2 * (one 2-dim irrep)  +  1 * (three distinct 3-dim irreps).
+   Checks: sum n_i^2 = 9+4+1+1+1 = 16;  sum n_i d_i = 3+4+9 = 16; n_triv = 3.
+
+3. LOCAL LEVEL-2 MODULES (character inner products; irreps labelled by degree;
+   the four 1-dims are distinct, as are the two 2-dims and four 3-dims):
+   C^16 (x) C^16 (dim 256):
+      16*1a + 2*1b + 2*1c + 6*1d + 21*2a + 4*2b
+      + 18*3a + 18*3b + 15*3c + 9*3d.
+   Sym^2 (dim 136):
+      11*1a + 1*1b + 1*1c + 3*1d + 13*2a + 2*2b
+      + 9*3a + 9*3b + 8*3c + 4*3d.
+   Lambda^2 (dim 120):
+      5*1a + 1*1b + 1*1c + 3*1d + 8*2a + 2*2b
+      + 9*3a + 9*3b + 7*3c + 5*3d.
+   Orbital module (16 orbitals): 16*triv (the orbitals are Sp-invariant by
+   construction; the nontrivial structure is the algebra multiplication).
+
+4. PHASE-AWARE LOCAL COMMUTANT (projective Clifford phases):
+   - The monomial Clifford action on the 16-label basis has image of order 64.
+   - Trace distribution over the 64 elements: 43 elements |Tr|=0, 16 with
+     |Tr|=2, 4 with |Tr|=4, 1 with |Tr|=16.
+   - Burnside: (1/64) sum_g |Tr M_g|^2 = (16*4 + 4*16 + 1*256)/64 = 384/64
+     = 6.0 exactly.  So the local phase-aware commutant has dimension 6
+     (versus 16 for the phase-free orbital algebra).  This is the exact local
+     phase correction.
+
+5. GLOBAL COUNT AND BLOCK BOUND:
+   The global monomial group is H~ wr S7 (H~ order 64).  Its commutant dimension
+   is (1/|H~ wr S7|) sum_g |chi(g)|^2 and factorises over the cycle type of the
+   S7 permutation (each cycle contributes a transfer factor built from the
+   local 64-element trace data).  Since the phase-aware commutant is a subspace
+   of the phase-free one, the corrected count is <= 170,544, hence the largest
+   PSD block is still m_max <= floor(sqrt(170,544)) = 412.  The exact corrected
+   count and the block multiplicities m_rho require this cycle-index transfer
+   computation plus the twisted wreath-product branching (see 6).
+
+6. BLOCKED STEP (precise missing computation):
+   - the phase-aware global Burnside/cycle-index sum over H~ wr S7 (transfer
+     matrix over the 64 local elements);
+   - the decomposition of (C^16)^{tensor 7} into twisted wreath-product irreps
+     (Specht_7 combined with the local projective irreps), giving m_rho;
+   - the explicit block projectors (for the PSD constraint).
+   The local data (6. above) and the character table (1.) are the inputs;
+   no theorem is missing, only the cycle-index transfer computation and the
+   projective branching.
+
+Files: stage5_char.py, char_fixed.py, stage5_modules.py,
+       results_stage5.txt, deg.npy, chars.npy, csizes.npy.

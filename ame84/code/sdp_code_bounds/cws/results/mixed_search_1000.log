@@ -1,0 +1,8 @@
+type a=0 (Z4^0 x Z2^14): best min weight = 1
+type a=1 (Z4^1 x Z2^12): best min weight = 1
+type a=2 (Z4^2 x Z2^10): best min weight = 1
+type a=3 (Z4^3 x Z2^8): best min weight = 2
+type a=4 (Z4^4 x Z2^6): best min weight = 2
+type a=5 (Z4^5 x Z2^4): best min weight = 2
+type a=6 (Z4^6 x Z2^2): best min weight = 3
+type a=7 (Z4^7 x Z2^0): best min weight = 3

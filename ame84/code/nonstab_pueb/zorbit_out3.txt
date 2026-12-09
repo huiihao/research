@@ -1,0 +1,14 @@
+failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+form check: direct=1.003604945922 form=0.003090870237 diff=1.00e+00
+form check: direct=1.004338956806 form=0.003501716549 diff=1.00e+00
+form check: direct=1.004371016756 form=0.004795256642 diff=1.00e+00
+Traceback (most recent call last):
+  File "D:\lefttosolve\agents\nonstab_pueb\zorbit_fast.py", line 126, in <module>
+    ph=list(np.array(q)*np.pi/2); L=obj(ph)
+                                    ~~~^^^^
+  File "D:\lefttosolve\agents\nonstab_pueb\zorbit_fast.py", line 123, in obj
+    return loss_form([np.exp(1j*phi[0]),np.exp(1j*phi[1]),np.exp(1j*phi[2]),1.0+0j],L,h,nsep)
+  File "D:\lefttosolve\agents\nonstab_pueb\zorbit_fast.py", line 91, in loss_form
+    trXX=np.real(np.conj(c)@L@c)   # Tr(X^dag X), X = sum c_a G_a
+                 ~~~~~~~~~~^~
+ValueError: matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)

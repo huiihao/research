@@ -1,0 +1,38 @@
+STAGE 6: global phase-aware Burnside/cycle-index sum and block multiplicities
+
+SETUP.  Local monomial group H~ (projective Clifford action on the 16 Weyl
+labels), order 64.  Global group H~ wr S7 acting on V=(C^16)^{otimes 7}.
+Commutant dimension = (1/|G|) sum_g |chi_V(g)|^2, factorised over cycle types:
+   dim = (1/|H|^7) sum_{lambda |- 7} prod_l W_l^{m_l} / (l^{m_l} m_l!)
+with W_l = Tr(T^l), T[(a,b),(a',b')] = sum_h phi_h(a) conj(phi_h(b))
+                                  delta_{h(a),a'} delta_{h(b),b'}.
+Trivial multiplicity: same formula with V_l = Tr(U^l),
+U[a,a'] = sum_{h: h(a)=a'} phi_h(a).
+
+1. TRANSFER SPECTRA (exact integers).
+   Phase-aware H~ (64 elements): T (256x256) has exactly 6 nonzero
+   eigenvalues, all equal to 64.  Hence W_l = 6 * 64^l, l=1..7.
+   U has 1 nonzero eigenvalue 64, so V_l = 64^l.
+
+2. GLOBAL COUNTS (exact).
+   phase-aware commutant dimension = C(7+6-1,7) = C(12,7) = 792.
+   phase-aware trivial-irrep multiplicity = 1.
+   PHASE-FREE CONTROL (Sp, order 48): T_sp has 16 nonzero eigenvalues all 48;
+   the same cycle-index formula gives C(7+16-1,7) = C(22,7) = 170,544,
+   exactly the known Sp wr S7 pair-orbit count.  This validates the method.
+
+3. BLOCK MULTIPLICITIES.
+   sum_rho m_rho^2 = 792;  m_triv = 1;  m_max <= floor(sqrt(792)) = 28.
+   The projective phases reduce the invariant algebra from 170,544 (phase-free)
+   to 792, i.e. the effective local phase-trivial pair-type count is 6.
+   The individual m_rho require the decomposition into twisted wreath-product
+   irreps (Specht_7 x local projective irreps); not computed here.
+   CONSEQUENCE: the full phase-aware PSD decomposes into blocks of size <= 28,
+   so it is manifestly tractable (a handful of small PSD constraints).
+
+4. REMAINING STEP.
+   Construct the block projectors (twisted wreath-product irreps) and solve the
+   <=28-dimensional PSD constraints on a feasible point (weight-only solution or
+   AME(4,4) control).  Not attempted here; the size obstruction is gone.
+
+Files: stage6_cycleindex.py, results_stage6.txt.

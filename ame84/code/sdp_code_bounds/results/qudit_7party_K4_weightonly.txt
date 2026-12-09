@@ -1,0 +1,4 @@
+### ((7,4,4))_4 weight-only K=4
+K-PRIMAL n=7 q=16 D=4 K=4 delta=4 parity=False solver=SCS
+  status=optimal free=109 blocks=20 blockdim=70
+  max equality residual 1.42e-08 | min block eigenvalue -1.42e-08

@@ -1,0 +1,4 @@
+NEW BEST L=2 loss 22.0000/256 (base 30.0000, flat 9/35) good 15 t 6
+NEW BEST L=4 loss 21.0000/256 (base 30.0000, flat 9/35) good 0 t 22
+NEW BEST L=4 loss 19.0004/256 (base 30.0000, flat 9/35) good 1 t 65
+DONE mode all ncfg 29 best 19.000410/256 L=4 base 30.0000 flat 9

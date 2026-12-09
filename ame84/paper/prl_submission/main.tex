@@ -1,0 +1,329 @@
+\documentclass[aps,prl,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{url}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GF}{\mathbb{F}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm{i}}
+
+\begin{document}
+
+\title{Almost $\AME(8,4)$: numerical searches for an eight-ququart\\
+absolutely maximally entangled state}
+
+\author{Yihao Hu}
+\affiliation{Independent Researcher}
+\email{huyihao@westlake.edu.cn}
+
+\date{\today}
+
+\begin{abstract}
+We report a computational exploration of the open problem of the existence of an
+absolutely maximally entangled state of eight ququarts, $\AME(8,4)$.  We review the
+known obstructions: no stabilizer $[[8,0,5]]_4$ code exists, any solution must have
+more than $4^4$ nonzero amplitudes in every local product basis, and the shadow
+inequalities do not exclude the parameter set.  We search structured tensor-network
+ans\"atze by gradient descent on the four-party marginal deviation.  The best state
+found satisfies $34$ of the $35$ independent four-party conditions to numerical
+precision; the remaining bipartition is, to numerical accuracy, uniform on a
+$64$-dimensional subspace, with squared deviation $3/256$.  A $512$-parameter phase
+orbit of the Sylvester Hadamard reaches $32$ of the $35$ conditions exactly, with
+three rank-$64$ failures whose squared deviations sum to $9/256$.  We exclude the
+quadratic-phase and canonical $\Z_4$ graph-state families, all party-level tensor
+products and all grid tensor products of Hadamard factors, and all
+codeword-stabilized and union-stabilizer codes in the qudit Heisenberg--Weyl
+framework, and show that several further natural families---two $\AME(4,4)$ blocks
+coupled by local gates, percolation graph-product states, phase-twisted Hadamard
+states, cubic polynomial phases, and random six-perfect-tensor networks---do not
+close the gap.  The existence of $\AME(8,4)$ remains open.  No construction or
+nonexistence proof is claimed.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}
+
+An absolutely maximally entangled (AME) state of $n$ parties with local dimension
+$d$ is a pure state $|\psi\rangle\in(\C^d)^{\otimes n}$ such that every reduction to
+$\lfloor n/2\rfloor$ parties is maximally mixed.  Such states saturate the quantum
+Singleton bound and are equivalent to perfect tensors, to pure quantum MDS codes,
+and to certain combinatorial designs; they are central objects in quantum error
+correction, quantum secret sharing, and holographic codes
+\cite{Helwig,Goyeneche,Raissi}.
+
+For $n$ even and $d$ a prime power, $\AME(n,d)$ exists whenever $n\le d+1$ by the
+Reed--Solomon/MDS construction.  For $n=8$ the cases $d=2$ \cite{Scott} and $d=3$
+\cite{HESG} are excluded by the shadow inequalities, so the first parameter set
+outside this range that remains undecided is $\AME(8,4)$: eight parties of local
+dimension four.  Equivalently, one asks for a rank-eight perfect tensor with bond
+dimension four, or for a pure $[[8,0,5]]_4$ quantum MDS code
+\cite{QiqcOP,OQP35}.  The case is the first remaining homogeneous existence
+question after the complete seven-party classification of \cite{Shi}; the recent
+survey \cite{Survey} lists it as open, and an independent reinforcement-learning
+search \cite{RL} reaches the same $34/35$ stabilizer-class optimum ($68$ of the
+$70$ four-party reductions).  Recently $\AME(8,8)$ and many other parameter sets
+have been settled constructively \cite{Raissi,Hontarenko,Bevins,Pandya26}.
+
+Several obstructions are known.  Ball, Moreno, and Simoens proved that no
+stabilizer $[[8,0,5]]_4$ code exists \cite{BMS}; hence any solution must be
+non-stabilizer.  A minimally supported $\AME(N,4)$ state can exist only for $N\le6$
+\cite{Bernal,QiqcOP}, so every solution must have more than $4^4$ nonzero
+amplitudes in every local product basis.  The shadow inequalities of \cite{HESG} do
+not exclude the parameter set, and no semidefinite-programming (SDP) bound is
+currently known to settle it \cite{SDP}.
+
+In this Letter we report a computational search over structured ans\"atze.  Our
+main finding is a pure eight-ququart state that is \emph{almost} $\AME(8,4)$: $34$
+of the $35$ independent four-party reductions are maximally mixed to numerical
+precision, while the remaining bipartition is restricted by a rank deficiency of
+the tensor network.  We do not claim to solve the existence problem; the state is a
+numerical near-solution and an obstruction for the ansatz families we explored.
+Technical details, derivations, the full data, and additional numerical results are
+given in the Supplemental Material (SM).
+
+\section*{Near-solution and search landscape}
+
+\emph{Two-block construction.}  Let $\GF(4)=\{0,1,\omega,\omega^2\}$ with
+$\omega^2=\omega+1$.  The four-ququart state
+\begin{equation}
+  |A\rangle=\frac14\sum_{x,y\in\GF(4)}|x\rangle|y\rangle|x+y\rangle|x+\omega y\rangle
+  \label{eq:ame44}
+\end{equation}
+is $\AME(4,4)$; its six two-party reductions are exactly $I_{16}/16$, a
+consequence of the orthogonality of the two Latin squares.  Taking two copies on
+parties $0,\dots,3$ and $4,\dots,7$ and acting with two-ququart unitaries
+$U_i\in U(16)$ on the pairs $(i,4+i)$,
+\begin{equation}
+  |\Psi(U_0,\dots,U_3)\rangle
+  =(U_0\otimes\cdots\otimes U_3)\bigl(|A\rangle\otimes|A\rangle\bigr),
+  \label{eq:twoblock}
+\end{equation}
+we optimized the loss
+\begin{equation}
+  L(|\psi\rangle)=\sum_{S\in\mathcal{R}}\bigl\|\rho_S-I/256\bigr\|_F^2,
+  \label{eq:loss}
+\end{equation}
+where $\mathcal{R}$ is a set of $35$ representatives of four-subsets modulo
+complement.  The best state of this family has
+\begin{equation}
+  L=\frac{3}{256}=0.01171875 .
+  \label{eq:bestloss}
+\end{equation}
+Thirty-four representatives have deviations below $10^{-10}$; the remaining one is
+$S=\{0,2,3,5\}$, whose reduction has $64$ eigenvalues equal to $1/64$ up to
+$10^{-6}$ and a numerical tail carrying less than $6\times10^{-9}$ of the trace.
+To numerical accuracy $\rho_S$ is maximally mixed on a $64$-dimensional subspace,
+so its purity deviation is exactly $1/64-1/256=3/256$.  The flattening has largest
+singular value $1/8$, twice the $1/16$ of a perfect flattening
+(Fig.~\ref{fig:spectrum}).  The same plateau is reached by enphased perfect-tensor
+networks, and it is rigid under local-gate perturbations: an additional crossing
+gate, pairs and triples of crossing gates, shifted matchings, and SLOCC filters
+all return to $3/256$ or higher, with no run below it (SM).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_spectrum.pdf}
+  \caption{The failing bipartition $S=\{0,2,3,5\}$ of the best state
+  \eqref{eq:twoblock}.  (a) Singular values of the $256\times256$ flattening;
+  the $64$ dominant values cluster at $1/8$, so the effective Schmidt rank is
+  $64$.  (b) Eigenvalues of $\rho_S$; the dashed line is $1/256$.  A perfect
+  tensor would have all singular values $1/16$ and all eigenvalues $1/256$.}
+  \label{fig:spectrum}
+\end{figure}
+
+\emph{Rank bound and plateaus.}  Writing $d_S=\Tr\rho_S^2-1/256$, the inequality
+$\Tr\rho_S^2\ge1/r$ for a rank-$r$ marginal gives
+\begin{equation}
+  d_S\;\ge\;\frac1r-\frac{1}{256},
+  \qquad
+  L\;\ge\;\frac1{r_{\min}}-\frac{1}{256},
+  \label{eq:rankbound}
+\end{equation}
+where $r_{\min}$ is the smallest four-party marginal rank.  A state with
+$L<3/256$ must therefore have every four-party marginal of rank at least $65$, and
+a solution must have rank $256$ on every cut.  The bound is attained by the
+observed plateaus: the near-solution has one rank-$64$ failure, the GF(4)--GF(4)
+plateau $6/256$ has six rank-$128$ failures, and the flat $9/256$ state has three
+rank-$64$ failures.  Imposing a rank-$128$ defect by construction and optimizing
+the other cuts returns at least five defects ($\ge5/256$) in every case; a
+homotopy from the near-solution to a uniform rank-$128$ failing marginal is
+monotone and does not connect the two.  Superposing two near-solutions is also
+constrained: at the failing cut of one branch, the cross term must satisfy
+$X+X^\dagger=I/256-P/r$, which forces $r\ge128$ for a two-branch superposition;
+more generally $kr\ge256$ for $k$ branches of Schmidt rank at most $r$, so four
+rank-$64$ branches are the minimum that can repair a rank-$64$ marginal.  Tested
+superpositions collapsed back to a single branch at exactly $3/256$.
+
+\emph{Structured families.}  Table~\ref{tab:families} collects the best losses for
+the families we searched.  A graph-product (percolation) ansatz, flat phase
+states, cubic polynomial phases, permutation-invariant and cyclic-shift-symmetric
+states, and random contractions of six $\AME(4,4)$ perfect tensors all remain at
+positive losses, with no family approaching zero.  Beyond these numerical scans,
+several families are excluded analytically.  Quadratic-phase states are
+generalized graph (stabilizer) states and are excluded in both the $\Z_4$ and
+$\GF(4)$ conventions \cite{Wojcik,BMS,DZ}.  Any grid tensor product of two or more
+complex Hadamard factors is not $4$-unitary: the cut conditions force every factor
+to have one bit in every party and reduce the problem to $\AME(8,2)$, which does
+not exist \cite{Scott}; party-level tensor products are excluded similarly
+(SM).  Codeword-stabilized and union-stabilizer codes in the qudit
+Heisenberg--Weyl framework, networks of $\GF(4)$ $\AME(4,4)$ tensors with identity
+bonds, and the minimal-support orthogonal-array family are excluded by the
+stabilizer no-go, the Bush bound, or direct enumeration.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{l|c}
+\hline
+Family & best $L$ \\
+\hline
+Two blocks, one shared gate & $0.05125$ \\
+Two blocks, four independent gates & $\mathbf{0.01172}$ \\
+Shifted matchings $k=1,2,3$ & $0.02370$, $0.03530$, $0.04278$ \\
+Extra ninth gate & $0.01172$ (no improvement) \\
+Graph product, shared $H$ (best: $Q_3$) & $0.2425$ \\
+Graph product, per-edge $H$ (best: $Q_3$) & $0.0989$ \\
+Flat phase states (best: $K_8$) & $0.0822$ \\
+Cubic polynomial phase & $0.1321$ \\
+Six perfect tensors, random networks & $0.09375$ \\
+Permutation-invariant state & $1.0067$ \\
+Cyclic-shift-symmetric, linear twist & $0.0726$ \\
+\hline
+\end{tabular}
+\caption{Best loss \eqref{eq:loss} for each ansatz family.  $\AME(8,4)$ requires
+$L=0$.}
+\label{tab:families}
+\end{table}
+
+\section*{Moment relaxation}
+
+The state-search evidence is complemented by the symmetry-reduced moment
+(Lov\'asz) relaxation of \cite{SDP}.  With
+$\Gamma_{AB}=\chi_A^*\chi_B\langle E_AE_B^\dagger\rangle$ and
+$\chi_A=\langle E_A\rangle$ for Heisenberg--Weyl operators $E_A$, the reduction to
+the commutant of $\mathrm{Sp}(2,\Z_4)\wr S_7$ splits the moment matrix into $815$
+PSD blocks with $\sum m_\rho^2=170\,544$ and $109\,055$ free real components.
+The locked constraints C0--C4, the Krawtchouk/KL relations, the single-letter part
+of the pure-zero condition A, and the weight-one difference zeros were checked
+exactly on the $\AME(4,4)$ control and are numerically feasible at $n=7$; a
+$1640$-row extension imposing $432$ of the weight-two zeros remains feasible to a
+normalized residual $4.8\times10^{-6}$.  These feasible levels therefore cannot
+certify nonexistence.
+
+The relaxation is strengthened by the phase-carrying identity
+\begin{equation}
+  \Gamma_{A,A-B}=\ii^{\langle A,B\rangle}\,\Gamma_{AB},
+  \label{eq:f1}
+\end{equation}
+which holds for non-commuting pairs and is a valid linear constraint: the
+state-dependent $\chi$ factors cancel in the ratio, and every
+$S\in\mathrm{Sp}(2,\Z_4)$ satisfies $\det S\equiv1\pmod4$, so the phase survives
+the group average.  On the physical $\AME(4,4)$ state the orbit-level relation is
+satisfied exactly (residual $0$ with the phase; the conjugate phase leaves
+$1.3\times10^{-3}$).  In the orbit space the identity pairs $(A,B)$ with
+$(A,A-B)$; the associated involution has a fixed subspace of dimension $85\,822$
+(codimension $84\,722$).  Its block-space implementation requires the
+orbit-to-block transform $T$.  We constructed a fast factorized transform
+($\approx2.4\times10^8$ complex multiplications per application, with an explicit
+adjoint and an inverse accurate to $2\times10^{-11}$), but the transform is
+strongly non-normal: the symmetric seventh power of the local map has
+eigenvalue-modulus spread $2.02^7\approx1.4\times10^2$ and singular-value spread
+$6.46^7\approx4.7\times10^5$.  In balanced eigencoordinates the forward operator
+has norm $57.5$ but $\operatorname{cond}(T)\gtrsim6\times10^4$, and the local
+involution mixes the three Wedderburn components, so no site-by-site product
+formula is available.  All first-order methods we tried---oblique projection,
+Chambolle--Pock with Dykstra projections, a split-dual variant, and row-space
+conjugate gradients---stall or diverge at this conditioning, while the same
+phase-augmented projection converges monotonically on the $n=4$ control.  The
+phase-augmented level therefore remains undecided: no feasible point and no Farkas
+certificate was obtained.  The inverse-free dual stationarity
+$T^\dagger M=T^\dagger\mathcal A^\dagger y+(I-P^\dagger)z$ with $M\succeq0$
+blockwise and $b\cdot y>0$ is the concrete form a nonexistence certificate would
+take.
+
+\section*{Discussion}
+
+The existence of $\AME(8,4)$ remains open.  The present work reports a structured
+near-solution at $L=3/256$, rigid plateaus explained by a rigorous rank/loss bound,
+and analytic or numerical exclusions of the standard structured families.  A
+solution, if one exists, must be non-stabilizer, non-graph-state, non-minimal-support,
+outside all grid tensor products of Hadamard factors and all codeword-stabilized
+and union-stabilizer constructions, and must have full-rank four-party marginals.
+The moment relaxation is the natural route to a nonexistence proof, but the
+phase-augmented level is numerically ill-conditioned and remains undecided.  A
+construction or a stronger certificate---a better-conditioned SDP formulation, a
+direct solver, or a new algebraic ansatz---is required to settle the problem.
+
+\begin{thebibliography}{99}
+\bibitem{Helwig} W. Helwig, W. Cui, J. I. Latorre, A. Riera, and H.-K. Lo, Absolute
+maximal entanglement and quantum secret sharing, Phys.\ Rev.\ A \textbf{86}, 052304
+(2012).
+\bibitem{Goyeneche} D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera, and
+K. \.Zyczkowski, Absolutely maximally entangled states, combinatorial designs, and
+multiunitary matrices, Phys.\ Rev.\ A \textbf{92}, 032316 (2015).
+\bibitem{HESG} F. Huber, C. Eltschka, J. Siewert, and O. G\"uhne, Bounds on
+absolutely maximally entangled states from shadow inequalities, and the quantum
+MacWilliams identity, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{51}, 175301 (2018);
+arXiv:1708.06298.
+\bibitem{BMS} S. Ball, E. Moreno, and R. Simoens, Stabilizer codes over fields of
+even order, IEEE Trans.\ Inf.\ Theory \textbf{71}(5), 3707--3718 (2025);
+arXiv:2401.06618.
+\bibitem{DZ} Z. Dahbi and A. Za\"ir, Entanglement-rank duality in quadratic phase
+quantum states, arXiv:2605.05167 (2026).
+\bibitem{PW} B. Pozsgay and I. M. Wanless, Tensor network decompositions for
+absolutely maximally entangled states, Quantum \textbf{8}, 1339 (2024);
+arXiv:2308.07042.
+\bibitem{Survey} G. Rajchel-Mieldzio\'c, R. Bistro\'n, A. Rico, A. Lakshminarayan,
+and K. \.Zyczkowski, Absolutely maximally entangled pure states of multipartite
+quantum systems, Rep.\ Prog.\ Phys.\ \textbf{89}, 057601 (2026); arXiv:2508.04777.
+\bibitem{RL} S. Gupta, U. Kandpal, A. Paul, A. Shankar, A. Lakshminarayan, and
+S. Dhomkar, Reinforcement learning framework for discovering maximally entangled
+states, arXiv:2612.03319 (2026).
+\bibitem{Bernal} A. Bernal, On the existence of absolutely maximally entangled states
+of minimal support, Quantum Phys.\ Lett.\ \textbf{6}, 1 (2017), arXiv:1603.06082; and
+On the existence of absolutely maximally entangled states of minimal support II,
+arXiv:1807.00218 (2018).
+\bibitem{Wojcik} J. W\'ojcik, O. Makuta, W. Bruzda, and R. Augusiak, On non-existence
+of absolutely maximally entangled canonical graph states in even local dimensions,
+arXiv:2603.18193 (2026).
+\bibitem{HGS} F. Huber, O. G\"uhne, and J. Siewert, Absolutely maximally entangled
+states of seven qubits do not exist, Phys.\ Rev.\ Lett.\ \textbf{118}, 200502 (2017);
+arXiv:1608.06228.
+\bibitem{Scott} A. J. Scott, Multipartite entanglement, quantum-error-correcting
+codes, and entropic inequalities, Phys.\ Rev.\ A \textbf{69}, 052330 (2004).
+\bibitem{BLP} S. Ball, M. Lavrauw, and T. Popatia, Griesmer type bounds for additive
+codes over finite fields, integral and fractional MDS codes, arXiv:2406.08916 (2024).
+\bibitem{BGL} S. Ball, G. Gamboa, and M. Lavrauw, On additive MDS codes over small
+fields, Adv.\ Math.\ Commun.\ \textbf{17}(4), 828--844 (2023); arXiv:2012.06183.
+\bibitem{Shi} Shi, Zhang, Zhao, and Li, Complete existence classification of
+seven-partite absolutely maximally entangled states, arXiv:2608.01011 (2026).
+\bibitem{Casas} B. Casas, G. Rajchel-Mieldzio\'c, M. P{\l}odzie\'n, W. Bruzda, and
+K. \.Zyczkowski, Quantum circuits for high-dimensional absolutely maximally entangled
+states, arXiv:2504.05394 (2025).
+\bibitem{Hontarenko} Hontarenko and \.Zyczkowski, Absolutely maximally entangled
+states of $2q$ parties in every odd prime-power dimension $q$, arXiv:2609.11796
+(2026).
+\bibitem{Bevins} Bevins et al., Symmetry-guided construction and exact
+certification of absolutely maximally entangled states, arXiv:2608.05781
+(2026).
+\bibitem{Pandya26} Pandya, Absolutely maximally entangled states in composite
+dimensions beyond product constructions, arXiv:2612.00509 (2026).
+\bibitem{TwicePrime} Explicit absolutely maximally entangled states in
+dimensions twice a prime power, arXiv:2611.17216 (2026).
+\bibitem{Raissi} Raissi, Gogolin, Riera, and Ac\'in, Constructing optimal quantum
+error correcting codes from absolute maximally entangled states, arXiv:1701.03359.
+\bibitem{SDP} G. Angl\`es Munn\'e, A. Nemec, and F. Huber, SDP bounds on quantum
+codes, arXiv:2408.10323 (2024).
+\bibitem{OQP35} Open Quantum Problems, Problem 35, IQOQI Vienna,
+\url{https://oqp.iqoqi.oeaw.ac.at/}.
+\bibitem{QiqcOP} Eight-ququart AME state and the $((7,4,4))$ ququart MDS code,
+\url{https://qiqc-op.com/problem/op_b08ad9d4371ed0cb/}.
+\end{thebibliography}
+
+\end{document}

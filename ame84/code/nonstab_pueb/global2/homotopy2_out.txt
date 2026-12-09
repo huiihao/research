@@ -1,0 +1,25 @@
+=== t=0.05 iters=50 ===
+  it 20 L_A 6.999312e-06 t 18s
+  it 40 L_A 3.683713e-08 t 35s
+FINAL t=0.05: L_A 6.540424e-09 dist_to_Pstab 0.048455 projdev 6.05e-15
+2-marginal spectra change vs P_stab: 1.9808860489411995e-07
+=== t=0.15 iters=50 ===
+  it 20 L_A 6.369113e-05 t 22s
+  it 40 L_A 5.875524e-07 t 41s
+FINAL t=0.15: L_A 3.123615e-07 dist_to_Pstab 0.145262 projdev 6.44e-15
+2-marginal spectra change vs P_stab: 9.04934059811624e-07
+=== t=0.3 iters=70 ===
+  it 40 L_A 5.818393e-06 t 36s
+  it 60 L_A 4.536991e-06 t 52s
+FINAL t=0.3: L_A 4.513160e-06 dist_to_Pstab 0.289854 projdev 5.79e-15
+2-marginal spectra change vs P_stab: 2.959660275719811e-06
+=== t=0.5 iters=80 ===
+  it 40 L_A 3.942418e-05 t 31s
+  it 60 L_A 3.482241e-05 t 46s
+FINAL t=0.5: L_A 3.399362e-05 dist_to_Pstab 0.480617 projdev 6.17e-15
+2-marginal spectra change vs P_stab: 8.055203217671725e-06
+=== t=1.0 iters=80 ===
+  it 40 L_A 6.429960e-04 t 32s
+  it 60 L_A 5.607351e-04 t 47s
+FINAL t=1.0: L_A 5.114407e-04 dist_to_Pstab 0.950443 projdev 6.53e-15
+2-marginal spectra change vs P_stab: 3.039434330870394e-05

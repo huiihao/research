@@ -1,0 +1,5 @@
+### q=16 n=4 d=3 control (AME(4,4) exists)
+Z-PRIMAL n=4 q=16 D=4 delta=3 parity_zero=False solver=SCS
+  status=optimal free=16 blocks=9 blockdim=22
+  max equality residual 2.64e-10 | min block eigenvalue -2.64e-10
+  |z| range: 1.00e+00 .. 2.85e+04

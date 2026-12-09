@@ -1,0 +1,4 @@
+### K=4 qubit [[4,2,2]] control
+K-PRIMAL n=4 q=4 D=2 K=4 delta=2 parity=True solver=SCS
+  status=optimal free=28 blocks=9 blockdim=22
+  max equality residual 4.48e-09 | min block eigenvalue -4.48e-09

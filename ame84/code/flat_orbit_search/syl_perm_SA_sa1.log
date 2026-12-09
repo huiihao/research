@@ -1,0 +1,4 @@
+prop   20: cur 14.928/256 acc 10 best 9.0000/256 g32 T 0.00297 [277s]
+
+SA done: proposals 29, accepted 12, best loss 0.035156252 (9.000001/256) good 32
+saved D:\lefttosolve\agents\flat_orbit_search\syl_perm_SA_sa1_best.npz

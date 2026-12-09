@@ -1,0 +1,845 @@
+arXiv:0901.0982v3 [math-ph] 21 Sep 2010   Complex Hadamard matrices from
+                                         Sylvester inverse orthogonal matrices
+
+                                                                          Petre Di¸ta
+                                             National Institute of Physics and Nuclear Engineering,
+
+                                                         P.O. Box MG6, Bucharest, Romania
+                                                            email: dita@zeus.theory.nipne.ro
+
+                                                                      October 31, 2018
+
+                                                                                Abstract
+
+                                             A novel method to obtain parametrisation of complex inverse or-
+                                         thogonal matrices is provided. These matrices are natural generaliza-
+                                         tions of complex Hadamard matrices which depend on non zero com-
+                                         plex parameters. The method we use is via doubling the size of inverse
+                                         complex conference matrices. When the free parameters take values on
+                                         the unit circle the inverse orthogonal matrices transform into complex
+                                         Hadamard matrices, and in this way we find new parametrisation of
+                                         Hadamard matrices for dimensions n = 8, 10, and 12.
+
+                                         1 Introduction
+
+                                         In the seminal paper [18] Sylvester defined the notion of a self-reciprocal
+                                         matrix as a square array of elements of which each is proportional to its
+                                         first minor. If the sum of the squares of the terms in each row or in each
+                                         column is equal to unity the matrix becomes strictly orthogonal. When
+                                         the strictness condition was withdrawn he defined a more general class of
+                                         matrices by a homographic relation between each element and its first minor.
+                                         However in this paper we shall make use only of the particular class of inverse
+                                         orthogonal matrices A = (aij) that are those matrices whose inverse is given
+                                         by A-1 = (1/aij )t = (1/aji), where t means transpose, and their entries
+                                         0 = aij  C satisfy the relation
+
+                                                         AA-1 = nIn                                              (1)
+
+                                         In the above relation In is the n-dimensional identity matrix. When the
+                                         entries aij take values on the unit circle A-1 coincides with the Hermitian
+                                         conjugate A of A, and in this case (1) is the definition of complex Hadamard
+                                         matrices. Complex Hadamard matrices have applications in quantum infor-
+                                         mation theory, several branches of combinatorics, digital signal processing,
+                                         image analysis, coding theory, cryptology, etc.
+
+                                             Complex orthogonal matrices also appeared in the description of topo-
+                                         logical invariants of knots and links, see e.g. Ref. [7]. They were called
+                                         two-weight spin models being related to symmetric statistical Potts models.
+These matrices have been generalized to two-weight spin models, [8], also
+called generalized spin models, by removing the symmetry condition. After
+that these models have been extended to four-weight spin models, [1]. These
+last matrices are also known under the name of type II matrices, see Ref. [13].
+Particular cases of type II matrices also appeared as generalized Hadamard
+transform for processing multiphase or multilevel signals, see [9] and [6],
+which includes the classical Fourier, Walsh-Hadamard and Reverse Jacket
+transforms. They are defined for 2n × 2n-dimensional matrices and, until
+now, only for a particular class given in terms of pth roots of unity and/or
+one complex non-zero parameter [9]. The aim of the paper is to provide an
+analytic method for the construction of inverse orthogonal matrices, and, as
+a byproduct, to get from them nonequivalent complex Hadamard matrices.
+It is well known, see [13], that a complete classification of inverse orthogonal
+matrices was given only for dimensions, n  5. For n  6 the problem is still
+open. Even the "simpler" problem of classification of nonequivalent complex
+Hadamard matrices is not yet solved, and new families frequently appear,
+see in this respect the papers [11], [2], [12], [16] and [17]. The method we
+use in the following to construct complex Hadamard matrices is via doubling
+the size of inverse complex conference matrices. The first non trivial case
+is n = 4, and here we give a few examples for dimensions m = 2n when
+n = 4, 5, and 6.
+
+2 Inverse Orthogonal Matrices
+
+The complex n × n conference matrices, Cn, are matrices with aii = 0, i =
+1, . . . , n and |aij| = 1, i = j that satisfy
+
+       Cn Cn = (n - 1)In       (2)
+
+where Cn is the Hermitian conjugate of Cn. Conference matrices, Cn, are
+important because by construction the matrix
+
+H2n =  Cn + In Cn - In         (3)
+       Cn - In -Cn - In
+
+is complex Hadamard of size 2n × 2n, as one can easily verify. The above
+
+formula can be slightly generalized by taking the entries of the first column
+in (3) as Cn ± Ineia and those from the second column as ±Cn - Ine-ia,
+with a  R.
+
+    Let us now suppose that we have a complex conference matrix Cn which
+depends on a few arbitrary phases eij , j = 1, ..., k, then it can be trans-
+
+formed into a complex inverse orthogonal conference matrix by the change
+eij  aj with 0 = aj  C complex non-zero numbers. Of course one can
+look directly for inverse orthogonal conference matrices, but our method
+
+provided us quite easy formulas for the cases n = 4, 5, 6. Thus the complex
+
+inverse orthogonal conference matrices are those matrices with aij, i = j,
+complex non-zero numbers, and aii = 0, defined by a similar relation to the
+relation (2). It is well known that for complex Hadamard and conference
+
+matrices the Hermitian conjugate coincides with the inverse matrix. Hence
+to extend the above construction (3) to complex inverse orthogonal confer-
+ence matrices we have to provide a recipe for a proper treating of zero entries
+on the main diagonal. Our formula for inverse is given by
+
+                   Cn-1 = (1/(Cn + In) - In)t                         (4)
+
+where 1/A is the matrix whose elements are 1/aij . We remark that the
+above relation makes sense since all the entries of Cn + In are complex non-
+null numbers. In the case of complex orthogonal matrices the formula (3)
+
+takes the form
+
+             O2n =    Cn + a In Cn-1 - In/a                           (5)
+                      Cn - a In -Cn-1 - In/a
+
+with a  C any complex non-zero number. From the equations (4) and (5)
+
+it results that the matrix O2n could depend nonlinear on the parameter a
+and all the parameters entering Cn.
+
+    Now we show how to proceed in this case to obtain complex Hadamard
+
+matrices from Sylvester orthogonal matrices. First we consider the case
+
+n = 4 and start with the complex conference matrix given in [3], p. 5373,
+by changing its arbitrary phase eit into the complex number b = 0
+
+                         0 1 1 1 
+
+                  C4  =    1  0   -b b                                (6)
+                           1  b
+                                  0      -b  
+                                             
+
+                           1 -b b 0
+
+We remark that in the doubling formula (5) the diagonal matrix In acts as a
+symmetry breaking and by consequence we can multiply the columns, or the
+
+rows, of Cn by arbitrary non-null complex numbers. Thus in the above case
+and those similar to we multiply (6) at right by a diagonal matrix. When n =
+
+4 the diagonal of this diagonal matrix has the form d1 = (A1, A2, A3, A4),
+where Ai are non-zero complex numbers, and by taking into account the
+nonlinear dependence of the formula (5) on Cn entries we will obtain complex
+orthogonal matrices depending on more free parameters. In this case from
+
+(5) one gets
+
+        a A2          A3      A4  -  1        1     1      1
+                                     a       A1    A1
+                                                           A1
+
+         A1  a      -A3b A4b       1         -  1   1      -   1    
+                                  A2            a  A2 b       A2 b  
+
+                                   1                                
+                                  A3          1       1     1
+         A1  A2b      a    -A4b          -   A3b   -  a    A3b 
+       
+
+                                   1          1        1      1     
+                                  A4         A4 b     A4b     a
+         A1  -A2b     A3b     a                    -       -        
+         -a   A2      A3      A4                                    
+O8  =                                                                 (7)
+                                     1        1        1       1    
+                                     a       A1       A1      A1    
+                                  -      -         -       -        
+
+       
+
+                                      1         1      1      1     
+                                     A2         a     A2b           
+         A1  -a     -A3b   a A4b  -          -     -
+                                                           A2b 
+
+                      -a   -A4b   -   1       1    -  1    -   1    
+        A1 A2b                       A3      A3 b     a       A3 b  
+                                                                    
+
+         A1 -A2b A3b          -a  -   1  -    1     1      -  1
+                                     A4      A4b   A4 b       a
+
+    Now we multiply O8 matrix (7) at right and, respectively, at left by
+diagonal matrices generated by the inverse of the first row, respectively, of
+the first column, and make the substitutions
+
+            A1 = 1/c, A2 = 1/d, A3 = 1/e, A4 = 1/f                         (8)
+
+After interchanging through a transposition, the fifth and eight rows one
+gets the following form of the O8 matrix
+
+       1 1                  1      1      1          1 1 1
+
+        1 a2c d -abc               abc    -a2c d -1          ad     -ad  
+                                                              b          
+                                                                      b
+
+         1     abc        a2ce     -abc   -a2ce     -ae      -1     ae 
+                                                      b             b
+
+                                                                         
+
+         1     -abc       abc      a2cf   -a2cf      af      -af    -1   
+                                                      b        b         
+
+O8  =                                                                      (9)
+       
+         1     -abc       abc      -a2cf  a2cf      -af      af     -1   
+                                                      b       b          
+
+                                                                         
+
+         1     -a2cd   -abc        abc    a2cd      -1       -ad    ad 
+                                                               b         
+                                                                      b  
+       
+
+         1     abc     -a2ce -abc         a2ce       ae      -1     -ae 
+                                          -1         b               b
+
+         1 -1 -1 -1                                  111
+
+matrix which apparently depends on six complex arbitrary non-zero param-
+eters. This does not happen as F Szo¨llosi pointed out to us [15]. In fact the
+above matrix depends on four arbitrary parameters which are obtained by
+the following substitutions in (9)
+
+           abc  a, ad/b  b, ae/b  c, and af /b  d                          (10)
+
+and the final form is
+
+               1 1 1 1 1 1 1 1 
+
+                1 ab -a a -ab -1 b -b 
+
+                 1     a       ac  -a -ac -c -1                  c  
+                                                                    
+
+                 1     -a       a  ad     -ad    d   -d      -1     
+                 1     -a                                           
+    O8(4)   =                                                              (11)
+                                a  -ad ad        -d      d   -1     
+                                                                    
+               
+
+                 1     -ab     -a  a      ab     -1 -b           b  
+                                                                    
+
+                 1     a       -ac -a     ac     c       -1  -c     
+                                                                    
+
+                 1 -1 -1 -1 -1 1 1 1
+
+By the above re-parametrization (10) the quadratic dependence on a in (9)
+disappears in the final form (11).
+
+    When the new parameters defined by (10) entering (11) take values on
+the 4-dimensional torus T4, i.e. when one make the substitutions a  eia,
+etc, O8 gets a complex Hadamard matrix. It can be written in the form
+
+         D8(4)(a, b, c, d) = H8  EXP i · R8(4)(a, b, c, d)                 (12)
+
+The above relation is the standard form introduced in [19] to present complex
+Hadamard matrices, where now all the four parameters, a, b, c, d  R, are
+real numbers,  denotes the Hadamard product, i = -1 and H8 is obtained
+from (11) by taking all the four parameters equal to unity, i.e.
+
+               1 1 1 1 1 1 1 1
+
+                1 1 -1 1 -1 -1 1 -1 
+
+                 1  1     1 -1 -1 -1 -1         1   
+                                                    
+
+     H8     =    1  -1    1    1 -1     1  -1   -1                (13)
+                 1  -1                              
+               
+                          1 -1       1 -1    1  -1  
+                                                    
+
+                 1  -1    -1   1     1 -1 -1    1   
+                                                    
+
+                                                    
+                1 1 -1 -1 1 1 -1 -1 
+
+                 1 -1 -1 -1 -1 1 1 1
+
+and
+
+               · ·        ·       ·     · · · ·
+
+                · a+b a           a a+b · b b 
+
+                 ·  a     a+c     a     a+c  c  ·   c  
+                                                       
+
+     R8(4)  =    ·  a     a       a+d   a+d  d  d   ·             (14)
+                 ·  a                                  
+               
+                          a       a+d   a+d  d  d   ·  
+                                                       
+
+                 ·  a+b   a       a     a+b  ·  b   b  
+                                                       
+
+                 ·  a     a+c     a     a+c  c  ·   c  
+                                                       
+
+                 ··       ·       ·     · ···
+
+where · means zero. It is well known that matrices under Hadamard product
+
+and usual addition generate a commutative algebra such that all the usual
+
+functions, like exponential entering (12), are well defined.
+
+    The only previous known result that depends on four free parameters is
+the matrix S8(4), see [11]. If one multiplies at left O8(4) by the diagonal matrix
+diag(1, 1/ab , 1/a , -1/a , -1/a, -1/ab , -1) followed by re-parametrization
+
+(a  1/d, b  -i/c, c  -ia/d, d  ib/d) one gets a matrix equivalent
+to S8(4) transpose, [15]. This shows that the equivalence problem of two
+matrices is not easy to solve.
+
+    If in relation (11) one makes the replacements a = i, b = c = d = 1 one
+
+gets the matrix
+
+               1 1 1 1 1 1 1 1
+
+                1 i -i i -i -1 1 -1 
+
+                 1     i  i -i -i -1 -1         1   
+                                                    
+
+     D8     =    1  -i    i    i -i     1  -1   -1                (15)
+                 1  -i                              
+               
+                          i -i       i -1    1  -1  
+                                                    
+
+                 1  -i    -i   i     i -1 -1    1   
+                                                    
+
+                 1     i -i -i       i  1  -1   -1  
+                                                    
+
+                 1 -1 -1 -1 -1 1 1 1
+
+    Similar matrices are the K4 matrix obtained by Horadam, [6], from a
+back-circulant matrix at its turn derived from a quadriphase perfect se-
+
+quence, the S8 matrix obtained by Matolcsi et al, [11], via tiling abelian
+groups, and the J8 matrix obtained by Lee and Vavrek, [10], from a modi-
+fied Paley construction. All these four matrices are nonequivalent. D8 has
+the form of a jacket matrix, i.e. its entries from the first row and column
+
+are 1, while the entries from the last row and column are ±1.
+    If now in (11) one takes a = 1 and b = c = d = i one gets an other
+matrix similar to (15) that is not a jacket matrix
+
+                       1 1 1 1 1 1 1 1
+
+                        1 i -1 1 -i -1 i -i 
+
+                         1      1   i -1 -i -i -1                     i   
+                                                                          
+
+                d8  =    1    -1    1     i -i          i     -i      -1          (16)
+                         1    -1                                          
+                       
+                                    1 -i        i -i             i    -1  
+                                                                          
+
+                         1    -i   -1     1     i -1 -i               i   
+                                                                          
+
+                         1      1 -i -1         i       i     -1      -i  
+                                                                          
+
+                         1 -1 -1 -1 -1 1 1 1
+
+By using the doubling formula
+
+                                C=     A DB                                       (17)
+                                       A -DB
+
+see [3], Eq. (8), where A and B are matrices of the form D8(4) each one
+depending on four different parameters, and D  T8 is a diagonal matrix
+
+with its first entry 1, and the other entries seven arbitrary phases, one gets
+a matrix D1(165) that depends on 15 arbitrary parameters. The known results
+for this dimension are the matrices F1(617) from [19], and R1(161) from [11],
+which depend on 17, respectively 11, free parameters.
+
+    When n = 5 we start with the complex orthogonal conference matrix
+
+                              0 1 1 1 1 
+
+                               1 0 b  b 2 b 
+
+                       C5  =    1   b        0      2b     b                      (18)
+                                                                    
+
+                                1   b     2 b       0         b     
+                                                                    
+
+                                1 2 b b b 0
+
+which depends on two complex parameters, a discrete parameter  that is
+solution of the equation 2 +  + 1 = 0, and a free parameter b  C. By
+
+using the same procedure as before one finds
+
+           1 1 1 1 1 1                                     1          1     1     1
+
+            1 ab a a a2 -ab -1                                        b     b/ b/2 
+
+             1      a    ac a2 a -ac                       c          -1    c/2   c/    
+                                                                                        
+
+             1  a        a2     ad     a -ad d/                       d2    -1    d     
+                                                                                        
+
+             1  a2       a         a ae -ae e/2 e/                           e    -1    
+             1  a2       a         a -ae ae -e/2 -e/                        -e    -1
+O1(50)  =                                                                                  (19)
+                                                                                        
+
+                                                                                        
+
+             1  -ab        a    a a2 ab                 -1            -b    -b/   -b/2  
+                                                                                        
+
+             1      a    -ac a2 a               ac      -c            -1    -c/2  -c/   
+                                                                                        
+
+                a        a2 -ad        a        ad -d/ -d/2 -1                           
+           1                                                                      -d 
+
+             1 -1 -1 -1 -1 -1 1                                       1     1     1
+
+Thus if in formula (19) one take a, b, c, d, e  T5 one gets the Hadamard
+matrix
+
+           D1(50)(, a, b, c, d, e) = H1(0 )  EXP i · R1(50)(a, b, c, d, e)        (20)
+where R1(50) in (20) has the form (21) with a, b , c, d, e  R
+
+              · ·                 ·        ·         ·        · · · · ·
+
+               · a+b a                     a         a a+b · b b b 
+
+                ·        a        a+c      a         a      a+c     c  ·  c     c  
+                                                                                   
+
+                ·        a        a    a+d           a      a+d     d  d  ·     d  
+                                                                                   
+
+                ·        a        a        a     a+e        a+e     e  e  e     ·  
+                ·        a        a        a                                       
+R1(50)     =                                                                               (21)
+                                                 a+e        a+e     e  e  e     ·  
+                                                                                   
+              
+
+                ·     a+b         a        a         a      a+b     ·  b  b     b  
+                                                                                   
+
+                ·        a        a+c      a         a      a+c     c  ·  c     c  
+                                                                                   
+
+                                                                                     
+              · a                 a a+d a a+d d d · d 
+
+                ··                ·        ·         ·        · ····
+
+and H1(0 )is given by
+
+           1 1 1 1 1 1                                  1           1        1         1
+
+            1 1 1  2 -1                                 -1          1 1/ /12 
+
+             1     1        1 2         -1              1     -1 1/2                   1/  
+                                                                                           
+
+             1   2                1    1 -1          1/ 1/2               -1           1   
+                                                                                           
+
+H1(0 )  =    1  2                 1 1 -1 1/2 1/                             1          -1  
+             1  2                 1 -1 1 -1/2 -1/                         -1               
+           
+                                                                                       -1  
+                                                                                           
+
+             1  -1          1      2          1         -1    -1       -1/         -1/2    
+                                                                                           
+
+             1     1 -1 2                     1         -1    -1 -1/2              -1/     
+                                                                                           
+
+                 2 -1                  1      1 -1/ -1/2                  -1                
+           1                                                                           -1 
+
+             1 -1 -1 -1 -1 -1                           1           1        1         1
+
+    The above matrix is a generalized Butson matrix. Other such matrices
+can be obtained from (19) allowing the five parameters (a, b, c, d, e) to take
+values from the set (1, , 2).
+
+    Other known results in this dimension are those found from 10-dimensional
+Fourier matrix by Tadej and Z yczkowski [19], which depends on four param-
+eters, and that found by Szo¨llosi [16] which depends on three parameters.
+
+    By using the doubling formula (17) with A and B of the form D1(50) and
+D  T10 one gets a formula for D2(109) which depends on 19 arbitrary phases,
+and either  = e2i/3, or  = e4i/3.
+
+    For n = 6 there are more different inverse complex conference matrices
+that are equivalent after re-parametrization. Taking into account the results
+from [5] it follows that one matrix and its transpose are also equivalent. A
+consequence of this fact is the conclusion that even we make use of the non-
+linear formula (3) one gets only one matrix, instead of many as is asserted
+in [4]. Thus in the following we use only the matrix
+
+                         0 1 1 1                        1        1
+
+                          1 0 b b -b -b 
+
+                C6    =        1  b     0        -b     b/c   -b/c                         (22)
+                               1  b    -b                              
+                         
+                                                 0      -b/c  b/c      
+                                                                       
+
+                               1  -b   bc     -b c      0        b     
+                                                                       
+
+                               1 -b -b c b c b                   0
+    It is easy to see that the above construction can be generalised such that
+the following proposition holds:
+
+Proposition 1. Let us suppose that the n × n complex inverse orthogonal
+conference matrix Cn has the standard form, i.e. all the entries on the first
+row and the first column are equal to unity, excepting that on the main diago-
+nal which is zero. If Cn depends on p complex parameters, then the complex
+inverse orthogonal matrix O2n obtained by using formula (5) depends on
+n + p - 1 complex parameters.
+
+    The matrix (22) leads to the inverse orthogonal matrix (23) which de-
+pends on seven complex non-zero parameters, and to complex Hadamard
+matrices of the form (20).
+
+     O1(72)(a, b, c, d, e, f, g) =
+
+1 1 1 1                             1     1 11 1 1                               1        1
+
+ 1 ab a a -a -a -ab -1 b b -b -b 
+                                                                                             
+
+ 1 a ac -a a/g -a/g -ac c -1 -c c/g -c/g 
+                                                                                             
+
+ 1 a -a ad -a/g a/g -ad d -d -1 -d/g d/g 
+                                                                                             
+
+ 1 -a ag -ag ae                           a -ae -e eg -eg -1                              e
+                                                                                             
+
+ 1 -a -ag ag                        a af -af -f -f g f g                       f    -1       
+                                    a -af af f f g -f g                      -f     -1       (23)
+ 1 -a -ag ag                                                                                 
+
+                                                                                             
+
+  1    -a     ag -ag -ae                  a ae e -eg               eg        -1     -e       
+                                                                                             
+
+  1     a -a -ad -a/g a/g ad -d                               d -1           d/g    -d/g     
+                                                                                             
+
+  1     a -ac -a a/g -a/g ac -c -1                                 c -c/g           c/g      
+                                                                                             
+
+  1  -ab      a   a -a -a ab -1 -b -b                                            b        b  
+                                                                                             
+
+  1 -1 -1 -1 -1 -1 -1 1 1 1                                                      1        1
+
+  The corresponding Hadamard matrix has the form
+
+     D1(72)(a, b, c, d, e, f, g) = H12  EXP i · R1(72)(a, b, c, d, e, f, g)         (24)
+
+where
+
+        1 1 1 1 1 1 1 1 1 1 1 1
+
+         1 1 1 1 -1 -1 -1 -1 1 1 -1 -1 
+                                                                                 
+
+         1 1 1 -1 1 -1 -1 1 -1 -1 1 -1 
+                                                                                 
+
+         1 1 -1 1 -1 1 -1 1 -1 -1 -1 1 
+                                                                                 
+
+         1 -1 1 -1 1 1 -1 -1 1 -1 -1 1 
+                                                                                 
+
+H12  =     1  -1  -1  1                1    1  -1   -1   -1     1    1       -1     (25)
+           1  -1  -1  1                1  -1     1    1    1  -1   -1             
+        
+                                                                             -1 
+                                                                                 
+
+           1  -1  1 -1 -1                 1    1    1 -1      1    -1        -1  
+                                                                                 
+
+           1  1 -1 -1 -1                  1    1 -1      1 -1      1         -1  
+                                                                                 
+
+           1  1 -1 -1                  1 -1    1 -1 -1        1 -1           1   
+                                                                                 
+
+           1  -1  1   1 -1 -1                  1 -1 -1 -1          1         1   
+                                                                                 
+
+           1 -1 -1 -1 -1 -1 -1 1 1 1 1 1
+R1(72)(a, b, c, d, e, f, g) =
+
+· ·           ·                ·     ·       ·     ···              ·       ·     ·
+
+ · a+b a                       a     a       a a+b · b              b       b     b
+                                                                                            
+ · a a+c a a-g a-g a+c c ·                                          c c-g c-g 
+                                                                                       
+
+· a           a a+d a-g a-g a+d d d                                 · d-g d-g 
+                                                                                       
+
+ · a a+g a+g a+e a a+e e e+g e+g ·                                                e
+                                                                                       
+
+ · a a+g a+g a a+f a+f f f +g f +g f                                              ·    
+                                                                                  ·    (26)
+                                                                                       
+  ·     a     a+g a+g                a  a+f a+f f f +g f +g                 f
+                                                                                       
+
+  ·     a     a+g a+g a+e                    a     a+e e e+g e+g            ·     e    
+                                                                                       
+
+  ·     a     a a+d a-g a-g a+d d d                                 ·     d-g     d-g  
+                                                                                       
+
+  ·     a     a+c              a a-g a-g a+c c            ·         c     c-g     c-g  
+                                                                                       
+
+  ·  a+b      a                a     a       a a+b · b              b       b     b    
+                                                                                       
+
+  ··          ·                ·     ·       ·     ···              ·       ·     ·
+
+where we put the above relations in the most symmetric form.
+    If in relation (23) one take a = i and b = c = d = e = f = g = 1 one
+
+finds
+
+        1 1 1 1 1 1 1 1 1 1 1 1
+
+         1 i i i -i -i -i -1 1 1 -1 -1 
+                                                                          
+
+         1 i i -i i -i -i 1 -1 -1 1 -1 
+                                                                          
+
+         1 i -i i -i i -i 1 -1 -1 -1 1 
+                                                                          
+
+         1 -i i -i i i -i -1 1 -1 -1 1 
+                                                                          
+
+D12  =     1  -i   -i             i  i    i     -i -1 -1    1    1  -1      (27)
+           1  -i   -i             i  i  -i        i11     -1   -1        
+        
+                                                                    -1 
+                                                                          
+
+           1  -i   i -i -i              i       i  1 -1   1    -1   -1    
+                                                                          
+
+           1  i -i -i -i                i       i -1  1 -1     1    -1    
+                                                                          
+
+           1  i -i -i                i -i       i -1 -1   1 -1         1  
+                                                                          
+
+           1  -i   i              i -i -i       i -1 -1 -1     1       1  
+                                                                          
+
+           1 -1 -1 -1 -1 -1 -1 1 1 1 1 1
+
+which for this dimension D12 is a novel matrix in literature.
+
+3 Conclusion
+
+In contradistinction to what we stated in the previous form of the paper, [4],
+the number of independent parameters is smaller with two units in all the
+cases. Another important difference is the fact that by direct computation
+it was proved that a matrix and its transpose carry the same information
+such that in each case discussed in the paper one gets only a single matrix,
+relevant in this sense being the equivalence between D8(4) and S8(4) found
+by Szo¨llosi, [15]. This shows that the number of nonequivalent Hadamard
+matrices could diminish in many cases and point out the difficulty of the
+equivalence problem.
+
+    In this paper we provided a procedure to find parametrization of com-
+plex inverse orthogonal matrices by doubling the size of complex inverse
+orthogonal conference matrices. Thus a main problem is how to find them.
+If n = 2p, p = 2, 3, . . . one may use Paley construction [14] to construct
+(real) symmetric and skew-symmetric conference matrices. After that one
+has to check how many ±1 entries can be changed into complex non-zero
+numbers. When n is odd the problem is more difficult. If in formula (3) one
+takes b = 1, C5 matrix gets a symmetric conference matrix. Thus an idea is
+to look for such matrices and afterwards to proceed as in the even case.
+
+    Our approach can be used to obtain n × n complex weighing matrices,
+Wn,k, which are similar to orthogonal conference matrices (2), being complex
+matrices that have on each row and column exactly k zero entries and satisfy
+the relation
+
+                 Wn,k Wn,k = (n - k)In              (28)
+
+where k is called weight. When k = 1 one gets a conference matrix.
+    It is easily seen that such a matrix can be brought to the form (Wn,k)ii =
+
+0, such that the doubling formula (5) can be used if the Wn-,k1 entries are
+given by the following formula
+
+(Wn-,k1)ij =     1/(Wn,k)ji for (Wn,k)ji = 0        (29)
+
+                         0        for (Wn,k)ji = 0
+
+The obtained matrix will be again a weighing matrix whose weight is now
+2(k - 1); for k = 1 one get Hadamard matrices, for k = 2 one get weighing
+matrices with the same number of zero entries but with a double size, and
+for k  3 one find sparse matrices of the form W2n,2(k-1). These matrices
+are important for applications in quantum information theory, cryptography,
+signal processing and orthogonal code design, see for example the paper [20].
+
+    The weighing matrices for k  2 can be obtained very easily, and here
+we give an example of a complex orthogonal W4,2
+
+                    0 a 0 b 
+
+W4,2             =    c     0  d      0             (30)
+                      0     e  0
+                                      -  be  
+                                         a   
+
+                      f     0  -  df  0
+                                  c
+
+which depends on six arbitrary non-zero parameters. Applications of weigh-
+ing matrices will be given elsewhere.
+
+Acknowledgments
+
+    I would like to thank the referee for a few remarks concerning the equiv-
+alence problem for matrices obtained by restricting a set from all arbitrary
+parameters to numerical value 1, and by asking the question if there are
+known methods for finding complex conference matrices, that lead to an im-
+provement of the manuscript. I am much obliged to F Szo¨llosi who pointed
+out that in my paper [4] not all the parameters are independent, and in this
+form I corrected the error. In fact in all cases their number is n-2 of the
+old parameters. I thank also M H Lee and K Z yczkowsky for their interest
+on the topics discussed in the paper, and ANCS for partial support under
+project PN 09 37 0102
+References
+
+ [1] Ei. Bannai and Et. Bannai, Generalized generalized spin models (four-
+      weight spin models), Pacific J.Math. 170 1 (1995)
+
+ [2] K. Beauchamp and R. Nicoara, Orthogonal maximal abelian -
+      subalgebras of 6 × 6 matrices, Lin. Alg. Appl. 428 1833 (2008)
+
+ [3] P. Di¸ta, Some results on the parametrization of complex Hadamard
+      matrices, J. Phys. A: Math. Gen. 37 535 (2004)
+
+ [4] P. Di¸ta, Complex Hadamard matrices from Sylvester inverse orthogonal
+      matrices, Open Systems & Information Dynamics 16 387 (2009)
+
+ [5] P. Di¸ta, Hadamard matrices from mutually unbiased bases, J. Math.
+      Phys. 51 072202 (2010)
+
+ [6] K.J. Horadam, A generalized Hadamard transform, Proc. IEEE ISIT,
+      Adelaide, Australia 1006 (2005)
+
+ [7] V.F.R. Jones, On knot invariants related to statistical mechanical mod-
+      els, Pacific J. Math. 137 311 (1989)
+
+ [8] K. Kawagoe, A. Munemasa, and Y. Watatani, Generalized spin models,
+      J. Knot Theory Ramificat. 3 465(1994)
+
+ [9] M. H. Lee, S. Rajan, and J.Y. Park, A generalized reverse jacket trans-
+      form, IEEE Trans. Circuits Syst. II 48 684 (2001)
+
+[10] M. H. Lee and V.Vl.Vavrek, Eleventh International Wokshop on Al-
+      gebraic and Combinatorial Coding Theory, Jacket conference matrices
+      and Paley transformation, Pamporovo, Bulgaria, 181 (2008)
+
+[11] M. Matolcsi, J. R´effy and F. Szo¨llosi, Constructions of complex
+      Hadamard matrices via tiling abelian groups, Open Syst. Inf. Dyn. 14
+      247 (2007)
+
+[12] M. Matolcsi and F. Szo¨llosi, Towards a classification of 6 × 6 complex
+      Hadamard matrices, Open Syst. Inf. Dyn. 15 (2008) 93
+
+[13] K. Nomura, Type II matrices of size five, Graphs and Combinatorics
+      15 79 (1999)
+
+[14] R E A C Paley, Orthogonal matrices, J. Math. Phys. 12 311 (1933)
+
+[15] F. Szo¨llosi, private communication
+
+[16] F. Szo¨llosi, Parametrizing complex Hadamard matrices, Eur. J. Comb.
+      29 1219 (2008)
+
+[17] F. Szo¨llosi, A two parameter family of complex Hadamard matrices of
+      order 6 induced by a hypocycloid, arXiv:0811.3930
+[18] J.J. Sylvester, Thoughts on inverse orthogonal matrices, simultaneous
+      sign-successions, and tessellated pavements in two or more colors, with
+      applications to Newton's rule, ornamental tile-work, and the theory of
+      numbers, Phil. Mag. 34 461 (1867)
+
+[19] W. Tadej and K. Z yczkowsky, A concise guide to complex Hadamard
+      matrices, Open Syst. Inf. Dyn. 13 133 (2006)
+
+[20] G. Zeng and M. H. Lee, A generalized reverse block jacket transform,
+      IEEE Trans. Circuits Syst. I 55 1589 (2008)
+

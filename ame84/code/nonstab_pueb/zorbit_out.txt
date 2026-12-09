@@ -1,0 +1,24 @@
+failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+form check: direct=1.003604945922 form=0.001036700834 diff=1.00e+00
+form check: direct=1.004338956806 form=0.001746458338 diff=1.00e+00
+form check: direct=1.004371016756 form=-0.000605071168 diff=1.00e+00
+pair (0,1): sep=20 form-loss=-4.2969e-02 total=13.00000/256 good=22 worst=(0, 5, 6, 7):1.0000/256 t=21s
+pair (0,2): sep=20 form-loss=-3.9063e-02 total=12.00000/256 good=19 worst=(0, 4, 6, 7):1.0000/256 t=43s
+pair (0,3): sep=20 form-loss=-3.5156e-02 total=11.00000/256 good=24 worst=(0, 5, 6, 7):1.0000/256 t=62s
+pair (0,4): sep=20 form-loss=-3.9063e-02 total=12.00000/256 good=25 worst=(0, 5, 6, 7):3.0000/256 t=77s
+pair (5,1): sep=20 form-loss=-3.1250e-02 total=10.00000/256 good=25 worst=(0, 3, 5, 7):1.0000/256 t=89s
+pair (5,2): sep=20 form-loss=-3.1250e-02 total=10.00000/256 good=25 worst=(0, 4, 5, 7):1.0000/256 t=99s
+pair (5,3): sep=20 form-loss=-2.7344e-02 total=9.00000/256 good=26 worst=(0, 5, 6, 7):1.0000/256 t=110s
+pair (5,4): sep=20 form-loss=-4.6875e-02 total=14.00000/256 good=23 worst=(0, 5, 6, 7):3.0000/256 t=120s
+pair (6,1): sep=20 form-loss=-3.9063e-02 total=12.00000/256 good=19 worst=(0, 4, 6, 7):1.0000/256 t=130s
+pair (6,2): sep=20 form-loss=-4.2969e-02 total=13.00000/256 good=17 worst=(0, 2, 5, 7):1.0000/256 t=144s
+pair (6,3): sep=20 form-loss=-3.9063e-02 total=12.00000/256 good=19 worst=(0, 4, 6, 7):1.0000/256 t=156s
+pair (6,4): sep=20 form-loss=-4.2969e-02 total=13.00000/256 good=20 worst=(0, 5, 6, 7):3.0000/256 t=171s
+pair (7,1): sep=20 form-loss=-4.2969e-02 total=13.00000/256 good=19 worst=(0, 3, 6, 7):1.0000/256 t=183s
+pair (7,2): sep=20 form-loss=-2.9001e-02 total=15.55464/256 good=21 worst=(0, 2, 5, 6):1.8292/256 t=203s
+pair (7,3): sep=20 form-loss=-3.0950e-02 total=14.57396/256 good=19 worst=(0, 4, 5, 7):1.3683/256 t=216s
+pair (7,4): sep=20 form-loss=-3.5156e-02 total=11.00000/256 good=26 worst=(0, 5, 6, 7):3.0000/256 t=229s
+
+BEST pair: 5 3 total 9.0 /256
+phases [np.float64(1.5707963395830784), np.float64(1.0956753455696093e-08), np.float64(1.5707963382836128)] form-loss -0.027343750000000028 norm 1.0
+cuts: [((0, 5, 6, 7), 1.0), ((0, 3, 6, 7), 1.0), ((0, 3, 4, 7), 1.0), ((0, 2, 4, 5), 1.0), ((0, 1, 5, 6), 1.0), ((0, 1, 3, 7), 1.0), ((0, 1, 3, 6), 1.0), ((0, 1, 3, 4), 1.0)]

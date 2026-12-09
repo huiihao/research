@@ -1,0 +1,5 @@
+### qubit full primal n=7 d=4 parity=0
+Z-PRIMAL n=7 q=4 D=2 delta=4 parity_zero=False solver=SCS
+  status=optimal free=109 blocks=20 blockdim=70
+  max equality residual 1.56e-07 | min block eigenvalue -8.48e-11
+  |z| range: 3.91e-01 .. 4.98e+02

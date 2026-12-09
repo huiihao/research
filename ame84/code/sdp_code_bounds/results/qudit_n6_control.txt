@@ -1,0 +1,7 @@
+### q=16 n=6 d=4 control (AME(6,4) exists)
+D:\lefttosolve\agents\sdp_code_bounds\scripts\lovasz_z.py:86: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver='SCS', verbose=verbose, eps=eps, max_iters=300000)
+Z-PRIMAL n=6 q=16 D=4 delta=4 parity_zero=False solver=SCS
+  status=optimal_inaccurate free=46 blocks=16 blockdim=50
+  max equality residual 4.11e-03 | min block eigenvalue -4.11e-03
+  |z| range: 1.00e+00 .. 5.17e+06

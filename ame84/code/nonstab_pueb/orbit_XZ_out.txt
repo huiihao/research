@@ -1,0 +1,18 @@
+U XZ eigs [np.complex128(0.7071067811865477-0.7071067811865477j), np.complex128(0.7071067811865471+0.7071067811865474j), np.complex128(-0.7071067811865475+0.7071067811865477j), np.complex128(-0.7071067811865472-0.7071067811865475j)]
+XZ pair (0,1): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=11s
+XZ pair (0,2): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=20s
+XZ pair (0,3): form=1.171875e-02 total=3.00000/256 good=33 worst=(0, 5, 6, 7):3.0000/256 t=31s
+XZ pair (0,4): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=42s
+XZ pair (5,1): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=54s
+XZ pair (5,2): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=65s
+XZ pair (5,3): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=76s
+XZ pair (5,4): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=85s
+XZ pair (6,1): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=97s
+XZ pair (6,2): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=107s
+XZ pair (6,3): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=119s
+XZ pair (6,4): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=129s
+XZ pair (7,1): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=139s
+XZ pair (7,2): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=148s
+XZ pair (7,3): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=156s
+XZ pair (7,4): form=1.171875e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=164s
+XZ BEST pair 5 1 total 2.9999999999999996 /256 phases [np.float64(0.0), np.float64(0.0), np.float64(0.0)]

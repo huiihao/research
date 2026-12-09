@@ -1,0 +1,131 @@
+﻿STAGE 9: EXPLICIT PSD BLOCK DECOMPOSITION OF THE Sp(2,Z4) wr S7 COMMUTANT
+(2026-12-04)
+
+0. WHY THIS IS THE RIGHT OBJECT
+   The Lovasz matrix Gamma_{AB} = chi_A^* chi_B <E_A E_B^dag> transforms under a
+   local Clifford as Gamma'_{AB} = Gamma_{S^{-1}A,S^{-1}B}: PURE PERMUTATION, all
+   phases cancel (verified exactly on the two-ququart and AME(4,4) controls).
+   Hence the symmetry of the Gamma relaxation is the ordinary permutation wreath
+   product Sp(2,Z4) wr S7 -- not the monomial group, and no twisted/projective
+   correction is needed.  The constraints C0-C4 transform covariantly and hold on
+   every transformed state (residual 0.0).  Averaging a feasible Gamma over the
+   permutation group preserves PSD and the Sp-invariant linear constraints, so the
+   invariant SDP is a valid necessary condition.
+
+1. LOCAL DECOMPOSITION (stage 5, char_fixed.py, independently re-run):
+      C^16 under Sp(2,Z4):  3 * 1  +  2 * 2a  +  3a + 3b + 3c
+      (multiplicities (d,n): (1,3), (2,2), (3,1), (3,1), (3,1);
+       check sum n^2 = 16, sum n d = 16).
+   Therefore the local commutant is
+      A_1 = End_Sp(C^16) = M_3(C) + M_2(C) + C + C + C ,   dim 9+4+3 = 16.
+
+2. GLOBAL COMMUTANT.  The symmetric algebra of a direct sum is the tensor product
+   of the symmetric algebras:  Sym(B_1 + B_2) = Sym(B_1) (x) Sym(B_2).  Hence
+      A = (A_1^{otimes 7})^{S_7} = Sym^7(A_1)
+        = sum_{a+b+c=7} Sym^a(M_3) (x) Sym^b(M_2) (x) Sym^c(C^3).
+   With Sym^a(M_d) = Schur_a(d) (Schur-Weyl), and
+      Schur_a(d) = sum_{lambda |- a, ell(lambda) <= d} M_{s_lambda(1^d)}(C),
+      Sym^c(C^3) = C^{C(c+2,2)} (multisets of c sites over 3 colours),
+   the moment matrix in A splits into PSD blocks of size
+      m = s_lambda(1^3) * s_mu(1^2),   lambda |- a (<=3 parts), mu |- b (<=2 parts),
+   each occurring C(c+2,2) times, c = 7-a-b.
+
+3. VERIFIED SPECTRUM (stage9_blocks.py, exact integer arithmetic):
+      number of (a,b,lambda,mu) families: 153
+      number of PSD blocks (with colour multiplicities): 815
+      sum m^2 = 170,544  (exactly the stage-6 phase-free orbital count)
+      max block size = 72   (attained once: a=5,b=2, lambda=(4,1), mu=(2))
+   Size histogram (size: count) -- see results_stage9_blocks.txt.
+
+4. CONSEQUENCE.  The Sp(2,Z4) wr S7-reduced Gamma SDP is now a standard
+   small-block SDP: ~815 PSD blocks of size <= 72 plus the linear constraints
+   (C0-C4, KL/MacWilliams, pure zeros, phase identities).  This is a valid
+   necessary condition for AME(8,4): infeasibility would prove nonexistence;
+   feasibility is inconclusive.  The remaining work is the explicit embedding of
+   the orbital-sum variables into the block basis and the solver run.
+
+5. INDEPENDENT CHECKS.
+   - verify_local_mult.py recomputes the Sp(2,Z4) conjugacy classes (10, sizes
+     1,1,3,3,6,6,6,6,8,8), the permutation character on the 16 labels
+     [2,1,4,1,2,4,16,8,4,4], and the multiplicities from the saved character
+     table: (1,3),(2,2),(3,1),(3,1),(3,1); sum n^2 = sum n d = 16.  Confirmed.
+   - Dimension identity at n=1,2,3,7:
+       n=1: 16;  n=2: 136;  n=3: 816;  n=7: 170,544,
+     each matching C(15+n,n) (the phase-free orbital count) to the integer.
+   The same identity also holds per (a,b): sum over lambda,mu,colourings of
+   s_lambda(1^3)^2 s_mu(1^2)^2 = Schur_a(3) Schur_b(2) C(c+2,2), whose total is
+   170,544 (printed by stage9_blocks.py).
+
+6. n=2 CLOSURE TEST OF THE AVERAGING ARGUMENT (check_average_n2.py).
+   For the AME(2,4) state (maximally entangled, K=1, delta=2) the 256x256 Gamma
+   matrix was averaged over the full group Sp(2,Z4) wr S2 (4608 permutations):
+     hermiticity 0.0; min eigenvalue -1.05e-15 (PSD);
+     invariance max error 0.0; C0..C4 residuals 0.0,0.0,3.6e-15,3.6e-15,0.0.
+   Hence averaging a feasible Gamma over the permutation group yields a feasible
+   invariant Gamma: the Sp(2,Z4) wr S_n reduction is a valid necessary condition.
+
+7. CONTROL-STATE CLARIFICATION (2026-12-04, later).
+   The team's control scripts (phase_moment_test.py, stage2_relations.py,
+   ame_fullopt.py build_near) use psi[x,y,x^y,x^mul[2][y]] with
+   mul[2]=[0,2,3,1], i.e. x ^ (alpha*y) = x + alpha*y; this IS the correct
+   orthogonal-Latin-square AME(4,4) state (all six 2-party marginals I/16).
+   A typo in MY scripts check_gamma_ame44.py and check_gamma_purezeros_ame44.py
+   used x*mul[2][y] (integer multiplication) instead; those scripts were fixed
+   and re-run.  On the correct state:
+     - Gamma permutation covariance: 0.0;
+     - Gamma pure zeros (condition A): 249 random forbidden pairs, all 0.0.
+   The team's control is valid; no change to their scripts is needed.
+
+8. EXPLICIT Gamma CONSTRAINT LIST (arXiv:2408.10323) to be used in the block SDP
+   (all linear; do NOT add the stage-2 (A)-(D) identities, which are G-relations):
+     (i)   Gamma_{00}=1, Gamma_{a0}=Gamma_{aa};
+     (ii)  Eq. (65) multiplication/permutation equalities (triple of monomials);
+     (iii) Eq. (66) projector sums sum_a Gamma_{aa}=D^n/K,
+           sum_{ab} Gamma_{ab}=D^{2n}/K^2;
+     (iv)  Eq. (68) row sums sum_b Gamma_{ab}=(D^n/K)Gamma_{aa};
+     (v)   Eq. (69) KL/Krawtchouk inequalities with Q=D^2=16, equality for
+           1<j<delta;
+     (vi)  condition A pure zeros.
+   Target: D=4, n=7, K=4, delta=4.  Control: D=4, n=4, K=1, delta=3.
+
+9. CONSTRAINT VALIDATION ON THE CORRECT AME(4,4) CONTROL (D=4, n=4, K=1,
+   delta=3).  CORRECTION (2026-12-04, refined): the paper's Eq. 65 applies only
+   to COMMUTING pairs, E_a E_b^dag = E_b^dag E_a (condition (i)), together with
+   the triple-permutation condition (ii).  With the commutation filter the raw
+   equality Gamma_ab=Gamma_{c'd'} is EXACT on the control: 1007/1007 commuting
+   pairs, worst 0.00.  Non-commuting pairs are excluded from Eq. 65; for them
+   the general moment identity carries the phase
+       Gamma_{A,A-B} = [phi(A,A-B)/phi(A,B)] Gamma_{AB}
+   (verified on nonzero pairs), but this is not a constraint of the relaxation.
+   The earlier random-pair check was vacuous (almost all entries vanish).
+   EQ. 63 (anticommutation zero) is NOT imposed in the Weyl convention: it is
+   qubit-specific; the control violates its naive qudit analogues, and the
+   Heisenberg-Weyl commutator i^B requires a separate derivation.  Corrected
+   free-variable reduction (commutation-conditional): n=4 1679 components;
+   n=7 109055 components (not 463/25675).  Pure zeros, KL, C0-C4 and the
+   block/PSD structure are unaffected.
+   - C0-C4: automatic for any pure state (Pauli-expansion proof; also numerical).
+   - Pure zeros (condition A): 249/249 forbidden pairs zero, max 0.0.
+   - KL Eq. (69): full Weyl transform gives chi_0=1, sum|chi|^2=256, and
+     A_i = [1, 0, 0, 60, 195].  SUPPORT CORRECTION (2026-12-04): the number of
+     letters with chi != 0 is 7420, not 256; my earlier "maximal stabilizer-type
+     support" statement is wrong, and the state is NOT a Z4-Weyl stabilizer
+     state.  The weight sums A_i and the Krawtchouk relations are unaffected
+     (they are sums of |chi|^2 over weights).  The Krawtchouk relations
+     (1/D^n) sum_i K_j(i) A_i = A_j hold exactly for every j (MacWilliams
+     fixed point; the target needs equality only for 1<j<delta).
+   - Eq. (65) permutation/multiplication: for a pair (A,B) the triple labels
+     are {-A, B, A-B}; the six permutations give partners
+     (A,B),(A,A-B),(-B,-A),(-B,A-B),(B-A,-A),(B-A,B); Gamma equal across all
+     six for 40 random pairs, max abs and rel error 0.0.
+   Files: check_KL_ame44_fast.py, results_KL_ame44.txt, check_eq65_ame44.py,
+   results_eq65_ame44.txt.
+
+10. FILES: stage9_blocks.py, results_stage9_blocks.txt, verify_local_mult.py,
+   check_average_n2.py, check_gamma_ame44_correct.py,
+   check_gamma_purezeros_ame44.py (fixed), check_ame44_state.py,
+   check_n2_spectrum2.py, results_n2_ground_truth.txt, n2_prediction.py,
+   check_KL_ame44_fast.py, results_KL_ame44.txt, check_eq65_ame44.py,
+   results_eq65_ame44.txt.
+   Proof of the covariance laws: sdp_stage8/debug_G_action.py,
+   check_actions.py, check_constraints_direct.py, check_gamma_ame44.py (fixed).

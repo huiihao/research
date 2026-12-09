@@ -1,0 +1,5 @@
+  it 0 wloss 103.0000 true 5.0000 defects 5 best 5.0000 t 0.5
+  it 50 wloss 6.6420 true 7.5054 defects 7 best 5.0000 t 26.8
+  it 100 wloss 6.0064 true 7.0057 defects 7 best 5.0000 t 54.2
+  it 150 wloss 6.0001 true 7.0001 defects 7 best 5.0000 t 81.2
+DONE U(0, 2, 3, 5) V(0, 1, 3, 7) W100 best true 5.000000/256

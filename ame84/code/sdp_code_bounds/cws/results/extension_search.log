@@ -1,0 +1,6 @@
+candidate 0: min_wt_S'=4 p_commutes=True p_in_L=False
+  best extension coset min weight = 2; found=False
+candidate 1: min_wt_S'=4 p_commutes=True p_in_L=False
+  best extension coset min weight = 3; found=False
+candidate 2: min_wt_S'=4 p_commutes=True p_in_L=True
+  best extension coset min weight = 2; found=False

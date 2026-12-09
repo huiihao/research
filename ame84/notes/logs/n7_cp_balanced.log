@@ -1,0 +1,24 @@
+L=6.00e+01 sigma=tau=1.500e-02 t=31
+it 0: rank 1.00e+00 eq 9.64e-08 mineig -8.66e-16 supp 2.17e-18 f1 1.27e+00 |x|=7.15e+01 |ct|=3.20e+02 t=36
+it 5: rank 1.00e+00 eq 1.37e-04 mineig -1.23e-15 supp 2.24e-18 f1 1.77e-14 |x|=7.15e+01 |ct|=2.07e+02 t=82
+it 10: rank 1.00e+00 eq 3.21e-04 mineig -1.22e-15 supp 2.24e-18 f1 1.76e-14 |x|=7.15e+01 |ct|=2.17e+02 t=128
+it 15: rank 1.00e+00 eq 5.05e-04 mineig -1.11e-15 supp 2.26e-18 f1 1.77e-14 |x|=7.15e+01 |ct|=2.31e+02 t=172
+it 20: rank 1.01e+00 eq 6.84e-04 mineig -1.04e-15 supp 2.32e-18 f1 1.76e-14 |x|=7.15e+01 |ct|=2.48e+02 t=218
+it 25: rank 1.01e+00 eq 8.54e-04 mineig -9.90e-16 supp 2.17e-18 f1 1.78e-14 |x|=7.15e+01 |ct|=2.70e+02 t=265
+it 30: rank 1.01e+00 eq 1.01e-03 mineig -1.21e-15 supp 2.20e-18 f1 1.73e-14 |x|=7.15e+01 |ct|=2.94e+02 t=309
+it 35: rank 1.01e+00 eq 1.16e-03 mineig -1.17e-15 supp 2.22e-18 f1 1.75e-14 |x|=7.16e+01 |ct|=3.19e+02 t=353
+it 40: rank 1.01e+00 eq 1.29e-03 mineig -1.10e-15 supp 2.30e-18 f1 1.77e-14 |x|=7.16e+01 |ct|=3.44e+02 t=398
+it 45: rank 1.01e+00 eq 1.40e-03 mineig -1.13e-15 supp 2.21e-18 f1 1.81e-14 |x|=7.16e+01 |ct|=3.66e+02 t=442
+it 50: rank 1.01e+00 eq 1.50e-03 mineig -1.67e-15 supp 2.21e-18 f1 1.71e-14 |x|=7.16e+01 |ct|=3.85e+02 t=487
+it 55: rank 1.01e+00 eq 1.62e-03 mineig -1.40e-15 supp 2.12e-18 f1 1.71e-14 |x|=7.16e+01 |ct|=4.01e+02 t=537
+it 60: rank 1.01e+00 eq 1.75e-03 mineig -1.08e-15 supp 2.19e-18 f1 1.78e-14 |x|=7.16e+01 |ct|=4.16e+02 t=589
+it 65: rank 1.01e+00 eq 1.90e-03 mineig -1.01e-15 supp 2.12e-18 f1 1.73e-14 |x|=7.16e+01 |ct|=4.32e+02 t=638
+it 70: rank 1.01e+00 eq 2.07e-03 mineig -6.78e-16 supp 2.20e-18 f1 1.71e-14 |x|=7.16e+01 |ct|=4.50e+02 t=691
+it 75: rank 1.01e+00 eq 2.27e-03 mineig -1.30e-15 supp 2.13e-18 f1 1.72e-14 |x|=7.17e+01 |ct|=4.71e+02 t=742
+it 80: rank 1.01e+00 eq 2.47e-03 mineig -1.22e-15 supp 2.21e-18 f1 1.73e-14 |x|=7.17e+01 |ct|=4.93e+02 t=791
+it 85: rank 1.01e+00 eq 2.65e-03 mineig -1.33e-15 supp 2.16e-18 f1 1.74e-14 |x|=7.17e+01 |ct|=5.12e+02 t=843
+it 90: rank 1.01e+00 eq 2.77e-03 mineig -8.95e-16 supp 2.19e-18 f1 1.75e-14 |x|=7.17e+01 |ct|=5.28e+02 t=884
+it 95: rank 1.01e+00 eq 2.81e-03 mineig -1.49e-15 supp 2.24e-18 f1 1.77e-14 |x|=7.18e+01 |ct|=5.40e+02 t=926
+it 100: rank 1.01e+00 eq 2.81e-03 mineig -8.43e-16 supp 2.23e-18 f1 1.74e-14 |x|=7.18e+01 |ct|=5.49e+02 t=967
+partial saved
+done t=967

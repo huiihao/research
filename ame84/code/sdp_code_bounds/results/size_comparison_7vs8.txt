@@ -1,0 +1,9 @@
+### size comparison 7-party vs 8-party
+((7,4,4))_4 |II| 330 blocks 20 blockdim 70
+[[8,0,5]]_4 |II| 495 blocks 25 blockdim 95
+Pauli labels 16^7 268435456 16^8 4294967296 ratio 16
+Gamma entries 16^14 72057594037927936 16^16 18446744073709551616 ratio 256
+weight<=3 constraints n=7,D=4: 122955
+weight<=4 constraints n=8,D=4: 3739170
+Clifford Sp pair-orbit multisets n=7: 170544  n=8: 490314
+Clifford GL pair-orbit multisets n=7: 116280  n=8: 319770

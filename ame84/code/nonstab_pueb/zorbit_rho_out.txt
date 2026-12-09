@@ -1,0 +1,24 @@
+failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+form check: direct=0.003090870237 form=0.003090870237 diff=0.00e+00
+form check: direct=0.003501716549 form=0.003501716549 diff=0.00e+00
+form check: direct=0.004795256642 form=0.004795256642 diff=0.00e+00
+pair (0,1): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=8s
+pair (0,2): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=17s
+pair (0,3): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=23s
+pair (0,4): form-loss=1.171875e-02 total=3.000000/256 good=25 worst=(0, 5, 6, 7):3.0000/256 t=30s
+pair (5,1): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=37s
+pair (5,2): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=45s
+pair (5,3): form-loss=1.171875e-02 total=3.000000/256 good=26 worst=(0, 5, 6, 7):3.0000/256 t=53s
+pair (5,4): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=60s
+pair (6,1): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=67s
+pair (6,2): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=74s
+pair (6,3): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=80s
+pair (6,4): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=88s
+pair (7,1): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=95s
+pair (7,2): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=103s
+pair (7,3): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=110s
+pair (7,4): form-loss=1.171875e-02 total=3.000000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=118s
+
+BEST pair: 0 2 total 2.9999999999999996 /256
+phases [np.float64(0.0), np.float64(0.0), np.float64(0.0)] form-loss 0.01171875 norm 1.0
+cuts: [((0, 5, 6, 7), 3.0), ((0, 4, 6, 7), 0.0), ((0, 4, 5, 7), 0.0), ((0, 4, 5, 6), 0.0), ((0, 3, 6, 7), 0.0), ((0, 3, 5, 7), 0.0), ((0, 3, 5, 6), 0.0), ((0, 3, 4, 7), 0.0)]

@@ -1,0 +1,20 @@
+### Schur-Weyl sizes
+partitions of 8 with at most 4 parts: 15
+(8,) dim U(4)= 165 dim S_8= 1 product= 165
+(7, 1) dim U(4)= 315 dim S_8= 7 product= 2205
+(6, 2) dim U(4)= 360 dim S_8= 20 product= 7200
+(6, 1, 1) dim U(4)= 189 dim S_8= 21 product= 3969
+(5, 3) dim U(4)= 280 dim S_8= 28 product= 7840
+(5, 2, 1) dim U(4)= 256 dim S_8= 64 product= 16384
+(5, 1, 1, 1) dim U(4)= 35 dim S_8= 35 product= 1225
+(4, 4) dim U(4)= 105 dim S_8= 14 product= 1470
+(4, 3, 1) dim U(4)= 175 dim S_8= 70 product= 12250
+(4, 2, 2) dim U(4)= 84 dim S_8= 56 product= 4704
+(4, 2, 1, 1) dim U(4)= 45 dim S_8= 90 product= 4050
+(3, 3, 2) dim U(4)= 45 dim S_8= 42 product= 1890
+(3, 3, 1, 1) dim U(4)= 20 dim S_8= 56 product= 1120
+(3, 2, 2, 1) dim U(4)= 15 dim S_8= 70 product= 1050
+(2, 2, 2, 2) dim U(4)= 1 dim S_8= 14 product= 14
+check sum dimV*dimW = 4^8: 65536 True
+dimension of commutant of S_8 (sum dimV^2): 490314
+n! = 40320

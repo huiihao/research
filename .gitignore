@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+
+# Environments and secrets
+.env
+.venv/
+venv/
+*.key
+*.pem
+*credential*
+*.secret
+
+# Large or generated data: list these in data/MANIFEST.md instead
+*.dat
+*.rows
+*.pack
+*.exe
+*.h5
+*.hdf5
+*.ckpt

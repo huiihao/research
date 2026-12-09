@@ -1,0 +1,7 @@
+Windows fatal exception: access violation
+
+Current thread 0x000063a0 (most recent call first):
+  File "C:\Users\ysnly\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\linalg\_linalg.py", line 1851 in svd
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 42 in ranks5
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 90 in scan
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 104 in <module>

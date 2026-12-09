@@ -1,0 +1,28 @@
+﻿codewords (2401, 8)
+pairs (5764801, 8)
+target (4/7)^4 = 0.106622
+restart 0 step 0 p=0.000005 t=2
+restart 0 step 50 p=0.000005 t=26
+restart 0 step 100 p=0.000007 t=49
+restart 0 step 150 p=0.000008 t=73
+restart 0 step 200 p=0.000008 t=96
+restart 0 step 250 p=0.000008 t=120
+restart 0 step 300 p=0.000008 t=144
+restart 0 step 350 p=0.000008 t=168
+restart 1 step 0 p=0.000005 t=192
+restart 1 step 50 p=0.000006 t=216
+restart 1 step 100 p=0.000007 t=240
+restart 1 step 150 p=0.000007 t=264
+restart 1 step 200 p=0.000007 t=288
+restart 1 step 250 p=0.000007 t=312
+restart 1 step 300 p=0.000007 t=336
+restart 1 step 350 p=0.000007 t=360
+restart 2 step 0 p=0.000005 t=384
+restart 2 step 50 p=0.000005 t=408
+restart 2 step 100 p=0.000008 t=432
+restart 2 step 150 p=0.000008 t=455
+restart 2 step 200 p=0.000008 t=478
+restart 2 step 250 p=0.000008 t=501
+restart 2 step 300 p=0.000008 t=524
+restart 2 step 350 p=0.000008 t=547
+BEST p = 0.000008  (target 0.106622, ratio 7.484e-05)

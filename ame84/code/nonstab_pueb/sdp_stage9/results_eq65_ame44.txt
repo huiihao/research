@@ -1,0 +1,2 @@
+﻿Eq.65 six-partner Gamma equality: max abs error 0.0  max rel error 0.0
+sample Gamma(A,A): 0j

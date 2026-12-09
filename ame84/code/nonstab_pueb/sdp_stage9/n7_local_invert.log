@@ -1,0 +1,17 @@
+R0_c0 shape (1, 1) cond_est 1.00e+00 t=0 s
+R0_c1 shape (9, 9) cond_est 9.00e+00 t=0 s
+R0_c2 shape (45, 45) cond_est 4.68e+01 t=0 s
+R0_c3 shape (165, 165) cond_est 1.88e+02 t=0 s
+R0_c4 shape (495, 495) cond_est 6.54e+02 t=1 s
+R0_c5 shape (1287, 1287) cond_est 2.05e+03 t=1 s
+R0_c6 shape (3003, 3003) cond_est 6.05e+03 t=2 s
+R0_c7 shape (6435, 6435) cond_est 1.72e+04 t=14 s
+R1_c0 shape (1, 1) cond_est 1.00e+00 t=0 s
+R1_c1 shape (4, 4) cond_est 4.00e+00 t=0 s
+R1_c2 shape (10, 10) cond_est 1.06e+01 t=0 s
+R1_c3 shape (20, 20) cond_est 2.34e+01 t=0 s
+R1_c4 shape (35, 35) cond_est 4.84e+01 t=0 s
+R1_c5 shape (56, 56) cond_est 9.61e+01 t=0 s
+R1_c6 shape (84, 84) cond_est 1.88e+02 t=0 s
+R1_c7 shape (120, 120) cond_est 3.67e+02 t=0 s
+done

@@ -1,0 +1,1029 @@
+Covering Arrays Workshop  May 14­16, 2006
+
+            A Tutorial on Orthogonal Arrays:
+Constructions, Bounds and Links to Error-correcting
+
+                              Codes
+
+                             Douglas R. Stinson
+          David R. Cheriton School of Computer Science
+
+                          University of Waterloo
+
+D.R. Stinson                                            1
+Covering Arrays Workshop  May 14­16, 2006
+
+                           Talk Outline
+
+¯ Ç ´ Òµ and MOLS
+¯ Ç ´ Òµ, Plackett-Burman bound, constructions, affine designs
+¯ Ç ´Ø Òµ, Rao bound, Bush bounds, Bierbrauer-Friedman bound,
+
+   constructions
+¯ linear codes and orthogonal arrays, duality
+¯ nonlinear codes and orthogonal arrays, linear programming bounds,
+
+   duality
+¯ orthogonal arrays with a non-prime-power number of symbols
+
+D.R. Stinson                                                         2
+Covering Arrays Workshop  May 14­16, 2006
+
+                              Definition
+
+Let ¾ and Ò ½ be integers. An orthogonal array Ç ´ Òµ is an
+
+Ò¾ ¢ array, , with entries from a set of cardinality Ò such that,
+within any two columns of , every ordered pair of symbols from
+occurs in exactly one row of .
+
+An Ç ´× · ¾ Òµ is equivalent to a set of × mutually orthogonal latin
+
+squares (MOLS) of order Ò.
+
+Every row of the OA corresponds to a particular cell in each of the latin
+squares.
+
+D.R. Stinson                                                               3
+Covering Arrays Workshop                                      May 14­16, 2006
+
+                                 Example   Ç ´¿ µ
+
+              ¾ MOLS of order ¿           ½½½½
+                                          ½¾¾¾
+              ½¾¿         ½¾¿             ½¿¿¿
+              ¾¿½         ¿½¾             ¾½¾¿
+              ¿½¾         ¾¿½             ¾¾¿½
+                                          ¾¿½¾
+D.R. Stinson                              ¿½¿¾
+                                          ¿¾½¿
+                                          ¿¿¾½
+
+                                                                                   4
+Covering Arrays Workshop                                          May 14­16, 2006
+
+                                     Example   Ç ´¿ µ
+
+      Consider the cells in row ½, column ½:  ½½½½
+                                              ½¾¾¾
+                ¾ MOLS of order ¿             ½¿¿¿
+                                              ¾½¾¿
+              ½¾¿  ½¾¿                        ¾¾¿½
+              ¾¿½  ¿½¾                        ¾¿½¾
+              ¿½¾  ¾¿½                        ¿½¿¾
+                                              ¿¾½¿
+D.R. Stinson                                  ¿¿¾½
+
+                                                                                       5
+Covering Arrays Workshop                                          May 14­16, 2006
+
+                                     Example   Ç ´¿ µ
+
+      Consider the cells in row ¿, column ¾:  ½½½½
+                                              ½¾¾¾
+                ¾ MOLS of order ¿             ½¿¿¿
+                                              ¾½¾¿
+              ½¾¿  ½¾¿                        ¾¾¿½
+              ¾¿½  ¿½¾                        ¾¿½¾
+              ¿½¾  ¾¿½                        ¿½¿¾
+                                              ¿¾½¿
+D.R. Stinson                                  ¿¿¾½
+
+                                                                                       6
+Covering Arrays Workshop                      May 14­16, 2006
+
+                          Some Basic Results
+
+Theorem 1                             Ò · ½.
+
+Let Ò ¾. If there is an Ç ´ Òµ, then
+
+Theorem 2
+
+Let Ò ¾. An Ç ´Ò · ½ Òµ is equivalent to any of the following designs:
+
+ 1. Ò ½ MOLS of order Ò;
+
+ 2. an affine plane of order Ò;
+
+ 3. a projective plane of order Ò.
+
+D.R. Stinson                                                            7
+Covering Arrays Workshop  May 14­16, 2006
+
+                 First Generalization: Higher
+
+Let ¾, Ò ½ and ½ be integers. An orthogonal array Ç ´ Òµ
+
+is a Ò¾ ¢ array, , with entries from a set of cardinality Ò such that,
+within any two columns of , every ordered pair of symbols from
+occurs in exactly rows of .
+
+Theorem 3 [Plackett-Burman Bound (1946)]
+
+Let Ò ¾. If there is an Ç ´ Òµ, then
+
+                                          Ò¾ ½
+                                          Ò½
+
+D.R. Stinson                                                            8
+Covering Arrays Workshop                                May 14­16, 2006
+
+                          First Proof: Variance Method
+
+Relabel the symbols so the last row of is ½ ½ ¡ ¡ ¡ ½. Define Æ Ò¾.
+
+For ½         Æ ½, let denote the number of "½"s in row of . Then
+
+                             Æ½
+
+                                ½      ´ Ò ½µ
+
+              Æ½          ´        ½µ  ´ ½µ´ ½µ
+
+                  ½                    ´ ´ ½µ · ´Ò ½µµ
+
+                          Æ½
+
+                                    ¾
+
+                             ½
+
+Define                                 ´ Ò ½µ
+                                       Æ½
+
+D.R. Stinson                                                         9
+Covering Arrays Workshop                                  May 14­16, 2006
+
+              First Proof: Variance Method (cont.)
+
+Then
+
+                          Æ½
+
+              ¼              ´  µ¾
+
+                          ½
+
+                          Æ½        Æ½
+
+                                ¾¾      · ¾´Æ ½µ
+
+                          ½         ½
+
+                          ´´    ½µ · ´Ò ½µµ  ¾´ Ò ½µ¾
+                                               Ò¾ ½
+
+Therefore,
+
+                          ´ Ò ½µ¾ ´ Ò¾ ½µ´ ´ ½µ · ´Ò ½µµ
+
+This simplifies to yield
+
+                                    Ò¾ ½
+                                    Ò½
+
+D.R. Stinson                                              10
+Covering Arrays Workshop                                        May 14­16, 2006
+
+              Second Proof: Applying the Johnson Bound
+
+Again, relabel the symbols so the last row of is ½ ½ ¡ ¡ ¡ ½. Delete the
+
+last row of , and replace every symbol Ü ½ by ¼. Consider the code
+
+formed by the columns of the resulting array. is a binary code
+
+consisting of vectors of length  Ò¾ ½, each of which has constant
+
+hamming weight Û Ò ½, such that the hamming distance between
+
+any two distinct codewords is equal to ¾Æ ¾ ´Ò ½µ.
+
+Apply the second Johnson bound for constant weight binary codes:
+
+                                         Æ
+                                 Û¾ Û · Æ
+
+Hence,                                                          Ò¾ ½
+                                                                Ò½
+                          ´ Ò¾ ½µ ´Ò ½µ
+     ´ Ò ½µ¾ ´ Ò¾ ½µ´ Ò ½µ · ´ Ò¾ ½µ ´Ò ½µ
+
+D.R. Stinson                                                              11
+Covering Arrays Workshop                                       May 14­16, 2006
+
+              Third Proof: Linear Algebra Approach
+
+Assume that                is defined on the symbols in Ò. Let the columns of be
+                                . Let ¼ be the column vector of "¼"s. For
+denoted ½
+½ÑÒ                       ½, construct Ñ from by multiplying every entry by Ñ
+(modulo Ò).
+
+Let           ¾ Ò and define    Ò          by the rule ´×µ ×.
+
+Consider the set of ½ · ´Ò ½µ vectors
+
+                          ´ ¼µ  ´Ñ µ ½ Ñ Ò ½ ½
+
+It can be shown that            ¼ for all  ¾,   , where ¡ ¡
+
+denotes the hermitian inner product of two (complex-valued) vectors.
+
+Since consists of mutually orthogonal vectors, they are linearly
+
+independent. Hence, we have a set of ½ · ´Ò ½µ linearly independent
+vectors in Æ , and it follows that ½ · ´Ò ½µ Æ ´ Ò¾µ.
+
+D.R. Stinson                                                                      12
+Covering Arrays Workshop                              May 14­16, 2006
+
+                          BIBDs and Resolvable BIBDs
+
+A ´Ú µ- Á (balanced incomplete block design) is a pair ´ µ,
+
+where is a set of Ú elements called points and is a collection of
+ -subsets of (called blocks) such that every unordered pair of points
+
+occurs in exactly blocks. The number of blocks is denoted by , and
+each point occurs in exactly Ö blocks, where
+
+                          ´Ú ½µ Ö´ ½µ and  ÚÖ
+
+A ´Ú µ- Á , say ´ µ, is resolvable if can be partitioned into Ö
+
+parallel classes, where each parallel consists of Ú disjoint blocks.
+
+D.R. Stinson                                                           13
+Covering Arrays Workshop                             May 14­16, 2006
+
+              Equality in the Plackett-Burman Bound
+
+A resolvable ´Ú µ- Á is affine resolvable if any two blocks from
+
+different parallel classes intersect in points. Bose showed that an affine
+
+resolvable BIBD has Ú Ò¾,     Ò and ´ Ò ½µ ´Ò ½µ for
+
+integers and Ò. Furthermore, there are Ò blocks in each parallel class
+and the number of parallel classes is Ö ´ Ò¾ ½µ ´Ò ½µ. Such a
+
+design is denoted ´Ò µ.
+
+Theorem 4
+
+An ´Ò µ is equivalent to An Ç ´ Òµ where
+
+     ´ Ò¾ ½µ ´Ò ½µ.
+
+Proof. Suppose we have an ´Ò µ. For ½     Ö, let the blocks in the
+
+th parallel class be named ½  Ò. For all points Ü ¾ , define
+
+Ü             . Then is the desired OA. The construction can be reversed,
+
+proving the converse.
+
+D.R. Stinson                                                                14
+Covering Arrays Workshop                        May 14­16, 2006
+
+                             Example
+
+Here is an ´¾ ¾µ (i.e., an affine resolvable ´  ¿µ-BIBD) and the
+
+Ç resulting ¾´¾ ¾µ:
+
+              ½¼ ¼ ½ ¾ ¿ ½½                ½¾¿
+                                      ¼¼¼½¼¼¼¼
+              ¾¼ ¼ ½      ¾½ ¾ ¿      ½¼¼¼½½½½
+                                      ¾¼½¼¼¼½½
+              ¿¼ ¼ ½      ¿½ ¾ ¿      ¿¼½½½½¼¼
+
+              ¼ ¼¾        ½ ½¿             ½¼½¼½¼½
+                                           ½¼¼½¼½¼
+              ¼ ¼¾        ½ ½¿             ½½¼¼½½¼
+                                           ½½½½¼¼½
+              ¼ ¼¿        ½ ½¾
+
+              ¼ ¼¿        ½ ½¾
+
+D.R. Stinson                                                      15
+Covering Arrays Workshop                                     May 14­16, 2006
+
+                          Existence of Affine Designs
+
+There are only two families of ´Ò µ known to exist:
+
+1. ´Õ Õ µ, where Õ is a prime power (this design consists of the
+   hyperplanes in an affine geometry of dimension · ¾) and
+
+2. ´¾ ×µ, whenever a Hadamard matrix of order × exists.
+
+The first family yields Ç Õ  Õ ·¾ ½  Õ  and the second family yields
+Ç ×´ × ½ ¾µ.
+                               Õ½
+
+An Ç ×´ × ½ ¾µ is constructed from a Hadamard matrix of order × by
+
+standardizing a column of the matrix, and then deleting it.
+
+D.R. Stinson                                                          16
+Covering Arrays Workshop                       May 14­16, 2006
+
+                                      Example
+
+¼ ½ Here is a Hadamard matrix of order and the resulting Ç ¾´¾ ¾µ:
+              ½½½½½½½½                         ½½½½½½½
+
+              ½           ½     ½     ½        ¼½¼½¼½¼
+
+              ½½                ½½             ½¼¼½½¼¼
+
+              ½              ½½          ½     ¼¼½½¼¼½
+
+              ½½½½                             ½½½¼¼¼¼
+
+              ½           ½        ½     ½     ¼½¼¼½¼½
+
+              ½½                      ½½       ½¼¼¼¼½½
+
+              ½              ½     ½½          ¼¼½¼½½¼
+
+D.R. Stinson                                                        17
+Covering Arrays Workshop                                                  May 14­16, 2006
+
+                          Second Generalization: Higher Ø
+
+Let Ø ¾, Ò ½ and ½ be integers. An orthogonal array
+
+Ç ´Ø Òµ is a ÒØ ¢ array, , with entries from a set of
+
+cardinality Ò such that, within any Ø columns of , every ordered Ø-tuple
+
+of symbols from occurs in exactly rows of .
+
+Theorem 5 [Rao Bound (1947)]
+
+Let Ò         ¾. If there is an Ç ´Ø Òµ, then
+ ÒØ           È ¡ ½ ·
+              È ¡ ¡ ½ ·   Ø¾                                              if Ø is even
+                                   ´Ò ½µ                                  if Ø is odd.
+                             ½
+                          ´Ø ½µ ¾
+                                   ´Ò     ½µ  ·  ´Ø   ½    ´Ò  ½µ´Ø·½µ ¾
+                             ½                       ½µ ¾
+
+The Plackett-Burman bound is the special case of the Rao bound with
+Ø ¾.
+
+D.R. Stinson                                                                            18
+Covering Arrays Workshop                                 May 14­16, 2006
+
+                     The Case  ½: The Bush Bound
+
+Theorem 6 [Bush Bound (1952)]
+
+Let Ò Ø ¾. If there is an Ç ½´Ø Òµ, then
+
+              Ò · Ø ½ if Ò is even and Ø Ò
+
+              Ò · Ø ¾ if Ò is odd and ¿ Ø Ò
+
+              Ø·½              if Ø Ò.
+
+Theorem 7                                                ½ Òµ.
+
+If there exists an Ç ´Ø Òµ, then there exists an Ç ´Ø ½
+
+Applying Theorem 7, we have that
+
+Ç ½´Ø Ç Òµ µ ½´Ø ½             Ç ½ Òµ µ ¡ ¡ ¡ µ ½´¾      Ø · ¾ Òµ
+                                                          Ò · Ø ½.
+so Ø · ¾ Ò · ½ always holds. This yields the bound
+
+D.R. Stinson                                                        19
+Covering Arrays Workshop                      May 14­16, 2006
+
+                          Derived OAs
+
+Proof of Theorem 7. Let be an Ç ´Ø Òµ and let Ü be any symbol.
+The indicated subarray ¼ is an Ç ´Ø ½
+                                       ½ Òµ.
+
+                          ÜÜÜÜÜÜÜÜ  ¼
+
+ ¼ is formed from by deleting all rows of that do not contain Ü in the
+
+first column, and then deleting the first column.
+
+D.R. Stinson                                                            20
+Covering Arrays Workshop                                        May 14­16, 2006
+
+                             Example
+
+Theorem 8
+
+For all Ø and all Ò, there exists an Ç ½´Ø Ø · ½ Òµ.
+
+Proof. For all Ø-tuples ´Ü½  ÜØµ ¾ ´ ÒµØ, define a row of consisting
+of the ´Ø · ½µ-tuple
+
+                          Ü½ Ü¾ ¡ ¡ ¡ ÜØ  ´Ü½ · ¡ ¡ ¡ ÜØµ ÑÓ Ò
+
+That is, we write down all the ´Ø · ½µ-tuples that sum to ¼ modulo Ò.
+
+Observe that an Ç ½´Ø Ø · ½ Òµ meets the Bush bound with equality if
+
+Ø Ò.
+
+D.R. Stinson                                                           21
+Covering Arrays Workshop                         May 14­16, 2006
+
+The Case of Large Ø: The Bierbrauer-Friedman Bound
+
+Theorem 9 [Bierbrauer-Friedman Bound (1995)]
+
+Let Ò Ø ¾. If there is an Ç ´Ø Òµ, then
+
+                          ÒØ     Ò  ½  ´Ò ½µ
+                                       Ò´Ø · ½µ
+
+The bound is nontrivial if
+
+                              Ø     ´Ò ½µ  ½
+                                        Ò
+
+If ½ and Ø · ¾, then the bound yields Ø Ú ½. Hence, if Ø Ú,
+it must be the case that Ø · ½. This is the third case of the Bush bound.
+
+D.R. Stinson                                                               22
+Covering Arrays Workshop                           May 14­16, 2006
+
+              Simple and Linear Orthogonal Arrays
+
+An orthogonal array is a simple if all its rows in are different. An
+
+orthogonal array is linear if the symbol set  Õ for some prime
+
+power Õ and the rows of form a subspace (of the vector space ´ Õ µ )
+
+having dimension ÐÓ Õ .
+
+A linear orthogonal array is necessarily simple, and is a power of Õ in a
+
+linear orthogonal array.
+
+D.R. Stinson                                                               23
+Covering Arrays Workshop  May 14­16, 2006
+
+           Constructing Linear Orthogonal Arrays
+
+Theorem 10 [Bose (1947)]
+Let Õ be a prime power. Suppose Å is an by matrix of elements from
+
+ Õ such that every set of Ø columns of Å is linearly independent, and Å
+has rank . Define to be the Õ by matrix whose rows consist of all the
+
+linear combinations of the rows of Å . Then is a linear Ç ´Ø Õµ
+
+where Õ Ø.
+
+D.R. Stinson                                                             24
+Covering Arrays Workshop                            May 14­16, 2006
+
+                          Example
+
+Suppose Õ is a prime power, and let « ¾ Õ be a primitive element. Let
+
+¼ Å be the following ¾ by Õ · ½ matrix:          ½
+                          ¼ ½ ½ ½ ½ ¡¡¡ ½
+
+                          ½ ¼ ½ « «¾ ¡ ¡ ¡ «Õ ¾
+
+Every pair of columns of Å is linearly independent, so Å generates a
+
+Ç linear ½´¾ Õ · ½ Õµ.
+
+This orthogonal array is optimal; it is equivalent to a projective or affine
+plane of order Õ.
+
+D.R. Stinson                                                                  25
+Covering Arrays Workshop                                              May 14­16, 2006
+
+                                           Example
+
+We can generalize the previous example to any Ø such that ¾ Ø Õ · ½.
+
+Suppose Õ is a prime power, and let « ¾ Õ be a primitive element. Let
+¼ Å be the following Ø by Õ · ½ matrix:                            ½
+                          ¼½½ ½            ½ ¡¡¡         ½
+
+                          ¼¼½ «            «¾ ¡ ¡ ¡      «Õ ¾
+
+                          ¼ ¼ ½ «¾         «        ¡ ¡ ¡ «¾´Õ ¾µ
+
+                          ¼ ¼ ½ «¿         «        ¡ ¡ ¡ «¿´Õ ¾µ
+
+                          ... ... ... ...  ...      ...  ...
+
+                          ½ ¼ ½ «Ø ½ «´Ø ½µ¾ ¡ ¡ ¡ «´Ø ½µ´Õ ¾µ
+
+Every set of Ø columns of Å is linearly independent, so Å generates a
+
+Ç linear ½´Ø Õ · ½ Õµ. For Ø ¿ and Õ odd, this orthogonal array is
+
+optimal as it meets the Bush bound with equality.
+
+D.R. Stinson                                                           26
+Covering Arrays Workshop                           May 14­16, 2006
+
+                          Gilbert-Varshamov Bound
+
+Theorem 11 [Gilbert (1952), Varshamov (1957)]
+Let , Ø and be positive integers such that ¾ Ø , and let Õ be a
+prime power. Suppose that
+
+                          Ø½  ½ ´Õ ½µ Õ
+
+                                                                 (1)
+
+                          ¼
+
+Then there exists a linear Ç ´Ø Õµ, where Õ Ø.
+
+Theorem 11 is proven by showing that there is an by matrix satisfying
+the conditions of Theorem 10. This can be done by an easy counting
+argument.
+
+D.R. Stinson                                                           27
+Covering Arrays Workshop                  May 14­16, 2006
+
+                                   Codes
+
+Let É be a set of Õ symbols. A code is a set of -tuples (of symbols)
+called codewords.
+
+For Ü Ý ¾ É , define the Hamming distance between Ü and Ý to be
+
+                          ×Ø´Ü Ýµ  ÜÝ
+
+where Ü ´Ü½ Ü µ and Ý ´Ý½ Ý µ.
+
+The distance of the code , denoted ×Ø´ µ, is the smallest positive
+integer such that ×Ø´Ü Ýµ for all Ü Ý ¾ , Ü Ý.
+
+is a ´ Å Õµ-code if       Å and ×Ø´ µ .
+
+D.R. Stinson                                                          28
+Covering Arrays Workshop                                 May 14­16, 2006
+
+                          Linear Codes
+
+A code is a linear code of dimension Ñ if É Õ for some prime
+power Õ and is an Ñ-dimensional subspace of the vector space ´ Õ µ .
+The dual code of a linear code is the code , where
+
+                          Ý ¾ ´ Õ µ Ü ¡ Ý ¼ for all Ü ¾
+
+(As usual, "Ü ¡ Ý" denotes the inner product over Õ of the two vectors Ü
+
+and Ý.) The subspaces and are called orthogonal complements of
+
+each other. Observe that is a linear code of dimension   Ñ´ µ.
+
+D.R. Stinson                                                              29
+Covering Arrays Workshop  May 14­16, 2006
+
+                      Linear Codes and OAs
+
+Theorem 12
+Suppose that ´ Õ µ is a linear code of dimension Ñ. Then
+
+ ×Ø´ µ if and only if is a linear Ç ´ ½ Õµ, where
+
+     Õ Ñ ·½.
+
+Theorem 12 says that the theory of linear codes is "equivalent" to the
+theory of linear orthogonal arrays. In particular, every bound or
+construction for linear codes implies a corresponding bound or
+construction for linear orthogonal arrays, and vice versa.
+
+D.R. Stinson                                                            30
+Covering Arrays Workshop                                   May 14­16, 2006
+
+                          Hamming and Simplex Codes
+
+Let Õ be a prime power and let Ö ¾. The Hamming code is a linear
+´ Å Õµ-code where ´ÕÖ ½µ ´Õ ½µ, Å Õ Ö and ¿.
+
+The Simplex code is the dual of the Hamming code; it is a  ÕÖ ½.
+´ Å Õµ-code where ´ÕÖ ½µ ´Õ ½µ, Å ÕÖ and
+
+It follows that the Hamming code is an Ç ´Ø Õµ where Ø ÕÖ ½ ½,
+
+     ´ÕÖ ½µ ´Õ ½µ and Õ Ö Ø. This is an optimal OA because it
+
+meets the Bierbrauer-Friedman bound with equality.
+
+Ç The Simplex code is an ´¾ Õµ where ´ÕÖ ½µ ´Õ ½µ and
+
+     ÕÖ ¾. This is an optimal OA because it meets the Plackett-Burman
+
+bound with equality.
+
+D.R. Stinson                                                           31
+Covering Arrays Workshop                                    May 14­16, 2006
+
+              Hamming and Simplex Codes (cont.)
+
+The Simplex code can be constructed using Theorem 10. From every
+
+½-dimensional subspace of ´ Õ µÖ, choose a (non-zero) vector Ú. Let Å be
+
+the Ö by ´ÕÖ ½µ ´Õ ½µ matrix whose columns are the chosen vectors.
+
+Clearly no two columns of Å are linearly dependent, so Å yields an OA
+
+with Ø ¾. (Equivalently, the Hamming code has distance ¿.)
+
+When Õ ¾, the columns of Å comprise all ¾Ö  ½ non-zero vectors in
+
+¼ ´ ¾µÖ. For example, when Ö ¿, we have     ½
+                             ¼¼¼½½½½
+
+                          Å  ¼½½¼¼½½
+
+                             ½¼½¼½¼½
+
+D.R. Stinson                                                              32
+Covering Arrays Workshop                                                    May 14­16, 2006
+
+                          Rao and Sphere-packing Bounds
+
+Recall the Rao bound for Ç ´Ø Õµ in the case of even Ø:
+
+                                        Ø¾          ´Õ ½µ
+
+                            ÕØ ½ ·
+
+                                              ½
+
+Suppose is a linear ´ ÕÑ Õµ-code where is odd. Then is a
+
+Ç ´ ½ Õµ, where Õ Ñ ·½. Applying the Rao bound with
+
+Ø             ½, we obtain
+
+                                                             ´ ½µ ¾  ´Õ ½µ
+
+                          Õ Ñ ·½Õ ½ ½ ·
+
+                                                    ½
+
+or                        È ¡ ÕÑ                 Õ
+
+                            ½·  ´ ½µ ¾                 ´Õ ½µ
+                                   ½
+
+This is the Sphere-packing bound for (linear) codes.
+
+D.R. Stinson                                                                33
+Covering Arrays Workshop                              May 14­16, 2006
+
+              Bierbrauer-Friedman and Plotkin Bounds
+
+Recall the Bierbrauer-Friedman bound for Ç ´Ø Õµ:
+
+                            ÕØ  Õ    ½      ´Õ ½µ
+                                            Õ´Ø · ½µ
+
+Suppose is a linear ´ ÕÑ Õµ-code. Then is a Ç ´ ½ Õµ,
+
+where Õ Ñ ·½. Applying the Bierbrauer-Friedman bound with
+
+Ø             ½, we obtain
+
+                          Õ Ñ ·½Õ ½      Õ  ½  ´Õ ½µ
+                                                  Õ
+
+Suppose that              ´Õ ½µ Õ; then
+
+                            ÕÑ Õ            Õ
+                                            ´Õ ½µ
+
+This is the Plotkin bound for (linear) codes.
+
+D.R. Stinson                                               34
+Covering Arrays Workshop                               May 14­16, 2006
+
+                          A Family of Nonlinear OAs
+
+Theorem 13 [Mudhopadhyay (1981), Bierbrauer (1995)]
+
+Suppose Õ is a prime power,      Ñ and ¾ Ø Õ . Then there exists an
+
+Ç Õ´Ø ½µ´ Ñµ ´Ø Õ ÕÑµ.
+
+Proof. Let                Õ ´ Õ µÑ be any surjective Õ -linear mapping. The
+
+rows of are indexed by Ø-tuples ´Þ ½  Ø ½µ, where Þ ¾ ´ Õ µÑ
+
+and ¾ Õ (½                Ø ½), and the columns of are indexed by the
+
+¼ ½ elements of Õ . An entry Ö is defined as follows:
+                                              Ø½
+
+                          Ö           ·Þ
+
+                                 ½
+
+where Ö ´Þ ½              Ø ½µ.
+
+D.R. Stinson                                                                 35
+Covering Arrays Workshop                                     May 14­16, 2006
+
+                          A Family of Nonlinear OAs (cont.)
+
+Ç For Ø ¾, we obtain Õ Ñ ´¾ Õ ÕÑµ. If ¾Ñ, then these OAs have
+
+the minimum possible value of permitted by the Plackett-Burman
+
+bound:
+
+                          Õ ´ÕÑ ½µ · ½
+                                Õ¾Ñ
+
+                          ÕÑ  Õ½
+                          ÕÑ   Õ¾Ñ
+
+                              ½
+
+Since is an integer, it must be the case that Õ Ñ.
+
+D.R. Stinson                                                    36
+Covering Arrays Workshop                                          May 14­16, 2006
+
+                          Distance Distributions of Codes
+
+Suppose is an ´ Å ¾µ (binary) code. The distance distribution of
+
+is defined to be the sequence ´ ¼ ½          µ, where
+
+                           ½  ´Ü Ýµ    Ü Ý¾  ×Ø´Ü Ýµ
+
+                          Å
+
+              ¼  . The following properties are easily verified:
+
+                                       ¼½                         (2)
+
+                              ¼ for ¼                and          (3)
+
+                              ¼· ½· ·        Å                    (4)
+
+Also,
+
+                              ¼ for ½        ½, and       ¼.
+
+D.R. Stinson                                                           37
+Covering Arrays Workshop                                        May 14­16, 2006
+
+                          Krawtchouk Polynomials
+
+Let be a non-negative integer, and let È ´Üµ be the Krawtchouk
+polynomial defined as follows:
+
+                          È ´Üµ                 Ü        Ü
+
+                                       ´ ½µ
+
+                                    ¼
+
+                                                            ¼¼  ¼
+The dual distance distribution of is defined to be ´ ¼ ½           µ,
+
+where
+
+                                 ¼   ½       È´ µ
+
+                                    Å   ¼
+
+              ¼  . We will express this notationally as
+
+                             ¼¼     ¼   ÃÖ´ ¼      ½        µ
+
+                          ´¼ ½       µ
+
+D.R. Stinson                                                           38
+Covering Arrays Workshop                                          May 14­16, 2006
+
+                          Krawtchouk Polynomials (cont.)
+
+The following properties, analogous to (2), (3) and (4), were proved by
+
+Delsarte:                                ¼
+
+                                         ¼½                              (5)
+
+                                  ¼     ¼ for ¼   and                    (6)
+
+                                     ¼¼          ¼¾                      (7)
+                                     ¼· ½· ·
+                                                 Å
+
+Delsarte further showed that Kr is an involutory transformation:
+
+                          ÃÖ´  ¼     ¼   ¼             µ                 (8)
+
+                               ¼     ½    µ ´¼ ½
+
+D.R. Stinson                                                                  39
+Covering Arrays Workshop                                       May 14­16, 2006
+
+                             Dual Distance
+
+If            ¼  ¼ for ½  ¼  ½ and ¼ ¼           ¼
+
+                                        ¼, then is called the dual
+
+distance of the code . Suppose we write the codewords in as rows of
+
+an Å ¢ array. Delsarte proved the following important result.
+
+Theorem 14 [Delsarte (1973)]
+
+ Ç is an Å ¾ ¼ ½ ´ ¼ ½ ¾µ.
+
+If is linear, then the dual distance distribution of is the same as the
+distance distibution of . Hence, Theorem 14 generalizes Theorem 12.
+
+D.R. Stinson                                                             40
+Covering Arrays Workshop                                              May 14­16, 2006
+
+                          Linear Programming Bounds
+
+Let and be positive integers such that       . We employ the
+
+following linear program, Ä´ µ, which is due to McEliece, Rodemich,
+
+Rumsey and Welch.
+
+                          Maximize Ë  Ü¼ · Ü½ · ¡ ¡ ¡ · Ü subject to
+                          Ü¼ ½
+                          Ü¼          for ½  ½
+                          Ü¼
+                                      for
+
+                           Ü È ´ µ ¼ for ¼
+
+                          ¼
+
+D.R. Stinson                                                          41
+Covering Arrays Workshop                                     May 14­16, 2006
+
+                          Linear Programming Bounds (cont.)
+
+Theorem 15
+Suppose that is a ´ Å ¾µ code. Then the following hold:
+
+1. Let ËÓÔØ be the optimal solution to Ä´  µ. If has distance , then
+
+   Å ËÓÔØ.                                 ¼  µ. If has dual distance ,¼
+
+2. Let ËÓÔØ be the optimal solution to Ä´
+
+   then Å ¾ ËÓÔØ.
+
+D.R. Stinson                                                             42
+Covering Arrays Workshop                                                                May 14­16, 2006
+
+                   Linear Programming Bounds (cont.)
+
+Proof. Let ´ ¼ ½              µ be the di¼stan¼ce distri¼bution of a ´ Å ¾µ
+
+code, , having distance , and let ´ ¼ ½                                     µ be the dual distance
+
+distribution of .
+
+The first assertion is proved as follows. We claim that ´ ¼                             µ is a
+
+feasible solution for Ä´ µ. The constraints of Ä´ µ are satisfied
+
+because of (2), (3) and (6), and the fact that is assumed to have distance
+
+. Then, from (4), the resulting value of the objective function is Å , so
+
+the first assertion follows.
+
+TsooluptrioovneftohreÄs´econ¼dµ.aTssheirstifoonll,owwes  show that ´   ¼    ¼     µ is  a feasible
+                                                         in a similar             (3),  (5), (6) and
+                                                                        ¼   from
+
+                                                                       way
+
+(8). Then, from (7), the resulting value of the objective function is ¾ Å ,
+
+so the second assertion follows, as well.
+
+D.R. Stinson                                                                                          43
+Covering Arrays Workshop  May 14­16, 2006
+
+             Duality of Bounds for Codes and OAs
+
+Gopalakrishnan (1994) (see also Bierbrauer, Gopalakrishnan and Stinson
+(1998)) observed that Theorem 15 provides an elementary and transparent
+explanation of the "duality" of the Sphere-Packing and Rao bounds; and
+of the Plotkin and Bierbrauer bounds. This follows immediately from
+Theorem 15 once it is proven that the bounds in question are
+consequences of the more general linear programming bound. For
+example, it is known that the Sphere-Packing bound is a consequence of
+the Linear Programming bound. Therefore the Rao bound holds.
+
+Some comments:
+
+ 1. Other examples of "dual pairs" of bounds also exist.
+
+ 2. The theory can be generalized to non-binary codes and OAs.
+
+ 3. A similar observation was made by Levenshtein (1995) using a much
+     more complicated approach.
+
+D.R. Stinson                                                             44
+Covering Arrays Workshop                                        May 14­16, 2006
+
+OAs where the Number of Symbols is not a Prime Power
+
+There is an extensive theory of MOLS, which yields many constructions
+for OAs with Ø ¾ on an arbitrary number of symbols.
+
+As well, recall from Theorem 8 that an Ç ½´Ø Ø · ½ Òµ exists for all Ø and
+
+Ò.
+
+In contrast, there are very few constructions for OAs with ¿ Ø      ¾,
+
+in which the number of symbols is not a prime power. One classical
+
+construction is a "direct" product construction.
+
+Theorem 16 [Bush (1952)]              Ò½µ, then there exists an
+
+If there exist Ç ½ ´Ø Ò½µ and Ç ¾ ´Ø
+Ç ½ ¾ ´Ø Ò½Ò¾µ.
+
+D.R. Stinson                                                                45
+Covering Arrays Workshop                                          May 14­16, 2006
+
+OAs where the Number of Symbols is not a Prime Power
+                                (cont.)
+
+A recent method of Kreher has been used to produce new infinite classes
+
+of Ç ´¿ Òµ with           . This technique employs resolvable ¿-wise
+
+balanced designs and ordered designs of strength ¿. Here are two
+
+examples of results obtained using applications of this method.
+
+Theorem 17 [Colbourn, Kreher, McSorley, Stinson (2002)]
+
+Suppose Õ is an odd prime power. Then there exists an
+
+Ç Õ ½´¿ Õ · ¿ Õ · ½µ.
+
+Theorem 18 [Colbourn, Kreher, McSorley, Stinson (2002)]
+
+Suppose Õ is an odd prime power. Then there exists an
+
+Ç Õ¾ ½´¿ ¾´Õ · ¿µ Õ · ½µ.
+
+D.R. Stinson                                                             46
+Covering Arrays Workshop  May 14­16, 2006
+
+Applications of Orthogonal Arrays in Computer Science
+
+ ¯ Secrecy and authentication codes
+ ¯ Threshold schemes
+ ¯ Perfect local randomizers
+ ¯ Derandomization
+ ¯ Resilient and correlation-immune functions
+ ¯ Block cipher and stream cipher design
+
+D.R. Stinson                                           47
+Covering Arrays Workshop  May 14­16, 2006
+
+                              References
+
+For more information on orthogonal arrays, including applications, see:
+  ¯ J. Bierbrauer, Introduction to Coding Theory, CRC Press, 2005,
+     Chapter 15.
+  ¯ C. J. Colbourn and J. H. Dinitz. The CRC Handbook of
+     Combinatorial Designs, CRC Press, 1996, Sections II.4 and II.5.
+  ¯ A. S. Hedayat, N. J. A. Sloane and J. Stufken, Orthogonal Arrays:
+     Theory and Applications, Springer, 1999.
+  ¯ D. R. Stinson, Combinatorial Designs: Constructions and Analysis,
+     Springer, 2004, Chapters 10 and 11.
+
+D.R. Stinson                                                             48
+

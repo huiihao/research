@@ -1,0 +1,3 @@
+### scaled x qudit target parity surrogate (INVALID for qudits)
+X-SCALED n=8 q=16 D=4 delta=5 parity=True solver=SCS
+  status=infeasible free=62 blocks=25 blockdim=95

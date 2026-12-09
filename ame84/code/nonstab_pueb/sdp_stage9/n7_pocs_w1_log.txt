@@ -1,0 +1,11 @@
+﻿loaded W1 orbits (364, 170544)
+orbit Hermitian rows (646, 170544)
+total eq rows (797, 170544)
+normalized rows: 794 eq 6 ineq; t=34878
+Gram cond 3.08e+18
+start it 0: eq 1.16e+01 ineq -6.25e-12 mineig -9.40e-16 supp 1.60e-17 max|c_o| 1.54e+03
+ it 20: eq 1.44e-01 ineq -1.22e-04 mineig -1.38e-15 supp 2.26e-18 max|c_o| 2.51e+01
+ it 40: eq 1.93e-02 ineq -9.03e-05 mineig -7.15e-16 supp 2.28e-18 max|c_o| 3.04e+00
+ it 60: eq 4.82e-03 ineq -6.03e-05 mineig -8.60e-16 supp 2.23e-18 max|c_o| 7.26e-01
+ it 80: eq 3.21e-03 ineq -3.92e-05 mineig -5.79e-16 supp 2.25e-18 max|c_o| 3.53e-01
+ it 100: eq 2.12e-03 ineq -2.54e-05 mineig -7.01e-16 supp 2.20e-18 max|c_o| 2.16e-01

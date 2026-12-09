@@ -1,0 +1,27 @@
+saved code-basis R0_c0 shape (1, 1) t=0
+saved code-basis R0_c1 shape (9, 9) t=0
+saved code-basis R0_c2 shape (45, 45) t=0
+saved code-basis R0_c3 shape (165, 165) t=0
+saved code-basis R0_c4 shape (495, 495) t=1
+saved code-basis R0_c5 shape (1287, 1287) t=3
+  alpha 0 c 6 seq 500000 t=35
+saved code-basis R0_c6 shape (3003, 3003) t=40
+  alpha 0 c 7 seq 500000 t=64
+  alpha 0 c 7 seq 1000000 t=121
+  alpha 0 c 7 seq 1500000 t=177
+  alpha 0 c 7 seq 2000000 t=234
+  alpha 0 c 7 seq 2500000 t=291
+  alpha 0 c 7 seq 3000000 t=348
+  alpha 0 c 7 seq 3500000 t=406
+  alpha 0 c 7 seq 4000000 t=463
+  alpha 0 c 7 seq 4500000 t=521
+saved code-basis R0_c7 shape (6435, 6435) t=569
+saved code-basis R1_c0 shape (1, 1) t=0
+saved code-basis R1_c1 shape (4, 4) t=0
+saved code-basis R1_c2 shape (10, 10) t=0
+saved code-basis R1_c3 shape (20, 20) t=0
+saved code-basis R1_c4 shape (35, 35) t=0
+saved code-basis R1_c5 shape (56, 56) t=0
+saved code-basis R1_c6 shape (84, 84) t=0
+saved code-basis R1_c7 shape (120, 120) t=0
+all code-basis local transforms built

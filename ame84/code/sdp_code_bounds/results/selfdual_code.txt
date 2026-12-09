@@ -1,0 +1,11 @@
+### self-dual [8,4,5]_16 verification
+A A^T == I : True
+G G^T == 0 : True
+number of codewords: 65536
+weight distribution A_j: [1, 0, 0, 0, 0, 840, 4620, 21000, 39075]
+min weight among nonzero: 5
+A_0 == 1: True
+MacWilliams fixed point (self-dual) holds: True
+D^n = 65536  |C| = 65536  equal: True
+expected MDS distribution: [1, 0, 0, 0, 0, 840, 4620, 21000, 39075]
+matches MDS: True

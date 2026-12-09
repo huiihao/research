@@ -1,0 +1,17 @@
+﻿diagonal type ids [0, 13, 4] non-diagonal count 13
+checking 13 forbidden orbits {t,0^6}
+t= 1 Tr(E_o)=4.80e-16  c_o=-1.166382e-17  t=0
+t= 2 Tr(E_o)=-2.48e-48  c_o=1.592648e-17  t=1
+t= 3 Tr(E_o)=-4.84e-15  c_o=-1.166382e-17  t=1
+t= 5 Tr(E_o)=2.46e-14  c_o=1.230236e-19  t=1
+t= 6 Tr(E_o)=-1.15e-14  c_o=1.560996e-19  t=1
+t= 7 Tr(E_o)=4.26e-14  c_o=6.714301e-20  t=2
+t= 8 Tr(E_o)=7.44e-15  c_o=6.740407e-20  t=2
+t= 9 Tr(E_o)=1.78e-14  c_o=1.002502e-19  t=2
+t=10 Tr(E_o)=7.11e-15  c_o=1.033157e-19  t=2
+t=11 Tr(E_o)=6.96e-16  c_o=1.592648e-17  t=3
+t=12 Tr(E_o)=4.76e-15  c_o=-3.217877e-19  t=3
+t=14 Tr(E_o)=1.20e-14  c_o=-4.162686e-19  t=3
+t=15 Tr(E_o)=0.00e+00  c_o=-6.038202e-19  t=4
+max |c_o| = 1.593e-17
+saved; t=4

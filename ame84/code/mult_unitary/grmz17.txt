@@ -1,0 +1,1066 @@
+arXiv:1708.05946v2 [quant-ph] 9 Apr 2018                   Entanglement and quantum combinatorial designs
+
+                                                                                               Dardo Goyeneche
+                                                                  Institute of Physics, Jagiellonian University, 30-348 Krako´w, Poland
+                                          Faculty of Applied Physics and Mathematics, Technical University of Gdan´sk, 80-233 Gdan´sk, Poland and
+
+                                                                            Departamento de F´isica, Facultad de Ciencias B´asicas,
+                                                                        Universidad de Antofagasta, Casilla 170, Antofagasta, Chile
+
+                                                                                                   Zahra Raissi
+                                                                     ICFO-Institut de Ciencies Fotoniques, The Barcelona Institute of
+                                                                      Science and Technology, Castelldefels (Barcelona), 08860, Spain
+
+                                                                                                Sara Di Martino
+                                                               F´isica Te`orica: Informacio´ i Feno`mens Qu`antics, Departament de F´isica,
+                                                               Universitat Aut`onoma de Barcelona, 08193 Bellaterra (Barcelona), Spain
+
+                                                                                               Karol Z yczkowski
+                                                               Institute of Physics, Jagiellonian University, 30-348 Krako´w, Poland and
+                                                       Center for Theoretical Physics, Polish Academy of Sciences, 02-668 Warsaw, Poland
+
+                                                                                                   (Dated: April 9, 2018)
+
+                                                  We introduce several classes of quantum combinatorial designs, namely quantum Latin squares,
+                                               cubes, hypercubes and a notion of orthogonality between them. A further introduced notion, quan-
+                                               tum orthogonal arrays, generalizes all previous classes of designs. We show that mutually orthogonal
+                                               quantum Latin arrangements can be entangled in the same way than quantum states are entangled.
+                                               Furthermore, we show that such designs naturally define a remarkable class of genuinely multipartite
+                                               highly entangled states called k-uniform, i.e. multipartite pure states such that every reduction to
+                                               k parties is maximally mixed. We derive infinitely many classes of mutually orthogonal quantum
+                                               Latin arrangements and quantum orthogonal arrays having an arbitrary large number of columns.
+                                               The corresponding multipartite k-uniform states exhibit a high persistency of entanglement, which
+                                               makes them ideal candidates to develop multipartite quantum information protocols.
+
+                                             Keywords: combinatorial designs, quantum orthogo-      codes [7]. They can be constructed from graph states
+                                          nal arrays, k-uniform states.                             [8, 9], orthogonal arrays [3], multi-unitary matrices [10]
+                                                                                                    and perfect tensors [1, 7]. Furthermore, from gluing
+                                                                I. INTRODUCTION                     AME states further multipartite classes of such states
+                                                                                                    can be constructed in higher dimensions [11]. However,
+                                             One of the key problems in the theory of quantum       to determine the existence of AME(N, d) for any num-
+                                          information is to identify multipartite quantum states    ber of parties N and internal levels d is a difficult prob-
+                                          with the strongest possible quantum correlations. Con-    lem, specially if d is not a power of a prime number [12].
+                                          trary to the classical behaviour, information stored in   Many approaches were tried in order to give an answer
+                                          multipartite quantum systems is not equivalent to infor-  to this question, including recasting of the problem in
+                                          mation provided by the parties. The extremal situation    language of statistical mechanics [13­15].
+                                          occurs when information stored in an N partite pure
+                                          quantum state is not present at all in any subset of k       In this work, we introduce certain classes of combi-
+                                          collaborating parties, for some integer k  N 2. Such      natorial designs by extending classical symbols to pure
+                                          pure states are called k-uniform [1­3], meaning that      quantum states. Our starting point is the notion of
+                                          every reduction to k parties is given by the maximally    quantum Latin squares (QLS) [16], which we gener-
+                                          mixed state. When k = N 2, where k = . denotes            alize to quantum Latin cubes (QLC) and hypercubes
+                                          the floor function, the state is called Absolutely Max-   (QLH). We also introduce a notion of orthogonality be-
+                                          imally Entangled (AME). Sometimes, these states are       tween them and identify a crucial ingredient missing in
+                                          also called Maximally Multi-partite Entangled States      the previous approach [17]: two orthogonal QLS could
+                                          [4], or MMES for short.                                   be entangled, in such a way that they cannot be ex-
+                                                                                                    pressed as two separated arrangements. These entan-
+                                             For instance, the generalized Bell states of two sub-  gled designs are intrinsically associated to a larger class
+                                          systems with d levels each and the tripartite GHZ-like    of quantum designs that includes all previous quantum
+                                          states belong to the AME class. These highly entan-       Latin arrangements: quantum orthogonal arrays. Af-
+                                          gled states find applications in quantum secret sharing   ter setting up the quantum combinatorial tools we ap-
+                                          [5], quantum error correction codes [1] and holographic   ply our method to the problem to construct k-uniform
+                                                                                                    states and absolutely maximally entangled states in par-
+                                                                                                               2
+
+ticular, for multipartite systems having an arbitrary         shown below:
+large number of parties.
+                                                                            00 0
+   The paper is organized as follows: In Section II, we
+recall the standard concepts of (classical) Latin squares,                  01 1
+Latin cubes, Latin hypercubes and orthogonal arrays
+and review their basic properties. In Section III we de-      OA =          1  0  1             LS =  0  1  .  (2)
+fine quantum Latin squares, cubes, hypercubes and in-                       1  1  0                   1  0
+troduce a notion of orthogonality between them. Simple
+examples in low dimensions are provided. In Section IV,                     -- -- --
+we introduce the concept of quantum orthogonal arrays.
+We show that quantum Latin arrangements arise from                          i j LS
+quantum orthogonal arrays in the same way that Latin
+arrangements arise from orthogonal arrays in combi-           Here, the first two columns of the OA identify coor-
+natorics. In Section V we show a connection existing
+between quantum orthogonal arrays and multiunitary            dinates (i, j) of symbols for the LS, whose values are
+matrices, the last ones introduced in Ref. [10]. In Sec-      determined by the third column LS of the OA.
+tion VI we derive simple constructions of k-uniform and
+AME states from quantum orthogonal arrays. A sum-                Two Latin squares LSA and LSB of size d are or-
+mary of results and concluding remarks are presented          thogonal if the set of ordered pairs [(LSA)ij, (LSB)ij]
+in Section VII.                                               is composed by all possible d2 combinations symbols,
+
+                                                              where i, j  {0, . . . , d - 1}. A collection of m LS of order
+                                                              d is called mutually orthogonal (MOLS) if they are pair-
+                                                              wise orthogonal. For instance, any OA(d2, 2 + m, d, 2)
+                                                              defines a set of m MOLS of size d [18]. In particular,
+
+                                                              an OA(9, 4, 3, 2) implies two classical OLS of size 3. As
+                                                              before, first two columns (i, j) of the OA address en-
+                                                              tries of OLS, while the two latter yield the values of the
+
+                                                              squares A and B,
+
+II. LATIN ARRANGEMENTS AND
+         ORTHOGONAL ARRAYS
+
+   In this section, we review some basic combinatorial                             000 0                      021
+                                                                                   012 1            LSA = 2 1 0
+concepts used in this work. A Latin square LS(d) is                                102 2
+a square arrangement of size d such that every entry,                              111 0                      102
+                                                                                   120 1     
+taken from the set {0, . . . , d - 1}, occurs once in each    OA(9, 4, 3, 2) = 2 1 0 2
+row and each column. For instance, arrangements                                    222 0                     012
+                                                                                   201 1           LSB = 2 0 1 .
+         012     0123                                                              021 2
+         2 0 1,                                                                    --- -                     120
+0  1  ,  120     1  0  3  2  ,  (1)                                                i j AB
+1  0             2  3  0  1                                                                                           (3)
+
+                 3210
+
+are Latin squares of size d equal to two, three and four,     Entries of two OLS are typically dnoted as ordered pairs
+respectively.                                                 in a single array. For instance, the two OLS of Eq.(3)
+                                                              are denoted as
+   An orthogonal array, denoted as OA(r, N, d, k), is an
+arrangement composed by r rows, N columns and en-                                     00 21 12
+tries taken from the set {0, . . . , d - 1}, such that every
+subset of k columns contains all possible combinations                         OLS = 22 10 01 .                (4)
+of symbols, occurring the same number () of times
+along the rows. Here, parameters k and  are called                                    11 02 20
+strength and index of the OA, respectively [18]. An OA
+is called irredundant if every subset of (N - k) columns      Furthermore, orthogonal arrays can be associated to
+contains no repeated rows [3]. Two OA are called equiv-       Latin cubes. An OA(d3, 4, d, 3) defines a Latin cube
+alent if one array can be transformed into the other one      LC(d), which consists on a cubic arrangement com-
+by applying permutations or relabelling of symbols in         posed by d rows, d columns and d files, such that ev-
+rows or columns.
+                                                              ery entry taken from the set {0, . . . , d - 1} occurs once
+   It is simple to show that any LS(d) is equivalent to       in each row, each column and each file. For instance,
+an OA(d2, 3, d, 2) ­ see Chapter 8 in Ref. [18]. For
+example, the array OA(4, 3, 2, 2) produces a LS(2), as        OA(8, 4, 2, 3) defines a LC of size 2, where now first
+                                                              three bits (i, j, k) determine the position of a given ele-
+                                                              ment of the cube LC, while the last bit determines its
+                                                                                                                                                 3
+
+value,                                                                   III. QUANTUM LATIN ARRANGEMENTS
+
+                  000 0                                                     Recently, quantum Latin squares (QLS) [16] and
+                                                                         weakly orthogonal QLS [17] have been introduced,
+                  001 1                     1     0                      where classical symbols appearing in entries of arrange-
+                  010 1                                                  ments were extended to quantum states. These con-
+                                                                         cepts were used to define unitary error bases [16] and
+                  011 0                  0     1                         mutually unbiased bases [17]. In this section, we extend
+                              , LC =                                     those results by introducing some classes of quantum
+OA(8, 4, 2, 3) =  1  0  0  1                                             Latin arrangements, where QLS are a particular case.
+                  1  0  1  0
+                                            0     1                         The following notion of quantum Latin squares was
+                  110 0                                                  introduced by Musto and Vicary [16].
+
+                  111 1              1         0
+
+                  --- -
+                  i j k LC
+
+                                                                    (5)  Definition 1. A quantum Latin square of size d is a
+                                                                         square arrangement,
+In general, an OA(dk, k + m, d, k) defines m mutually
+orthogonal Latin hypercube (LH) of size d in dimension
+
+k, denoted MOLH(d). Figure 1 summarizes existing
+
+relations between OA and Latin arrangements.                                                               0,0 . . . 0,d-1
+
+   To emphasize the difference between the above de-                                   QLS(d) =                                                  (7)
+
+scribed standard combinatorial designs and their quan-                                                d-1,0 . . . d-1,d-1
+
+tum generalizations discussed in subsequent sections we
+
+will refer to OA, LS and MOLS and MOLC as the clas-                      composed of d2 single particle quantum states ij  Hd,
+                                                                         i, j  {0, . . . , d - 1}, such that each row and each column
+sical arrangements. An OA having r rows, N columns                       determines an orthonormal basis for a qudit system.
+
+        OA                                                                  For instance, the following example of a quantum
+                                                                         Latin square was given in Ref. [16],
+                      MOLS LS
+                      MOLC LC                                                                    0 1 2 3
+                                                                                                 3         2      1   0
+                                                                                                 -         -      +   +       ,                  (8)
+
+                                                                                                 + + - -
+
+                                                                         where two lower rows contain entangled states, ± =
+                                                                          1   (  1  ±  0),       + =   1   (i  0 + 2  3) and       - =   1   (2  0 +
+FIG. 1: Orthogonal arrays generalize some classes of com-                                                                               
+binatorial arrangements: Latin squares (LS), Latin cubes
+(LC), and mutually orthogonal LS and LC (MOLS and                          2                            5                                 5
+MOLC, respectively). These arrangements can be general-
+ized to Latin hypercubes (LH) and mutually orthogonal LH                 i 3). As a first observation, we realize that any QLS
+(MOLS), respectively. Along this work, we develop a theory
+of quantum combinatorial designs and show that quantum                   is naturally related to a tripartite pure state having
+Latin arrangements arise from QOA in the same way than
+classical Latin arrangements arise from OA.                              maximally mixed single particle reductions.
+
+                                                                         Proposition 1. A set of d2 vectors ij  Hd forms a
+                                                                         QLS(d) if and only if every single particle reduction of
+                                                                         the three qudit state
+
+                                                                                                           d-1
+
+                                                                                                  =               i j ij,                        (9)
+
+and d symbols can be associated with a pure quantum                                                        i,j=0
+state of N qudit system having r terms [3]. Each row
+of the array corresponds to a single term of the state,                  is maximally mixed.
+so left hand side of the arrangement (3) yields the un-
+normalized state of four parties                                         Proof. Let ij  Hd be the d2 entries of a QLS(d) and
+                                                                         let us define the state  = di,-j1=0 i j ij. Therefore
+
+        4,3 = 0000 + 0121 + 1022 +                                            A = TrBC 
+
+                        1110 + 1201 + 2102 +                                        =  TrBC       d-1          ijAB  ij       ij C ij        
+                                                                                                 i,j,i ,j  =0                                
+                        2220 + 2011 + 0212.       (6)
+
+This state is maximally entangled with respect to the                                  d-1                               d-1
+
+4  = 6 possible balanced bipartitions and it is called ab-                          =       ij ij BC iAi =                       iAi = Id,
+2
+                                                                                       i,j,i =0                       i,j,i =0
+
+solutely maximally entangled state, denoted AME(4, 3)                    where we used the fact that ij  Hd defines a QLS(d)
+                                                                         and denoted A, B, C for first, second and third party,
+[32]. Along the work we consider unnormalized pure
+
+states, for the sake of simplicity.
+                                                                                            4
+
+respectively. Analogously, B = Id, as we work with                       This definition reflects some desired aspects in or-
+non­normalized states. Furthermore, we have                           thogonal QLS. Indeed, it is reduced to standard defi-
+                                                                      nition of LS if the states ij belong to the computa-
+C  =  TrAB    d-1          ijij    ij ij                              tional basis. However, other fundamental ingredients
+             i,j,i ,j  =0                                             seem to be missing here. For instance, the astonishing
+                                                                      property that a pair of orthogonal QLS is not necessar-
+      d-1                                                             ily equivalent to two QLS satisfying an orthogonality
+                                                                      criteria, as we will see below. Those sets of orthog-
+   =         ij ij = Id,                                              onal QLS that cannot be separated will be called es-
+                                                                      sentially quantum Latin squares. This new concept of
+      i,j=0                                                           non-separability of combinatorial designs is analogous
+                                                                      to the non-separability of quantum states.
+and, therefore, state (9) has every single particle re-
+duction maximally mixed. The reciprocal implication                      Let us now introduce the notion of orthogonality for
+works in the reverse way.                                             QLS, which is not equivalent to orthogonality for two
+                                                                      separated quantum arrangements.
+   Let us exemplify Prop. 1 by considering the 1-
+uniform state of a three qudit system,
+
+                           d-1                                        Definition 3. A set of d2 pure quantum states i,j 
+                                                                      Hd2 arranged as
+ = Fd  Fd  Id GHZd =               lm l,m.    (10)
+
+                           l,m=0
+
+Here GHZd = dn-=10 nnn denotes a generalized GHZ                       0,0 . . .    0,d-1   (13)
+state of three subsystems with d levels each, Fd =                                      
+ld,-m1=0 lm lm is the discrete Fourier transform of size
+d containing an unimodular number  = e2i d and the                    d-1,0 . . .  d-1,d-1
+state reads
+                                                                      forms a pair of orthogonal quantum Latin squares
+                           d-1                                        (OQLS) if the following properties hold:
+
+             l,m = n(l+m) n.                  (11)                    1. The set of d2 states { i,j} are orthogonal and
+                                                                         form a basis in Hd  Hd.
+                           n=0
+
+This construction works for any d  2. The d2 states                      2. The sum of every row in the array (13),
+from Eq.(11) determine a QLS of size d, which is equiv-                      i.e. dj=-01 i,j, is a 1-uniform state.
+alent to the classical [LS(d)]lm = l + m mod d with
+l, m = 0, . . . d - 1, as the classical arrangement can be               3. The sum of every column in the array (13),
+obtained by applying the same suitable local unitary                         i.e. di=-01 i,j, is a 1-uniform state.
+
+operation to every column of the QLS. The state (10)                  Observation 2. Two OQLS composed of separable
+                                                                      states, iA,jB = iAj  iBj  for every i, j  {0, . . . , d - 1},
+is 1-uniform and it is equivalent to the three-qudit GHZ              imply than both arrangements { iAj} and { iBj } deter-
+                                                                      mine QLS, according to Definition 1.
+state, in agreement with Proposition 1. Let us general-
+
+ize this fact in the following observation.
+
+Observation 1. A QLS(d) is equivalent to a classical                     Indeed, single party reductions to A and B of the
+LS(d) if and only if one arrangement can be transformed
+into the other by applying the same local unitary oper-               states defined in items 2 and 3 above are proportional
+ation to every column.
+                                                                      to the maximally mixed state, so that every row and
+   Furthermore, note that a unitary operation U applied               every column of arrangements { iAj} and { iBj } form
+to a single column of a LS implies a controlled U op-                 an orthonormal basis. Moreover, if entries of each QLS
+eration acting on the third party of the corresponding
+three-partite 1-uniform state (see Prop. 1). As conse-                are given by elements of the computational basis then
+quence, the entanglement of the state is changed and
+the Latin arrangement is spoiled by a single column                   Definitions 1 and 3 reduces to the classical definition of
+unitary operation.
+                                                                      LS and OLS, respectively (see Section II).
+
+   The notion of weekly orthogonal QLS has been re-                      As we will show in Section IV, OQLS are closely re-
+cently introduced [17].
+                                                                      lated to 2-uniform states. In order to achieve higher
+Definition 2. A pair of QLS of size d having entries
+                                                                      classes of multipartite entanglement, i.e. k-uniformity
+{ij} and {ij} are weakly orthogonal when for every                    for k > 2, one has to generalize quantum combinatorial
+i, j  {0, . . . , d - 1}, there exists a unique tij  {0, . . . , d -  arrangements to higher dimensions. To this end, let us
+1} such that
+                                                                      go a step forward and introduce quantum Latin cubes.
+
+             d-1                              (12)                    Definition 4. A quantum Latin cube (QLC) of size d
+                                                                      is a cubic arrangement composed of d3 single particle
+                li lj  l = tij .
+                                                                      quantum pure states ijk  Hd, i, j, k  {0, . . . , d - 1},
+             l=0                                                      such that every row, every column and every file form
+
+                                                                      a set of orthogonal states.
+                                                                 5
+
+   For instance, in the case of a cubic arrangement com-         states exist only if the number of qubits is given by
+posed by qubit quantum states, i.e. d = 2, we have the           N = 2, 3, 5, 6 [1, 19, 20].
+cube (5). Let us introduce a notion of orthogonality
+between cubic arrangements.                                         As the concepts of OQLS and OQLC are settled,
+                                                                 let us define an arbitrary dimensional kind of quan-
+Definition 5. A set of d3 tri-partite pure states x,y,z          tum combinatorial arrangements, called quantum Latin
+belonging to a composed Hilbert space Hd3, arranged as           hypercubes. These quantum arrangements can be con-
+                                                                 nected to k-uniform states for N qudit systems having
+           d-1,0,0    ...             d-1,0,d-1                  d levels each for any k, N and d, as we will show in
+                                                                 Section IV.
+                               
+                                                                 Definition 6. A quantum Latin hypercube of size d
+0,0,0      ...        0,0,d-1                                    and dimension k, denoted QLH(d, k), is an arrange-
+                                                                 ment composed of dk single particle quantum states
+                                                                 i1,...,ik   Hdk, i1, . . . , ik  {0, . . . , d - 1}, such that all
+           d-1,d-1,0                  d-1,d-1,d-1                states belonging to an edge of the hypercube are orthog-
+                        ...                                      onal.
+
+                                                                    In particular, for k = 2 quantum hypercube
+                      0,d-1,d-1                                  QLH(d, 2) reduces to the square QLS(d), while for
+0,d-1,0    ...                                                   k = 3 they form a cube, QLH(d, 3) = QLC(d). For
+                                                                 instance, the state AME(8,7) with minimal support de-
+forms a triple of mutually orthogonal quantum Latin              termines an m = 4 hypercubes MOQLH of size d = 7
+cubes (MOQLC) if the following properties hold:                  in dimension k = 4, equivalent to 4 classical MOLH.
+                                                                 These four separable hypercubes can be easily found
+   1. The set of d3 states { x,y,z} are orthogonal.              from the orthogonal array OA(74, 8, 7, 4) with index
+                                                                 equal to unity, associated to the AME(8,7) state ­ see
+   2. The sum of every row in the array (5),                     Theorem 3 and Prop. 2 (i) in [3]. This state is also
+       i.e. di=-01 x,y,z, is a 1-uniform state.                  related to a maximum distance separable (MDS) code
+                                                                 [14, 21]. Furthermore, the AME(8,5) state, which has
+   3. The sum of every column in the array (5),                  non-minimal support, defines m = 4 ­ essentially quan-
+       i.e. jd=-01 x,y,z, is a 1-uniform state.                  tum ­ orthogonal Latin hypercubes in dimension k = 4,
+                                                                 with entangled entries. This state can be constructed
+   4. The sum of every file in the array (5),                    from ququint codes [22].
+       i.e. dk-=01 x,y,z, is a 1-uniform state.
+                                                                    We can extend the sets of OQLS and OQLC to sets
+   Analogously to Definition 3, if the d3 states form-           of m mutually orthogonal quantum Latin hypercubes
+ing a set of MOQLC are fully separable, i.e. xA,By,Cz  =         (MOQLH) of size d and dimension k  m. The following
+xA,y,z  xB,y,z  xC,y,z, then each set of states                  definition contains all previously defined combinatorial
+{xA,y,z}, {xB,y,z} and { xC,y,z} forms a QLS accord-             designs.
+ing to Definition 1. Furthermore, in such a case a fully
+separable MOQLC is equivalent to a classical MOLC,               Definition 7. A set of m mutually orthogonal quan-
+in the sense that one can be connected to the other by           tum Latin hypercubes of size d in dimension k, denoted
+applying local unitary operations acting in columns of           m M OQLH(d), is a k-dimensional arrangement com-
+the arrangements. This is so because any single-party            posed of m-qudit states i1,...,ik   Hdm, i1, . . . , im 
+orthonormal basis can be transformed into the com-               {0, . . . , d - 1} such that the following properties hold:
+putational basis by applying a suitable local unitary
+transformation. Also, if the states forming the cube (5)            1. The set of dk states { i1,...,ik } are orthogonal.
+are biseparable with respect to a given partition, e.g.
+xA,By,Cz  = xA,y,z xB,Cy,z for every x, y, z  {0, . . . , d-1},     2. The sum of d states belonging to the same edge of
+then the single-party arrangement { xA,y,z} defines a                   the hypercube, i.e. dis-=10 i1,...,is,...,im  for every
+QLC according to Definition 5. It is important here to                  1  s  m, forms a 1-uniform state.
+note that the bipartite arrangement { xB,Cy,z} not nec-
+essarily forms a pair of OQLC. This surprising fact is              In particular, a set of m MOLS are also MOQLS,
+closely related to the lack of some classes of multipar-         e.g. the classical arrangements (3) agree Definition 7.
+tite absolutely maximal entanglement, e.g. AME(N ,2)             In Section IV, we introduce a suitable tool to gener-
+                                                                 ate quantum Latin arrangements, called quantum or-
+                                                                 thogonal arrays, and also establish its connection with
+                                                                 quantum Latin arrangements.
+                                                                                         6
+
+    A. Bounds for MOQLH                                     generate infinitely many classes of k-uniform states and
+                                                            absolutely maximally entangled states, in particular.
+
+   Let us now study upper bounds for the maximal num-       Definition 8. A quantum orthogonal array
+
+ber of classical and quantum Latin arrangements. The        QOA(r, N, d, k) is an arrangement consisting of r
+                                                            rows composed by N -partite normalized pure quantum
+theory of orthogonal arrays provides a bound [23] for the   states j  HdN , having d internal levels each, such
+maximal number of columns of an OA(dk, 2 + mC , d, k),      that
+that has index unity. Therefore, it is easy to derive an
+                                                               r-1                       (16)
+upper bound for the maximal allowed number mC of
+classical MOLH of size d and dimension k:                   k Tri1,...,iN-k j j = r Ik,
+
+           k  -1     if d  k                                   j=0
+           +  k-     if d > k  3
+mC      d  +  k-  4  in all other cases.  (14)              for every subset of N - k parties {i1, . . . , iN-k}.
+        d         3
+                                                               In words, a QOA is an arrangement having N
+For example, in dimension k = 2 we have that m MOLS         columns, possibly entangled, such that every reduction
+of size d can only exist for mC  d - 1, for any d  2.       to k columns defines a Positive Operator Valued Mea-
+The upper bound m = d - 1 can be saturated for d be-        sure (POVM). We recall that a POVM is a set of pos-
+ing a prime power number. These results, well-known         itive semidefinite operators such that they sum up to
+in standard combinatorics, motivate us to derive simi-      identity, determining a generalized quantum measure-
+lar results for quantum Latin arrangements. However,        ment [24].
+derivation of such a generalized bound requires solving a
+complicated optimization problem formalized by Scott           We can also provide a connection to error correc-
+­ see Eqs.(39)­(41) in Ref. [1]. Given the set of pa-       tion codes that suggest us to consider generalized mea-
+rameters N, d, k (n, D, d in the original notation) these   surements instead of projective measurements in QOA.
+equations can be solved by considering linear program-      Note that any AME state (or k-uniform state) can
+ming techniques. The particular case k = N 2, for           be related to a certain quantum error correction code
+which the arrangements are associated to AME states,        [1]. In particular, an AME state of N parties with
+can be analytically solved. Therefore, we are able to       local dimension d, corresponds to a quantum code ­
+provide an analytic bound for the maximal number mQ         which can be considered as an injective mapping from
+of MOQLH in the case of maximal possible dimension          the space of K = 1 messages to a subset C of the
+k = N 2 as follows:                                         set of codewords with length N ­ often denoted by
+                                                            ((N, K = 1, D = N 2 + 1))d. In this notation, the pa-
+mQ        2(d2 - 1) if N is even          (15)              rameter D is the distance of the code, i.e. the minimal
+        2d(d + 1) - 1 if N is odd.                          number of local operations performed on a single qudit
+                                                            that are needed to create a non-zero overlap between
+For instance, for N = 4 and k = 2 we have that              two codewords [25]. Knill-Laflamme theorem [26] im-
+mQ  2(d2 - 1) MOQLS exist for any size d, which is          plies that a subspace C of the Hilbert space H = Cd N
+2(d+1) times larger than the classical bound mC  d-1.       generates an error correcting quantum code, if there
+It is important to note that bounds (15) are not tight,     exist recovery operators R1, R2, . . . such that for any
+                                                            state  with support in C and any collection of er-
+as the bounds provided by Scott [1] are not tight ­ see
+                                                            ror operators A1, A2, . . . with e EeEe = 1, we have
+also [20].                                                  r,e RrEeEeRr =   1. In this case R1, R2, . . . are a
+
+   Inequalities (14) and (15) can be useful to detect gen-  finite sequence of operators in H satisfying the relation
+uine quantumness in MOQLH. In general, given a set
+of m MOQLH it is hard to detect inequivalence to a          r RrRr = 1. This theorem combined with the fact
+classical set of MOLS. Typically, such kind of compari-
+son would require to consider a full set of entanglement    that an AME state yields an error correction code al-
+invariants. However, for those cases where m > mC it        lows us to define quantum orthogonal arrays in a way
+is ensured that a MOQLH is essentially quantum. For         that every reduction produces a POVM.
+instance, a single LS of size two exists and there are no
+two QOLS of size two. Surprisingly, there exists three         Definition 8 forms a natural extension of the clas-
+entangled MOQLS of size two exist, as we will show in
+Section IV.                                                 sical concept of orthogonal arrays to quantum theory:
+                                                            the classical digits from (0, . . . , d - 1) are generalized to
+    IV. QUANTUM ORTHOGONAL ARRAYS                           quantum states from Hd, while the classical concept of
+                                                            subsets of columns are replaced by partial trace.
+   In this section, we introduce quantum orthogonal ar-
+rays. This concept allows us to derive a simple rule to        From now on, we assume that columns of quantum
+
+                                                            arrangements are connected by the Kronecker product.
+
+                                                            Also, QOA having the minimal possible number of rows,
+                                                            i.e. r = dk, are called index unity, as occurs in the
+                                                            classical case.
+
+                                                               Let us introduce equivalent classes of QOA as a nat-
+
+                                                            ural generalization of its classical counterpart, defined
+                                                                                                              7
+
+in Section II. Two QOA are equivalent if one can trans-        As we have seen in Section II, OLS arise from OA.
+form one arrangement into the other one by applying         First two columns of the OA provide address to entries
+suitable local unitary operations to columns and per-       of the first and second LS, whose values are determined
+mutation of rows or columns. Note that permutation of       by the third and fourth column of the OA, see Eq. (3).
+columns in quantum states produce states inequivalent       In the same way, from QOA(4, 5, 2, 2) of Eq.(18) we de-
+under LOCC, in general. Nevertheless, as interchange        rive three MOQLS of size 2, which are essentially quan-
+of particles does not change the amount of entanglement     tum. A triple of mutually orthogonal quantum Latin
+in quantum states, from now on we will restrict our         squares reads,
+attention to QOA inequivalent under swap operations.
+Note that the only allowed local unitary operations in      M OQLS(2) =              0 +      1  +  .         (19)
+classical OA are permutation matrices, equivalent to                                 1 -      0  -
+relabelling of symbols. In contrast to quantum Latin
+arrangements, in QOA we are allowed to apply any lo-        First two columns of QOA (18) address entries of the
+cal unitary operation to any column without spoiling        three MOQLS (19). Note that these three MOQLS are
+the orthogonal array. To illustrate these ideas let us      entangled, which is a direct consequence of the fact that
+consider the following example:                             QOA (18) is not equivalent to a classical one. Indeed,
+                                                            QOA (18) contains entangled columns. According to
+(I  x)                   0  0    =  0  1  ,                 the results shown in Section III, a single party arrange-
+                         1  1       1  0                    ment belonging to a set of MOQLS determines a QLS,
+                                                            what can be seen from Eq.(19) after tracing out second
+where x = {{0, 1}, {1, 0}} is the Pauli shift operator. In  and third party. However, the bipartite arrangement
+this way, we obtain two equivalent classical OA. Instead,   obtained from taking partial trace over the first subsys-
+                                                            tem of the QOA (19), i.e.
+by applying the Hadamard gate H = {{1, 1}, {1, -1}} to
+the second column, i.e.,
+
+                 (I  H)  0  0    =  0  +  ,     (17)
+                         1  1       1  -
+
+with ± = 0± 1, we obtain a QOA which is equivalent          +                        +     ,                  (20)
+under local unitary operations to a classical OA. The       -                        -
+
+simplest essentially quantum orthogonal array consists
+
+of five columns,
+
+                              0 0 0 +
+                              0     1  1  +
+QOA(4, 5, 2, 2) =             1     0  1  -  ,  (18)        is not a pair of orthogonal QLS. This is simple to ob-
+                                                            serve if we take into account Definition 3. Indeed, the
+                              1 1 0 -                       sum of every column of the arrangement (20) deter-
+                                                            mines a 1-uniform state but sum of every row gives
+                                                            a separable state. It is possible to prove that such
+where, ± = ( 00± 11) 2 and ± = ( 01± 10) 2                  QOA(r, 4, 2, 2) does not exist for any r  N, which is
+                                                            related to the fact that an AME(4, 2) state does not
+denote the Bell basis. To emphasize that some of            exist [27].
+
+these columns are separable (classical) and some of            As a further example, we consider the following array
+                                                            consisting of three classical and three quantum columns,
+them are entangled (quantum), we shall also write
+
+QOA(4, 3C + 2Q, 2, 2), as the second argument denotes
+
+three classical and two quantum columns. Note that
+
+the number of classical and quantum columns, i.e. NC
+
+and NQ such that N = NC + NQ, are invariant un-
+der local unitary operations acting on columns of the
+
+QOA. Moreover, a QOA is equivalent to a classical OA
+
+if and only if NQ = 0, thus also implying a classical                                0 0 0 GHZ000
+
+set of MOLS and a classical error correction code [18].                              0 0 1 GHZ001
+
+Roughly speaking, parameter NQ quantifies how much                                   0 1 0 GHZ010
+quantum is a given QOA and its related MOQLS and                                     0  1     1  GH Z011 
+                                                                                     1  0     0  GH Z100 
+error correction code. As a further comment, note that      QOA(8, 3C + 3Q, 2, 3) =                        ,  (21)
+
+every reduction to two columns of the arrangement (18)                               1 0 1 GHZ101
+
+form a POVM, where partial trace should be considered                                1 1 0 GHZ110
+
+for entangled columns. The fact that QOA (18) is not                                 1 1 1 GHZ111
+
+equivalent to a classical OA is in correspondence with
+
+the fact that AME(5,2) state cannot be written as a
+
+convex combination of elements of the 5-qubit compu-
+
+tational basis.                                             that produces three MOQLC of size 2:
+                                                             8
+
+M OQLC(2) =                                GH Z101           is not equivalent to a QOA(r, 3, 2, 1) for any r. This
+                 GH Z100                                     is so because OA (26) does not produce a 1-uniform
+                                                             state and, by definition, any QOA produces at least a 1-
+GH Z000                       GH Z001                        uniform state. The key difference existing between clas-
+                                                             sical and quantum OA relies on the fact that the action
+                                                     (22)    of removing columns in classical OA is not equivalent to
+                                                             taking the partial trace in the quantum case. Precisely,
+          GH Z110                          GH Z111           these operations are equivalent only if the orthogonal
+                                                             array considered is irredundant. Furthermore, the jux-
+GH Z010                       GH Z011                        taposition of two OA is still an OA, whereas the same
+                                                             statement does not hold for QOA. This is connected to
+Here, the tri-partite orthonormal basis is composed by       the fact that the sum of two k-uniform states is not nec-
+eight states locally equivalent to the 3-qubit GHZ state,    essarily a k-uniform (see in Section VI). Nonetheless, all
+GHZ = 000 + 111. These states form an orthonor-              classical OA(dk, 2 + m, d, 2), associated to m mutually
+mal basis in H8 = H2  H2  H2,                                orthogonal hypercubes size d are irredundant [3]. Thus,
+                                                             any set of m mutually orthogonal Latin hypercubes, in
+GHZijk = (-1)ijk i  j  k GHZ,                        (23)    particular any set of m MOQLS, is linked to a QOA ­
+                                                             see Fig. 2. As a natural generalization of this result,
+where i, j, k = {0, 1} and 0 and 1 represent the Pauli       we have the following proposition.
+matrices x and z, respectively. Global phases given
+by ijk = 1 if i = j = k and ijk = 0 otherwise are added      Proposition 3. A QOA(dk, k + m, d, k) generates m
+to states (23) forming the GHZ basis, in such a way that     MOQLH of size d in dimension k.
+
+the construction (22) forms a quantum Latin cube.               We generate MOQLH from QOA in the same way
+                                                             than MOLH arise from classical OA. That is, first k
+   Let us show that a QOA(r, N, d, k) determines a k-        classical columns of a QOA address the location of en-
+uniform state of N qudits, in the same way as an irre-       tries and the remaining m columns determine the values
+                                                             of every entry of the quantum Latin arrangement.
+dundant OA(r, N, d, k) implies a k-uniform state of N
+subsystems with d levels each [3].                              Let us discuss some important open issues. The
+                                                             lowest dimensional open case for MOQLS occurs for
+Proposition 2. The sum of rows of a QOA(r, N, d, k)          k = m = 2 and d = 6, that is, two OQLS of size six. It is
+produces a k-uniform state of a quantum system com-          well-known that the classical problem of 36 officers of
+                                                             Euler has no solution [30], as there are no orthogonal
+posed of N parties with d levels each.                       Latin squares of order six. After an exhaustive numeri-
+                                                             cal exploration we are tempted to advance the following
+Proof. Every reduction to k columns of a                     conjecture.
+
+QOA(r, N, d, k) defines a POVM, and thus the                 Conjecture 1. Two orthogonal QLS of size 6 do not
+sum of its elements produces the identity operator.          exist.
+
+   For instance, QOA(4, 5, 2, 2) of Eq.(18), related to the     This conjecture is equivalent to say that the famous
+squares (19), produces the 2­uniform five-qubit state        problem of Euler has no solution also in the generalized
+                                                             quantum setup, as 36 officers are now allowed to be
+[28]                                                         described by entangled quantum states.
+
+AME(5, 2) = 000 + + 011 + +                                     It also would imply a negative answer to the existence
+                                                             of AME state for a system composed of four systems
+             101 - + 110 -.                          (24)    with 6 levels each ­ compare related studies in Refs.
+                                                             [3, 12]. The existence of AME(4,6) state currently rep-
+Furthermore, the array QOA(8, 6, 2, 3) presented in          resents the lowest dimensional open case, and the only
+Eq.(21), and related to the cube (22), produces the          open case in the family of states AME(4,d). We re-
+                                                             call that AME(4,d) exist for any d  2, 6. Indeed, all
+AME state for six-qubit systems [29],                        of these states have minimal support and can be eas-
+                                                             ily generated from two classical MOLS(d), equivalently
+                           1                                 from OA(d2,4,d,2) [3].
+
+AME(6, 2) =                   x, y, z GHZxyz. (25)              Let us now relate quantum Latin arrangements de-
+                                                             fined through QOA with those established in Definition
+             x,y,z=0                                         7. The special subset of MOQLH satisfying Definition
+
+Proposition 2 reveals that QOA generalizes the notion
+of irredundant OA and not the entire set of OA. For
+instance, the non-irredundant classical array,
+
+                              000
+
+          OA(4, 3, 2, 1) =    0  1      0  ,         (26)
+                              1  0      1
+
+                              111
+                                                              9
+
+7 produce highly entangled k-uniform states, (e.g. clus-      C = k - 1 comes straight from Property 2 in Defini-
+ter states), robust under the presence of a noisy envi-       tion 7. By the same reason, we have P  k, as an
+ronment. Indeed, we might interpret the hyper-faces           additional measurement may possibly destroy the 1-
+of MOQLS as a protection of multipartite entangle-            uniformity of the remaining m-partite entangled states
+ment contained in lower dimensional faces of the hy-           = di1-,1...,ik=0 i1,...,im .
+percube. For instance, the generalized, N ­qudit GHZ
+state, id=-01 iN , defines the following set of N MO-            For instance, the state AME(5,2) defined in (24), con-
+QLH of size d defined in dimension k = 1:                     structed through MOQLS (19), satisfies C = 1, and de-
+                                                              fines a 1-dimensional subspace protected under deco-
+0, . . . , 0 - - 1, . . . , 1 - - d - 1, . . . , d - 1. (27)  herence [28].
+
+N      N                             N                           Let us summarize some important connections exist-
+                                                              ing between classical and quantum arrangements and
+Here, the double line (--) denotes edges in the same          k-uniform states derived along this section. First, we
+way as depicted before, c.f. Definition 5. Arrange-           start considering previously known connections. The
+ment (27) has a unique 1-dimensional face, evidencing         following standard ('classical') notions are equivalent:
+fragility of entanglement of GHZ states with respect to
+the noisy environment. On the other hand, the square             1. QOA with fully separable columns ( OA)
+(13) produces a state having a higher robustness, as the             [e.g. QOA(9, 4C +0Q, 3, 2) OA(9,4,3,2) in Eq.(3)]
+square transforms to an edge under the presence of a lo-
+cal measurement on any of its parties. For instance, the         2. Sets of m separable MOQLH(d) in dimension k
+5-qubit state produced by three MOQLS of size d = 2,                 ( MOLH) [e.g. classical LSA and LSB in Eq.(3)]
+see Eq.(19), defines a perfect code for quantum error
+correction [28].                                                 3. N qudit k-uniform states with minimal support
+
+   In order to understand robustness of entanglement                 [e.g. AME(4,3) state in Eq.(6)]
+produced by states coming from Definition 7, we need
+to recall two quantifiers of robustness [31]:                 Here, the symbol  denotes equivalence under local uni-
+                                                              tary operations applied to columns of an array. Connec-
+Maximum connectedness (C): a multipartite quantum             tion 1 -2 is well known in mathematics since the early
+state is maximally connected if any two qudits can be         times of orthogonal arrays theory ­ see Chapter 8 in
+                                                              Ref. [18]. Connections 1 -3 and 2 -3 have been recently
+projected, with certainty, into a Bell state by imple-        established, see Refs. [3] and [10], respectively. Fur-
+                                                              thermore, in the case of N = 2k there exists a link be-
+menting local measurements on the complementary sub-          tween AME states and multi-unitary permutation ma-
+                                                              trices [10].
+set of parties.
+                                                                 In a similar manner, the following generalized ('quan-
+Persistency of entanglement (P): the minimal number           tum') notions are equivalent,
+of local measurements to be implemented such that,
+                                                                 a. QOA with entangled columns ( OA)
+for all measurement outcomes, the state is completely                [e.g. Eqs.(18) and (21)]
+
+disentangled.                                                     b. Entangled MOQLH ( fully separable MOQLH)
+                                                                     [e.g. Eqs. (19)]
+   Now we are in position to establish the following re-
+sult.                                                             c. N qudit k-uniform states with non-minimal sup-
+                                                                     port. ( to minimal support states)
+Proposition 4. A set of m MOQLH { i1,...,im } of                     [e.g. Eqs.(24) and (25)]
+size d defined in dimension k, composed by dk states
+of m qudit systems having d levels each, defines a k-         The above relations a-b, a-c and b-c form a novel con-
+uniform state for N = k + m qudit systems, given by           tribution of the present work. A further connection to
+                                                              general multi-unitary matrices occurs when N = 2k [10].
+       d-1
+                                                                 Note that a QOA having at least one pair of entan-
+    =                 i1, . . . , ik i1,...,im .  (28)        gled columns necessarily implies existence of entangled
+                                                              OQLS that cannot be separated, in the same way as
+       i1 ,...,ik =0                                          entangled states cannot be represented as the tensor
+                                                              product of two single party pure states.
+Even more, if k  k subsystems belonging to the first k
+
+qudits are measured then the remaining entangled state
+
+is (k - k)-uniform. In particular, if a state  can be
+                                  N
+written in the form (28) for its  k  possible bipartitions
+
+of k parties out of N then it has maximum connected-
+
+ness C = k - 1 and persistency of entanglement P  k.
+
+Proof. The state  defined for N = k + m subsystems
+with d levels each is k-uniform, since the following two
+
+facts hold: (i) the set of m MOQLH defined in dimen-
+sion k define a QOA(dk, N, d, k) and (ii) Prop. 2 ap-
+
+plies. The fact that maximum connectedness is at least
+                                                                                                                      10
+
+                                     QOA                               rangement
+
+OA                   MOLS                                                         A 0, 0 . . . A 0, d - 1
+                                 LS  QLS MOQLS                                      
+                                                                                                                   ,  (31)
+
+                                                                                  A d - 1, 0 . . . A d - 1, d - 1
+
+                     MOLC        LC  QLC MOQLC                         forms a pair of QLS. In particular, A is a 2-unitary per-
+                                                                       mutation matrix if and only if the arrangement (31) is a
+FIG. 2: Generalization of orthogonal arrays (OA) to quan-              classical MOLS(d). This implies that a matrix A being
+tum orthogonal arrays (QOA). This extension allows us to               2-unitary but not permutation defines a quantum QOA.
+naturally generalize some classical arrangements to quan-              Even more, if the QOA is not equivalent under LOCC
+tum mechanics: Quantum Latin squares (QLS), Quantum                    to a QOA having associated a permutation matrix A
+Latin cubes (QLC) and Mutually orthogonal quantum ar-                  then the QOA is essentially quantum. This is the case
+rangements (MOQLS and MOQLC).                                          of the essentially quantum array QOA(4, 3C + 2Q, 2, 2),
+                                                                       presented in Eq.(18). In general, A is a k-unitary per-
+V. QOA AND MULTIUNITARY MATRICES                                       mutation matrix if and only if the state  defined by
+                                                                       (30) is an AME(2k, d) state with a minimal support.
+   Let us consider a quantum system consisting of N =
+2k parties having d level systems each, where k  1 and                    In the same way, a 3-unitary matrix of size d3 defines
+the system is prepared in the pure state                               a set of 3 MOQLC. As an interesting observation, from
+                                                                       Eq.(30) we realize that any AME(2k, d) state can be
+                                                                       associated with a QOA having at least NC = k classical
+                                                                       columns and the minimal possible number of rows r =
+                                                                       dk, i.e., it always has index unity.
+
+ =                 a n1,...,nk n1, . . . , nk, 1, . . . , k,     (29)     Let us generalise these finding in the following propo-
+         n1,...,nk 1,...,k                                             sition.
+         1 ,...,k
+                                                                       Proposition 5. A a k-unitary matrix A of order dk
+where every sum goes from 0 to d - 1. The matrix                       defines m = 2k MOQLH of size d in dimension k. Even
+                                                                       more, if A is a permutation matrix then the MOQLH
+(A) n1,...,nk = n1, . . . , nk A 1, . . . , k = a n1,...,nk ,          are equivalent to a classical set of MOLH.
+         1 ,...,k                    1 ,...,k
+                                                                       Proof. A k-unitary matrix A of size dk defines an AME
+is called k-unitary if it is unitary for all possible            2k    state composed by N = 2k subsystems with d levels
+                                                                 k     each. Due to Proposition 2 such a state defines a
+reordering of its indices, corresponding to all possible               QOA(dk, 2k, d, k) and according to Propostion 3 implies
+                                                                       a MOQLH of size d in dimension k. The last implication
+choices of k indices out of 2k. Matrices k-unitary for                 was already proven in Ref. [10].
+
+k > 1 are called multiunitary [10]. Furthermore, mul-
+
+tiunitary matrices are one-to-one connected with perfect
+
+tensors [7], which play an important role in construc-
+
+tion of holographic codes.
+
+   For instance, a matrix A is 2-unitary if A, AT2 and                    In terms of bipartite quantum gates [34], the fact that
+AR are unitary, where T2 and R stand for partial trans-                the classical problem of 36 officers has no solution, im-
+                                                                       plies that there is no multi-unitary permutation matrix
+position and reshuffling operations, respectively ­ see                of size 62 = 36. That is, there is no permutation matrix
+                                                                       P36 of order 36 such that its partial transpose P3T62 and
+Appendix 2 in Ref. [10]. As a remarkable property, a                   its reshuffling P3R6 are both unitary (for an explicit def-
+                                                                       inition of T2 and R see Appendix B in Ref. [10]). As
+matrix A is k-unitary if and only if the state (29) is                 a generalization to quantum mechanics, there exists a
+                                                                       solution of 36 quantum officers of Euler if and only if
+AME(2k, d).                                                            a multi-unitary matrix of size 36 exists. Multi-unitary
+   A multiunitary matrix A of size dk allows us to write a             matrices are relevant in quantum information theory as
+                                                                       they saturate the upper bound of the entangling power
+multipartite pure state as the action of a non-local gate              [10, 35, 36]. We remark that on one hand Conjecture
+                                                                       1 is consistent with earlier observations by Clarisse et
+acting on k parties over a generalized Bell like-state,                al. [34] and by recent numerical investigations [37­39].
+                                                                       On the other hand, existence of AME(4,6) state cannot
+that is                                                                be excluded by applying the currently known bounds
+                                                                       for AME states [1, 20, 40], so this interesting problem
+ =                 Idk  A n1, . . . , nk n1, . . . , nk                remains still open.
+         n1 ,...,nk
+
+         = Idk  A                n1, . . . , nk n1, . . . , nk.  (30)
+
+                     n1 ,...,nk
+
+For any AME state , the operator A is a non-local
+k-unitary gate acting on k parties. Furthermore, if A
+
+is a 2-unitary matrix of size d2, then the quantum ar-
+                                                                              11
+
+VI. AME STATES FROM QUANTUM                                Proof. Proof of (A) follows from two facts: (i) every
+           ORTHOGONAL ARRAYS                               subset of two columns produces an orthonormal basis
+                                                           (ii) every reduction to three columns contains orthogo-
+   As we have seen in Proposition 2, quantum arrays        nal rows. These conditions ensure that every reduction
+                                                           to two columns produces a POVM. These two prop-
+QOA(r, N, d, k) imply existence of k-uniform states for    erties are an extension of the so-called uniformity and
+N qudit systems having d levels each. In this section,     irredundancy, considered to construct k-uniform states
+                                                           from classical OA (see Section IV in Ref. [3]). Equiv-
+we derive k-uniform states with maximal possible value     alence between (A) and (C) follows directly from Pro-
+                                                           postion 2, while the last relation between (A) and (B)
+k = N 2 for N = 5 and arbitrary d  2 from QOA.             can be obtained by Propostion 3.
+Those states determine AME states for 5-qudit systems.
+                                                              For instance, in the case of d = 2, this construction
+   Let us present a simple construction for AME(5, d)      reduces to QOA (18), MOQLS (19) and AME(5,2) state
+                                                           (24). Note that the QOA (34) has its last two columns
+states for every d  2 derived from QOA. These states       entangled, implying that MOQLS (35) are necessarily
+are known to exist [41] but its explicit closed form has   entangled and AME state (36) does not have minimal
+                                                           support. This is consistent with the summary of results
+not been presented before, as far as we know. We first     presented at the end of Section IV.
+
+define the state
+
+                           d-1
+
+AME(3, d) = i, j, i + j ,                          (32)
+
+                           i=0
+
+which has associated a classical array IrOA(d2, 3, d, 1).  Observation 3. QOA allow us to add a classical col-
+Heres and from now on, sums inside kets is understood      umn to arrangement (34) in order to define the follow-
+                                                           ing 2-uniform states of 6 qudits, i.e.,
+to be modulo d. By considering this state and the
+                                                                               d-1
+generalized Bell basis for 2-qudit systems, we are go-
+ing to construct a QOA composed of 5 columns and d2        (6, d) = i, j, i + j, i + 2j i,j , (37)
+rows that defines an AME(5, d) state for every integer
+d. The first three classical columns of the quantum ar-                       i,j=0
+
+rangement are induced by the state (32), whereas the       where d is an odd prime number and both sums in kets
+                                                           are taken modulo d.
+remaining two essentially quantum columns are given
+                                                           When d is a prime power number, it is convenient to use
+by elements of the Bell basis                              a polynomial representation based on irreducible polyno-
+                                                           mials. In such cases, the 2-uniform states of 6 qubits
+                 d-1                               (33)    can be written as
+
+     i,j = il l + j, l ,                                                                        d-1
+
+                  l=0                                                  (6, d) = i, j, i + j, i + a1j i,j ,
+
+where  = e2i d. We are now in position to establish                                            i,j=0
+the following result.
+
+Proposition 6. The following three existing quantum        where a1 is the first element of the finite set using the
+objects, determined by a collection of d2 states i,j       polynomial representation for which a1  0, 1.
+Hd2 are equivalent:
+                                                              Here, note that the classical and quantum parts of the
+ (A) QOA(d2, 3C + 2Q, d, 2)                                underlying QOA are composed of four and two columns,
+                                                           respectively. It is simple to check that this arrangement
+0                  0         0  0,0                        is a QOA(d2, 4C + 2Q, d, 2).
+0                  1         1  0,1
+                                     .             (34)       In the constructions presented above, the key point
+                                                           was to produce a QOA from combining a classical OA
+d - 1 d - 1 d - 2 d-1,d-1                                  and an orthonormal basis composed of generalized Bell
+                                                           states. It is simple to realize that multiplication of
+(B) Triple of MOQLS of size d                              quantum columns produce another QOA having a larger
+                                                           number of columns. For example, the QOA (18) can be
+0 0,0 . . . d - 1 0,d-1                                    extended by considering m copies of the quantum part
+                                                           in the following way:
+                                                .  (35)
+
+d - 1 d-1,0 . . . d - 2 d-1,d-1
+
+(C) Quantum state
+
+                                                           1 1 1 + . . . +
+
+                      d-1                                  0 0 1 - . . . -
+
+AME(5, d) =                  i, j, i + j i,j ,     (36)    0 1 0 + . . . + ,  (38)
+
+                      i,j=0                                1 0 0 - . . . -
+
+for any integer d  2.                                      m
+                                                                 12
+
+which produces a 2-uniform state of 3 + 2m qubit sys-            III. Moreover, we derived quantum Latin arrangements
+tems. Furthermore, constructions (36) and (39) can be            from QOA in the same way as classical Latin arrange-
+                                                                 ments can be obtained from classical OA ­ see Prop.
+generalized in the same way. That is, we construct 2-            3.
+
+uniform states for an odd number of N = 5 + 2m qudits               Our findings allowed us to realize that a pair of or-
+                                                                 thogonal quantum Latin arrangements not necessarily
+                     d-1                                         implies existence of two separated arrangements satisfy-
+                                                                 ing an orthogonality criteria. Indeed, orthogonal Latin
+       (5 + m, d) =         i, j, i + j i,j  i,j,                arrangements can be entangled in the same way as quan-
+                                                                 tum states are entangled ­ see for instance Eqs.(19) and
+                     i,j=0                                       (22). This astonishing property is one-to-one related
+                                                                 to the fact that columns of QOA can be entangled ­
+                                   m                             see Eqs.(18) and (21). This turned out to be a crucial
+                                                                 property in order to reproduce some classes of highly en-
+and also 2-uniform states for an even number of N =              tangled multipartite states, so-called AME states with
+6 + 2m qudits                                                    non-minimal support, for instance the states AME(5,2)
+                                                                 and AME(6,2) consisting of five and six qubits, see Eqs.
+              d-1                                                (24) and (25), respectively.
+
+(6 + m, d) =         i, j, i + j, i + 2j i,j  i,j,                  Furthermore, QOA define k-uniform states ­ see
+                                                                 Proposition 2. We demonstrated that k-uniform states
+              i,j=0                                              constructed from quantum Latin arrangements have
+                                                                 high persistency of entanglement, which makes them
+                                      m                          ideal candidates for quantum information protocols ­
+                                                                 see Prop. 4. We also established a link between multi-
+where d is a prime number. As we described in Eq. (39),          unitary matrices and mutually orthogonal Latin ar-
+when d is a prime power we should consider the set of            rangements, see Prop. 5.
+polynomial representation of the finite sets. For these
+constructions it is straightforward to check that every             We constructed three genuinely entangled MOQLS of
+reduction to two parties forms a POVM.                           size d, QOA composed of five columns and an arbitrary
+                                                                 number d of internal levels and AME states for five par-
+   We recently learned that QOA composed by six                  ties with d levels each, for every d  2 ­ see Proposition
+columns exist for any prime number of levels d. By               6. This result evidences the usefulness of the quantum
+using qudit graph states [9], the following solution can         combinatorial designs introduced along the work.
+be found [42] for any prime number of levels d:
+                                                                    Fig. 3 summarizes the relations existing between
+                     d-1                                         the studied concepts and the most relevant results de-
+                                                                 rived along the work. On one hand, we proposed new
+AM E(6, d) =                       i1, i2, i3 i1,i2,i3  ,  (39)  mathematical tools and described original techniques to
+                                                                 construct multipartite quantum states with remarkable
+                    i1 ,i2 ,i3 =0                                properties. On the other hand, we established some
+                                                                 further links between problems and objects studied in
+where                                                            classical combinatorics and quantum theory. We are
+                                                                 tempted to believe that such an approach might be
+                     d-1           Ai1,...,i6 i4, i5, i6,        fruitful in future as it can lead to further development
+                                                                 of 'quantum combinatorics' ­ a branch of mathemat-
+       i1,i2,i3  =                                         (40)  ics which investigates various arrangements composed
+                                                                 of elements of the continuous and connected space of
+                    i4 ,i5 ,i6 =0                                d-dimensional quantum states instead of elements of a
+                                                                 discrete set containing d elements.
+with  = e2i d and
+                                                                                          Acknowledgements
+Ai1,...,i6 = i1i2 + i2i3 + i3i4 + i4i5 + i5i6 + i6i1
+                                                                    It is a pleasure to thank Arul Lakshminarayan, Zbig-
+       +i1i3 + i4i6 + i2i5.                                (41)  niew Puchala and Wojciech Bruzda for letting us know
+                                                                 about their attempts to find 2­unitary matrices of
+Note that these states determine the d3 entries of               size 36. We thank also to Antonio Ac´in, Christian
+                                                                 Gogolin, Markus Grassl, Felix Huber, Markus Johans-
+three MOQLC of a prime size d. Furthermore, these                son, Felix Pollock, Arnau Riera, Jens Siewert and Niko-
+                                                                 lai Wyderka for valuable discussion on quantum or-
+states also imply the existence of a 3-unitary com-
+plex Hadamard matrix of size d3 whose entries are
+given by Mµ, = Aµ, , where µ = d2i1 + di2 + i3 and
+ = d2i4 + di5 + i6, with µ,  = 0 . . . d3 - 1.
+
+       VII. SUMMARY AND CONCLUSIONS
+
+   A generalization of classical combinatorial arrange-
+ments to quantum mechanics has been established. We
+introduced the notion of quantum Latin squares (QLS),
+quantum Latin cubes (QLC), quantum Latin hyper-
+cubes (QLH) and established a suitable notion of or-
+thogonality between them ­ see Section III. We also
+introduced the notion of quantum orthogonal arrays
+(QOA) in Section IV, that generalizes all the classical
+and quantum arrangements studied in Sections II and
+                                                                                                                           13
+
+MOQLH (Def. 7)                       Prop. 4                    k-uniform states
+                                     Ref. [3]                         (Ref. [1])
+MOQLS     MOLS         MOLH
+(Def. 3)  MOLC  (S. II & Ref. [18])                          Minimal support
+                                                             k-uniform states
+MOQLC
+(Def. 5)
+
+Prop. 3
+                            Ref. [18]
+                                                                                Ref. [10]
+                                                                                                                Ref. [10]
+
+                       IrOA          Ref. [10]                     Multi-unitary
+                (S. II & Ref. [3])                           permutation matrices
+
+ QOA                                                          Multi-unitary matrices
+(Def. 8)                                                               (Ref. [10])
+
+                                     Prop. 5
+
+FIG. 3: Connection between the quantum combinatorial arrangements introduced in this work, i.e. mutually orthogo-
+nal quantum Latin arrangements (see Section III) and quantum orthogonal arrays (see Section IV). This also shows the
+connections existing between our findings, k-uniform states and multi-unitary matrices.
+
+thogonal arrays, AME states and bi-partite unitary           der the project No. 56033. Z. R. acknowledges sup-
+quantum gates that maximize the entangling power.            port from the Spanish MINECO (QIBEQI FIS2016-
+We are also grateful to the kind hospitality of Cen-         80773-P and Severo Ochoa SEV-2015-0522), Fundacio
+tro de Ciencias Pedro Pascual, Benasque, Spain, dur-         Cellex, Generalitat de Catalunya (CERCA Program),
+ing the Workshop on Multipartite Entanglement, May           and ERC CoG QITBOX. S. D. M. is supported by
+2016, where this project started. D. G. and K. Z .           the ERC (Advanced Grant IRQUAT, project number
+are supported by the Narodowe Centrum Nauki un-              ERC-267386), Spanish MINECO FIS2013-40627-P and
+der the project number DEC- 2015/18/A/ST2/00274              FIS2016-80681-P (AEI/FEDER, UE) and Generalitat
+(Poland) and by the John Templeton Foundation un-            de Catalunya CIRIT 2014-SGR-966.
+
+[1] A. J. Scott, Multipartite entanglement, quantum-error-         for the bulk/boundary correspondence, JHEP 06, 149
+    correcting codes, and entangling power of quantum evo-         (2015).
+    lutions, Phys. Rev. A 69, 052330 (2004).                  [8] M. Hein, J. Eisert, H.J. Briegel, Multi-party entangle-
+                                                                   ment in graph states, Phys. Rev. A 69, 062311 (2004).
+[2] L.Arnaud, N. Cerf, Exploring pure quantum states with     [9] W. Helwig, Absolutely Maximally Entangled Qudit
+    maximally mixed reductions, Phys. Rev. A 87, 012319            Graph States, arXiv:1306.2879 [quant-ph] (2013).
+    (2013).                                                  [10] D. Goyeneche, D. Alsina, J. I. Latorre, A. Ri-
+                                                                   era, K. Z yczkowski, Absolutely maximally entangled
+[3] D. Goyeneche, K. Z yczkowski, Genuinely multipartite           states, combinatorial designs, and multiunitary matri-
+    entangled states and orthogonal arrays, Phys. Rev. A           ces, Phys. Rev. A 92, 032316 (2015).
+    90, 022316 (2014).                                       [11] Z. Raissi, V. Karimipour, Creating Maximally Entan-
+                                                                   gled States by Gluing, Quant. Inf. Process. 16, 81
+[4] P. Facchi, G. Florio, G. Parisi, and S. Pascazio, Maxi-        (2017).
+    mally multipartite entangled states, Phys. Rev. A 77,    [12] F. Huber, Existence of absolutely maximally en-
+    060304 (2008).                                                 tangled states, Problem 35 in the list of Open
+                                                                   Quantum Problems, IQOQI Vienna (May 2017),
+[5] W. Helwig, W. Cui, J. I. Latorre, A. Riera, H.K. Lo,           https://oqp.iqoqi.univie.ac.at/existence-of-absolutely-
+    Absolute maximal entanglement and quantum secret               maximally-entangled-pure-states
+    sharing, Phys. Rev. A 86, 052335 (2012).                 [13] P. Facchi, G. Florio, U. Marzolino, G. Parisi, S. Pas-
+                                                                   cazio, Classical statistical mechanics approach to mul-
+[6] F. Verstraete, J. Dehaene, B. De Moor, H. Verschelde,
+    Four qubits can be entangled in nine different ways,
+    Phys. Rev. A, 65: 052112 (2002).
+
+[7] F. Pastawski, B. Yoshida, D. Harlow, J. Preskill, Holo-
+    graphic quantum error-correcting codes: Toy models
+                                                                 14
+
+      tipartite entanglement, J. Phys. A: Math. and Theor.       [34] L. Clarisse, S. Ghosh, S. Severini and A. Sudbery
+      3, 225303 (2010).                                                Entangling Power of Permutations Phys. Rev. A 72,
+[14] Z. Raissi, C. Gogolin, A. Riera, A. Ac´in, Construct-             012314 (2005).
+      ing optimal quantum error correcting codes from abso-
+      lute maximally entangled states, J. Phys A: Math. and      [35] P. Zanardi, Ch. Zalka, and L. Faoro, Entangling power
+      Theor. 51, 075301 (2017).                                        of quantum evolutions, Phys. Rev. A 62, 030301 (2000).
+[15] S. Di Martino, P. Facchi, G. Florio, Feynman graphs
+      and the large dimensional limit of multipartite entan-     [36] P. Zanardi, Entanglement of quantum evolutions, Phys.
+      glement, J. Math. Phys. 59, 012201 (2018).                       Rev. A 63, 040304 (2001).
+[16] B. Musto, J. Vicary, Quantum Latin squares and uni-
+      tary error bases, Quant. Inf. & Comp. 16, 1318­1332        [37] Z. Puchala, private communication, 2016.
+      (2016).                                                    [38] W. Bruzda, private communication, 2017.
+[17] B. Musto, Constructing Mutually Unbiased Bases from         [39] A. Lakshminarayan, private communication, 2017.
+      Quantum Latin Squares, Proc. 13th International Con-       [40] F. Huber, N. Wyderka, Table of absolutely max-
+      ference on Quantum Physics and Logic, University of
+      Strathclyde (Eds. R. Duncan, C. Heunen), EPTCS 236,              imally entangled states, http://www.tp.nt.uni-
+      108­126 (2017).                                                  siegen.de/+fhuber/ame.html
+[18] A. S. Hedayat, N. J. A. Sloane, J. Stufken, Orthogo-        [41] E. Rains, Nonbinary quantum codes, IEEE Trans. Inf.
+      nal Arrays: Theory and Applications (Springer-Verlag,            Theory 45, 6, 1827 (1999).
+      New York, 1999).                                           [42] F. Huber and N. Wyderka, private communication,
+[19] F. Huber, O. Gu¨hne, J. Siewert, Absolutely maximally             September 2017.
+      entangled states of seven qubits do not exist, Phys. Rev.
+      Lett. 118, 200502 (2017).
+[20] F. Huber, C. Eltschka, J. Siewert, O. Gu¨hne, Bounds
+      on absolutely maximally entangled states from shadow
+      inequalities, and the quantum MacWilliams identity, J.
+      Phys. A: Math and Theor. 51, 17, 175301 (2018).
+[21] W. Helwig, and W. Cui, Absolutely Maximally
+      Entangled States: Existence and Applications,
+      arXiv:1306.2536 (2013).
+[22] M. Grassl, M. Roetteler, Quantum MDS Codes over
+      Small Fields, Proc. IEEE International Symposium on
+      Information Theory (ISIT 2015), Hong Kong, 14-19
+      June 2015 , pp. 1104-1108 (2015).
+[23] K. Bush, Orthogonal arrays of index unity. Ann. Math.
+      Statist. 23, 426­434 (1952).
+[24] M. A. Nielsen and I. L. Chuang, Quantum Computation
+      and Quantum Information Cambridge University Press,
+      Cambridge (2000).
+[25] D. Gottesman, Stabilizer codes and quantum error cor-
+      rection, arXiv:quant-ph/9705052 (1997).
+[26] E. Knill and R. Laflamme, A theory of quantum error
+      correcting codes, Phys. Rev. A, 55:900, (1997).
+[27] A. Higuchi, A. Sudbery, How entangled can two couples
+      get?, Phys. Lett. A 273, 213-217 (2000).
+[28] R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect
+      Quantum Error Correction Code, Phys. Rev. Lett. 77,
+      198 (1996).
+[29] A. Borras, A. R. Plastino, J. Batle, C. Zander, M.
+      Casas, and A. Plastino, J. Phys. A 40, 13407 (2007).
+[30] L. Euler, Recherches sur une nouvelle espece de quar-
+      res magiques, Verhandelingen uitgegeven door het
+      zeeuwsch Genootschap der Wetenschappen te Vlissin-
+      gen 9, Middelburg, 85­239 (1782). Also published
+      in Commentationes arithmeticae 2, 302­361 1(849).
+      Available online in The Euler Archive: http://
+      eulerarchive.maa.org/pages/E530.html
+[31] H. J. Briegel, R. Raussendorf, Persistent entanglement
+      in arrays of interacting particles, Phys. Rev. Lett. 86,
+      910 (2001).
+[32] S. Popescu, unpublished notes.
+[33] W. Du¨r, G. Vidal, J. I. Cirac, Three qubits can be
+      entangled in two inequivalent ways, Phys. Rev. A 62,
+      062314 (2000).
+

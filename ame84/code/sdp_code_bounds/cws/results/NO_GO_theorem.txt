@@ -1,0 +1,148 @@
+THEOREM (no 3-uniform Z4-Weyl ququart stabilizer state on 7 parties)
+=====================================================================
+There is no maximal isotropic subgroup S <= Z4^{14} of order 4^7 (the full
+stabilizer of a 7-ququart Z4-Weyl stabilizer state) with every nonidentity
+element of block weight >= 4.  Equivalently, there is no 3-uniform
+([[7,0,4]]) Z4-Weyl stabilizer state on 7 ququarts.  Consequently there is
+no CWS code and no union-of-stabilizer-states code for
+((7,4,4))_4 = AME(8,4).
+
+CONVENTIONS (explicit)
+----------------------
+- Z4-Weyl Pauli group: local generators X,Z with ZX = iXZ (commutator of
+  order 4), labels (a,b) in Z4^2 per party, symplectic form
+  B((a,b),(a',b')) = sum_i (a_i b'_i - b_i a'_i) mod 4, block weight = number
+  of parties with (a_i,b_i) != (0,0).
+- This group is NOT isomorphic to the GF(4) Pauli group and NOT to the
+  2n-qubit Pauli group (Pauli-group commutators are +-1 of order 2).  Z4-Weyl
+  stabilizer states are genuinely not 2n-qubit stabilizer states, so the
+  Danielsen-Parker GF(4) and Harada-Munemasa Z4-Euclidean classifications do
+  not apply.
+- Quirit CWS (arXiv:0808.3086) uses this Z4-Weyl convention; the word
+  stabilizer is the full stabilizer of the word state, |S| = 4^7, generated
+  by m in [7,14] elements.
+
+PROOF
+-----
+Let T = {0,2}^{14} be the 2-torsion subgroup of Z4^{14}, pi: Z4^{14} ->
+F2^{14} the mod-2 reduction, U = pi(S), a = dim_{F2} U, S_2 = S cap T.
+
+1. NORMAL FORM: S_2 = 2 U^perp.
+   For s = 2w in S_2 and f in S: 0 = B(f,2w) = 2 B_2(pi(f),w) mod 4 iff
+   w in U^perp, so S_2 <= 2U^perp.  Also |S_2| = |S|/|pi(S)| = 2^{14-a} =
+   |U^perp| = |2U^perp|, hence equality.  U is totally isotropic under
+   B_2 = B mod 2, so U <= U^perp and a <= 7.
+   (Verified computationally for all 13 maximal isotropic subgroups for
+   n=1 and 196 random ones for n=2: scripts/verify_normal_form.py.)
+
+2. WEIGHT: the block weight of 2w equals the block weight of w (2x != 0
+   mod 4 iff x != 0 mod 2).  Since S_2 <= S, min wt(S) >= 4 implies
+   min wt(S_2) >= 4; hence U^perp, viewed as an additive code over the
+   4-symbol alphabet of blocks (length 7), has minimum distance >= 4 and
+   size 2^{14-a}.
+
+3. SINGLETON: 2^{14-a} <= 4^{7-4+1} = 2^8, hence a >= 6.  So a in {6,7}.
+
+4. a = 7: U is a Lagrangian of the 7-qubit symplectic space F2^{14}, i.e. a
+   7-qubit stabilizer group; min block weight >= 4 means a 3-uniform
+   ([[7,0,4]]_2) stabilizer state = stabilizer AME(7,2).  AME(7,2) does not
+   exist for ANY state (Huber-Guhne-Siewert, "Absolutely maximally entangled
+   states of seven qubits do not exist", PRL 118, 200502 (2017)).  So a=7 is
+   impossible.  (No lift search is needed: the necessary condition on S_2
+   already fails.)
+
+5. a = 6: U^perp has length 7, size 2^8 = 4^4, minimum distance exactly 4
+   (Singleton saturated), so it is an ADDITIVE (F2-linear) MDS code over F4
+   with parameters [n,k,d]_q^h = [7,4,4]_2^2: h=2, r=2k=8.
+   PRIMARY EXCLUSION (Ball-Lavrauw-Popatia, arXiv:2406.08916, "Griesmer type
+   bounds for additive codes over finite fields, integral and fractional MDS
+   codes", Theorem 'kbound' and Section 10.1):
+     If there is an [n,k,d]_q^h additive MDS code with n >= k+2, then
+     k <= q^h - 1.
+   For q=2,h=2 (F4) this gives k <= 3, hence r <= 6.  Section 10.1 states
+   exactly: "In this case, q=2 and h=2.  By Theorem [kbound], we have
+   k <= 3, so r <= 6"; Table codes4 has rows r=3,4,5,6 only (no r=8 at n=7).
+   Our code has n=7 >= k+2=6 and k=4, contradicting k <= 3.  So a=6 is
+   impossible.
+   INDEPENDENT CROSS-CHECK 1 (Ball-Gamboa-Lavrauw, arXiv:2012.06183, q=4
+   section): all additive MDS codes over F4 are equivalent to linear codes;
+   a linear [7,4,4]_4 code is impossible (its dual [7,3,5]_4 violates the
+   Griesmer bound 5+2+1=8>7, equivalently the Bush bound n <= q+k-1=6 for
+   k=3).  So a=6 is impossible.
+   INDEPENDENT CROSS-CHECK 2 (general, not necessarily additive codes):
+   U^perp is an MDS code over an alphabet of size 4, length 7, size 4^4,
+   distance 4, dimension k=4.  Alderson-Huntemann, "The partition weight
+   enumerator and bounds on MDS codes", Atlantic Electron. J. Math. 6
+   (2014), Proposition 1 (bounds for general MDS codes) gives
+   M(k,q)=k+1 if k>=q, and M(k,q)<=q+k-3 if q is even, 36 does not divide q,
+   k>=4.  For q=4,k=4 both give M(4,4)=5, so no length-7 code of dimension 4
+   exists.  Equivalently, the Bush bound (Bush 1952; Stinson, "A Tutorial on
+   Orthogonal Arrays", Theorem 6) for an OA_1(t,k,n) with t>=n gives
+   k<=t+1; a (7,4^4,4)_4 MDS code would give OA(4,7,4) (t=4,n=4), so
+   7<=5 is impossible.  (Note: the exceptional q=4 MDS code whose uniqueness
+   Alderson proved is the (6,4^3,4)_4 code -- length 6, size 4^3, d=4,
+   k=3=q-1, n=q+2 -- NOT a (7,4^4,4)_4 code.  No (7,4^4,4)_4 MDS code
+   exists, linear or nonlinear.)
+   Therefore a=6 is impossible.
+
+All a in {0,...,7} are excluded.  QED.
+
+COROLLARY (CWS/union-stabilizer route closed)
+---------------------------------------------
+A pure ((7,4,4))_4 code is MDS and hence pure (Huber-Grassl: every quantum
+MDS code is pure).  For any codeword |psi_c> that is a stabilizer state with
+full stabilizer S_c (|S_c|=4^7), the diagonal Knill-Laflamme condition
+<psi_c|E|psi_c>=0 for every nonidentity Pauli E of weight <= 3 forces E not
+in S_c, i.e. min wt(S_c) >= 4.  The theorem says no such S_c exists.
+Therefore:
+  * no CWS code (any word stabilizer, any classical code C) for
+    ((7,4,4))_4 = AME(8,4);
+  * no union of stabilizer states (any stabilizers, common or not) for
+    ((7,4,4))_4, because every constituent stabilizer state would have to be
+    3-uniform.
+A solution, if it exists, must be a genuinely non-stabilizer code/state.
+
+NOVELTY
+-------
+Searched (2026-12-03) for prior statements of (a) a CWS/union-stabilizer
+no-go for AME(8,4) / ((7,4,4))_4, and (b) nonexistence of a 3-uniform
+Z4-Weyl stabilizer state on 7 ququarts (maximal isotropic S <= Z4^14,
+|S|=4^7, min block weight >= 4).  No prior statement was found.
+
+Near-hits checked:
+- Feng, Jin, Xing, Yuan, "Multipartite entangled states, symmetric matrices
+  and error-correcting codes", IEEE Trans. Inf. Theory 63(9) 5618-5627
+  (2017): constructs 3-uniform n-qudit states for all n >= 8; n=7 treated as
+  exceptional.  No stabilizer no-go for N=7, d=4.
+- Pang, Zhang, Lin, Zhang, "Two and three-uniform states from irredundant
+  orthogonal arrays", npj Quantum Inf. (2019): constructs 3-uniform states
+  for N=6 and N>=8 ququarts, skips N=7; proves nonexistence only for seven
+  QUBITS.  No 7-ququart stabilizer no-go.
+- Huber-Guhne-Siewert, PRL 118, 200502 (2017): no 3-uniform 7-QUBIT state
+  (used here for the a=7 case; not the ququart statement).
+- Wojcik, Makuta, Bruzda, Augusiak, arXiv:2603.18193 (2026): excludes
+  canonical graph-state AME states for N=4n even d and stabilizer AME for
+  d = 2 mod 4, N=4n.  N=7, d=4 is NOT covered.
+- Ball-Moreno-Simoens, arXiv:2401.06618: excludes F4 stabilizer
+  [[7,1,4]]_4 / [[8,0,5]]_4 and remarks on Z/4Z [[7,1,4]]_4.  It does not
+  exclude the Z4-Weyl [[7,0,4]]_4 stabilizer state (size 4^7) itself.
+- qiqc-op.com AME(8,4) problem page and shoal.club page: list the problem
+  as open; list known exclusions as minimal-support states, F4 stabilizer
+  states, and Z4 graph states; do not state the Z4-Weyl [[7,0,4]]_4 or
+  CWS/union-stabilizer no-go.
+- Error Correction Zoo "perfect-tensor code"; Cross-Smith-Smolin-Zeng CWS;
+  "Codeword Stabilized Codes from m-Uniform Graph States" (arXiv:2405.06142):
+  construction/background only.
+
+To our knowledge the no-go above is new.  Absence of a prior reference in
+the searched literature is not a proof of novelty, but the problem pages
+describe the CWS/union-stabilizer territory as unexplored, and no source
+found states or implies the Z4-Weyl [[7,0,4]]_4 stabilizer-state exclusion.
+
+FILES
+-----
+- results/NO_GO_theorem.txt (this file)
+- scripts/verify_normal_form.py (S_2=2U^perp; n=1 all 13, n=2 196 random)
+- scripts/verify_macwilliams7.py (transform and unique enumerator A)
+- results/weight_enumerator.txt (A and correct qudit shadow coefficients)
+- results/search_summary.json (search log and status)

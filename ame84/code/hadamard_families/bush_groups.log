@@ -1,0 +1,90 @@
+[group Z16: 16 elements, group axioms OK]
+Bush(group=Z16, K=Sylvester H16)              Hres=0.00e+00 good= 8/35 total=1.5195312500 (= 389.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.52734375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 2, 6, 7) loss=0.05859375
+      S=(0, 2, 5, 6) loss=0.05859375
+      S=(0, 2, 3, 6) loss=0.05859375
+    time 0.54s
+[group Z8xZ2: 16 elements, group axioms OK]
+Bush(group=Z8xZ2, K=Sylvester H16)            Hres=0.00e+00 good= 8/35 total=1.6445312500 (= 421.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.62109375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 2, 6, 7) loss=0.05859375
+      S=(0, 2, 5, 6) loss=0.05859375
+      S=(0, 2, 3, 6) loss=0.05859375
+    time 0.43s
+[group Z4xZ4: 16 elements, group axioms OK]
+Bush(group=Z4xZ4, K=Sylvester H16)            Hres=0.00e+00 good= 8/35 total=2.1445312500 (= 549.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.99609375
+      S=(0, 4, 6, 7) loss=0.05859375
+      S=(0, 4, 5, 6) loss=0.05859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 3, 4, 6) loss=0.05859375
+    time 0.50s
+[group Z4xZ2xZ2: 16 elements, group axioms OK]
+Bush(group=Z4xZ2xZ2, K=Sylvester H16)         Hres=0.00e+00 good= 8/35 total=2.1445312500 (= 549.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.99609375
+      S=(0, 4, 6, 7) loss=0.05859375
+      S=(0, 4, 5, 6) loss=0.05859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 3, 4, 6) loss=0.05859375
+    time 0.53s
+[group Z2^4: 16 elements, group axioms OK]
+Bush(group=Z2^4, K=Sylvester H16)             Hres=0.00e+00 good= 8/35 total=2.1445312500 (= 549.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.99609375
+      S=(0, 4, 6, 7) loss=0.05859375
+      S=(0, 4, 5, 6) loss=0.05859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 3, 4, 6) loss=0.05859375
+    time 0.51s
+[group D16: 16 elements, group axioms OK]
+Bush(group=D16, K=Sylvester H16)              Hres=0.00e+00 good= 8/35 total=1.1445312500 (= 293.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.30859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 1, 4, 5) loss=0.05859375
+      S=(0, 1, 2, 6) loss=0.05859375
+      S=(0, 4, 6, 7) loss=0.03906250
+    time 0.43s
+[group Q16: 16 elements, group axioms OK]
+Bush(group=Q16, K=Sylvester H16)              Hres=0.00e+00 good= 8/35 total=1.1445312500 (= 293.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.30859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 1, 4, 5) loss=0.05859375
+      S=(0, 1, 2, 6) loss=0.05859375
+      S=(0, 4, 6, 7) loss=0.03906250
+    time 0.53s
+[group SD16: 16 elements, group axioms OK]
+Bush(group=SD16, K=Sylvester H16)             Hres=0.00e+00 good= 8/35 total=1.1210937500 (= 287.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.30859375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 1, 4, 5) loss=0.05859375
+      S=(0, 1, 2, 6) loss=0.05859375
+      S=(0, 1, 4, 6) loss=0.03906250
+    time 0.49s
+[group M16: 16 elements, group axioms OK]
+Bush(group=M16, K=Sylvester H16)              Hres=0.00e+00 good= 8/35 total=1.2773437500 (= 327.000000/256)
+    worst bad cuts:
+      S=(0, 2, 4, 6) loss=0.40234375
+      S=(0, 3, 5, 7) loss=0.05859375
+      S=(0, 3, 4, 7) loss=0.05859375
+      S=(0, 1, 4, 5) loss=0.05859375
+      S=(0, 1, 2, 6) loss=0.05859375
+      S=(0, 2, 6, 7) loss=0.04296875
+    time 0.43s

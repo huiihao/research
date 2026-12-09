@@ -1,0 +1,2 @@
+#REDIRECT [[Mandelbrot set#Local connectivity]]
+{{R with possibilities}}

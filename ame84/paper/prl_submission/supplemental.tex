@@ -1,0 +1,1103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GF}{\mathbb{F}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\begin{document}
+\title{Supplemental Material for\\[2pt]
+Almost $\AME(8,4)$: numerical searches for an eight-ququart\\
+absolutely maximally entangled state}
+\author{Yihao Hu\\[2pt]
+\small Independent Researcher\\[1pt]
+\small \texttt{huyihao@westlake.edu.cn}}
+\date{\today}
+\maketitle
+\noindent This Supplemental Material provides the technical details,
+derivations, full data, and additional numerical results supporting the main
+text.  Section~1 fixes notation and reviews known facts; Sec.~2 proves the
+quadratic-phase no-go; Sec.~3 details the numerical search; Sec.~4 collects the
+remaining results and the moment-relaxation analysis; the appendices give the
+near-solution data, the gate matrices, and the cut table.
+\section{Setup and known facts}
+
+Let $H=(\C^4)^{\otimes 8}$ and let $|\psi\rangle\in H$ be normalized.  For a subset
+$S\subseteq\{0,\dots,7\}$ let
+\begin{equation}
+  \rho_S=\Tr_{S^c}|\psi\rangle\langle\psi|
+\end{equation}
+be the reduction to $S$.  The state is $\AME(8,4)$ iff $\rho_S=I_{256}/256$ for every
+$4$-subset $S$; complements give the same condition, so there are
+$\binom{8}{4}/2=35$ independent conditions.
+
+For a $4$-subset $S$, let $A_S$ be the $256\times256$ matrix obtained by reshaping
+$|\psi\rangle$ with the parties in $S$ as rows and the complementary parties as columns
+(a flattening).  Then $\rho_S=A_SA_S^\dagger$, and the condition
+$\rho_S=I/256$ is equivalent to $A_SA_S^\dagger=I/256$, i.e.\ to $A_S$ being $1/16$
+times a unitary.  We use the loss
+\begin{equation}
+  L(|\psi\rangle)=\sum_{S\in\mathcal{R}}\bigl\|\rho_S-I/256\bigr\|_F^2,
+  \label{eq:loss}
+\end{equation}
+where $\mathcal{R}$ is a set of $35$ representatives of four-subsets modulo
+complement.  Thus $L\ge0$, and $L=0$ iff $|\psi\rangle$ is $\AME(8,4)$.
+
+\section{Quadratic phases cannot give a stabilizer solution}\label{sec:quadratic}
+
+A natural family of flat states is
+\begin{equation}
+  |\psi_Q\rangle=4^{-4}\sum_{x\in\Z_4^8}\ii^{Q(x)}|x\rangle,
+  \label{eq:quadratic}
+\end{equation}
+where $Q$ is a quadratic form on $\Z_4^8$ and $\ii=\mathrm{e}^{2\pi\ii/4}$.  For a
+four-subset $S$ and $a,b\in\Z_4^4$, the entries of $\rho_S$ are exponential sums
+\begin{equation}
+  (\rho_S)_{ab}=4^{-8}\sum_{z\in\Z_4^4}\ii^{\,Q(a,z)-Q(b,z)}.
+\end{equation}
+Because $Q$ is quadratic, $Q(a,z)-Q(b,z)$ is a linear character in $z$ plus a
+constant.  The sum vanishes for $a\ne b$ precisely when the cross-coefficient matrix
+$C_S$ (the $4\times4$ matrix of mixed second derivatives between $S$ and $S^c$)
+satisfies $C_S(a-b)\not\equiv0\pmod4$.  Consequently, an $\AME(8,4)$ state of the
+form \eqref{eq:quadratic} would require $C_S$ to be invertible modulo $4$ for every
+four-subset $S$.
+
+States of the form \eqref{eq:quadratic} are generalized graph (stabilizer) states in
+the qudit Pauli convention.  In the $\Z_4$ convention they are canonical graph states,
+and no canonical graph state can be $\AME(4n,2\ell)$ in even local dimension
+\cite{Wojcik}; in the $\GF(4)$ convention the analogous quadratic-phase states are
+stabilizer states, excluded by the nonexistence theorem of \cite{BMS} for a stabilizer
+$[[8,0,5]]_4$ code.  Thus the quadratic-phase family is excluded in both conventions,
+and it is too restrictive in any case.  For quadratic-phase states over a finite
+field a recent exact duality gives
+$\operatorname{Tr}\rho_S^2=|F|^{-\operatorname{rank}_F(P_{S,\bar S})}$
+\cite{DZ}, so AME requires every balanced cross-block $P_{S,\bar S}$ to have full
+rank; for $|F|=4$ these states are $16$-qubit graph states, so the criterion
+reduces to the stabilizer exclusion above.  For the explicit $\GF(4)$ $34/35$
+seed the cross-block ranks are $4$ on the $34$ flat cuts and $2$ on the failing
+cut $(0,3,5,6)$, consistent with its rank-$16$ marginal and $4^{-2}=1/16$.  This observation motivates the
+non-quadratic and non-flat families searched below.
+
+\section{Numerical search}
+
+\subsection{Method}
+
+All states were represented as complex vectors of length $4^8=65536$ in
+double precision.  Reductions were computed by reshaping the state to a tensor of
+shape $(4,\dots,4)$ and tracing out the complementary parties.  The loss
+\eqref{eq:loss} and its gradients were evaluated with PyTorch; unitary gates were
+parameterized as $U=\exp(\ii H)$ with $H=A+\ii B$, $A$ real symmetric and $B$ real
+antisymmetric, and optimized with Adam.  Every reported state is normalized.
+Table~\ref{tab:settings} summarizes the settings of the main runs.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\hline
+run & real parameters & optimizer & iterations \\
+\hline
+shared gate (two blocks) & $256$ & Adam $0.02$ & $150$ \\
+four independent gates & $1024$ & Adam $0.03$, then $0.005$ & $60+500$ \\
+shifted matchings & $1024$ & Adam $0.02$, then $0.005$ & $150+250$ \\
+extra ninth gate & $256$ & Adam $0.01$ & $100$ \\
+graph product, shared $H$ & $32$ & Adam $0.05$ & $150$ \\
+graph product, per-edge $H$ & $32|E|$ & Adam $0.03$ & $250$ \\
+flat phases & $16|E|$ & Adam $0.05$ & $400$ \\
+cubic polynomial phase & $92$ & Adam $0.05$ & $500$ \\
+six-tensor networks & -- & random sampling & $300$ topologies \\
+\hline
+\end{tabular}
+\caption{Settings of the numerical runs.  The two-block runs use the initialization
+described in the text; the other families start from random parameters unless noted.
+The loss is \eqref{eq:loss}, so an $\AME(8,4)$ state would correspond to $L=0$.
+All runs use double precision and, for the reported states, \texttt{torch.manual\_seed(0)}.}
+\label{tab:settings}
+\end{table}
+
+\subsection{The $\AME(4,4)$ block}
+
+Let $\GF(4)=\{0,1,\omega,\omega^2\}$ with $\omega^2=\omega+1$ and let addition be the
+field addition.  The four-ququart state
+\begin{equation}
+  |A\rangle=\frac14\sum_{x,y\in\GF(4)}|x\rangle|y\rangle|x+y\rangle|x+\omega y\rangle
+  \label{eq:ame44}
+\end{equation}
+is an $\AME(4,4)$ state: its six two-party reductions are exactly $I_{16}/16$.  This
+follows from the orthogonality of the two Latin squares $(x,y)\mapsto x+y$ and
+$(x,y)\mapsto x+\omega y$; it is a graph-state representative of the
+$[[4,0,3]]_4$ code.  We verified the reduction identity numerically: the largest
+deviation from $I_{16}/16$ over the six two-party reductions is below $10^{-15}$.
+
+\subsection{Two blocks coupled by local gates}
+
+Take two copies of \eqref{eq:ame44}, on parties $0,\dots,3$ and $4,\dots,7$, and act
+with two-ququart unitaries $U_i\in U(16)$ on the pairs $(i,4+i)$, $i=0,\dots,3$:
+\begin{equation}
+  |\Psi(U_0,U_1,U_2,U_3)\rangle
+  =(U_0\otimes U_1\otimes U_2\otimes U_3)\bigl(|A\rangle\otimes|A\rangle\bigr).
+  \label{eq:twoblock}
+\end{equation}
+Optimizing first a single shared gate $U_0=\dots=U_3$ and then four independent gates
+gave the best state of this family, with loss
+\begin{equation}
+  L=\frac{3}{256}=0.01171875 .
+  \label{eq:bestloss}
+\end{equation}
+For this state, $34$ of the $35$ representatives in \eqref{eq:loss} have deviations
+below $10^{-10}$; the remaining representative is $S=\{0,2,3,5\}$, whose complement
+is $\{1,4,6,7\}$.  The reduction $\rho_S$ has $64$ eigenvalues in the interval
+$[0.0156243,0.0156257]$, all equal to $1/64$ up to $10^{-6}$; they carry all but
+$6\times10^{-9}$ of the trace.  The remaining eigenvalues form a numerical tail:
+$157$ of them lie between $10^{-12}$ and $10^{-9}$, and $35$ below $10^{-12}$.
+Equivalently, to numerical accuracy $\rho_S$ is the maximally mixed state on a
+$64$-dimensional subspace.  A marginal that is uniform on a subspace of dimension
+$r$ has purity deviation $1/r-1/256$; for $r=64$ this is exactly $3/256$, which is
+the observed value.  The flattening accordingly has largest singular value
+$0.125=1/8$, twice the $1/16$ of a perfect flattening; the count of $221$ singular
+values above $10^{-6}$ includes the numerical tail and is not the effective rank.
+Figure~\ref{fig:spectrum} shows the spectrum, and Figure~\ref{fig:dev} shows the
+deviations of all representatives.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_spectrum.pdf}
+  \caption{The failing bipartition $S=\{0,2,3,5\}$ of the best state
+  \eqref{eq:twoblock}.  (a) Singular values of the $256\times256$ flattening
+  $A_S$; $221$ of them exceed $10^{-6}$ and $35$ are smaller, but the $64$ dominant
+  values cluster at $1/8$, so the effective Schmidt rank is $64$ rather than $256$.
+  (b) Eigenvalues of the reduction $\rho_S$; the dashed line is
+  $1/256$.  A perfect tensor would have all singular values $1/16$ and all
+  eigenvalues $1/256$.}
+  \label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig_deviations.pdf}
+  \caption{Deviations $\|\rho_S-I/256\|_F^2$ for the $35$ independent four-party
+  cuts of the best state.  Thirty-four representatives are at numerical zero
+  (below $10^{-10}$); one representative, $S=\{0,2,3,5\}$, has deviation $3/256$.}
+  \label{fig:dev}
+\end{figure}
+
+The rank deficiency explains why the remaining condition could not be repaired by
+adding local gates.  We tested one additional two-ququart gate on each of the $16$
+pairs crossing the failing cut, optimizing all $35$ cuts from a small random
+perturbation of the near-solution.  Every one of the $16$ runs returned to the same
+loss \eqref{eq:bestloss}: the $34$ good cuts were restored at numerical zero and the
+failing cut stayed at exactly $3/256$.  Combinations of two and of three such gates,
+on the pairs $(0,4)+(3,7)$, $(0,6)+(2,7)$, and $(0,4)+(2,6)+(3,7)$, also returned to
+exactly $3/256$.  We also tried the three shifted matchings
+$(i,4+i+k\bmod 4)$, $k=1,2,3$, with the same two-stage optimization; they gave
+$0.02370$, $0.03530$, and $0.04278$.  The plateau is therefore rigid under
+single-gate perturbations: within this optimization, no crossing gate lowered the
+loss below $3/256$.
+
+Different initializations of the same two-block family converge to other rational
+plateaus.  Starting the four gates from random Hermitian matrices instead of the
+two-stage optimization that leads to \eqref{eq:bestloss}, the GF(4)--GF(4)
+construction settles at $6/256$ (to within $10^{-4}/256$; a second seed reproduces
+this value), and replacing one of the two GF(4) blocks by the non-stabilizer
+$O_{16}$ tensor gives $16/256$ (a second seed settles at $14/256$).  These values
+are stable over hundreds of additional steps.  They indicate further local minima of
+the family, with a ladder of rational plateau values; none approaches zero.
+
+The rank-deficient plateau values are sums of rank-deficiency penalties.  Writing
+$d_S=\operatorname{Tr}\rho_S^2-1/256$ for the deviation of a four-party marginal,
+we have $\operatorname{Tr}\rho_S^2\ge1/r$ whenever $\operatorname{rank}\rho_S=r$, so
+\begin{equation}\label{eq:rankbound}
+  d_S\;\ge\;\frac1r-\frac1{256},
+\end{equation}
+with equality exactly when $\rho_S$ is uniform on its support.  In particular
+$d_S\ge3/256$ whenever $\operatorname{rank}\rho_S\le64$, and since all terms in
+\eqref{eq:loss} are non-negative,
+\begin{equation}\label{eq:minrank}
+  L\;\ge\;\frac1{r_{\min}}-\frac1{256},
+\end{equation}
+where $r_{\min}$ is the smallest four-party marginal rank.  A state with
+$L<3/256$ must therefore have every four-party marginal of rank at least $65$, and
+a solution must have rank $256$ on every cut.  The bound \eqref{eq:rankbound} is
+attained by the known plateaus: the single failure of the near-solution is rank
+$64$, the $6/256$ GF(4)--GF(4) state has six rank-$128$ failures, and the $9/256$
+flat states have three rank-$64$ failures.  The optimizations therefore land on
+configurations of rank-deficient marginals whose penalties add, and a solution is
+the configuration with no rank-deficient cut.  Conversely, a barrier search in the
+full-rank region---minimizing
+$L+\lambda\sum_A\varepsilon\operatorname{Tr}(\rho_A+\varepsilon I)^{-1}$ with
+$\varepsilon=10^{-3}$, which keeps every marginal of rank $256$---does not find a
+lower value: from random and rank-$128$ initializations it reaches spread
+full-rank states with $L\approx21.5$--$21.9/256$, and when $\lambda$ is annealed
+to zero the near-solution returns to the rank-$64$ plateau at $3/256$.
+
+To test whether a single rank-$128$ defect---which would give $1/256$---can occur,
+we imposed it by construction.  Writing the flattening across a cut $U$ as
+$M_U=AB^\dagger/\sqrt{128}$ with $A,B$ complex $256\times128$ isometries makes
+$\rho_U=AA^\dagger/128$ uniform of rank $128$, hence $d_U=1/256$ and
+$L\ge1/256$; the other $34$ cuts are then optimized.  From the near-solution the
+constrained search converges to exact configurations with clusters of uniform
+rank-$128$ defects: forcing the cut $(0,2,3,5)$ gives five such defects (total
+$5/256$, two seeds), forcing $(0,1,4,5)$ gives seven ($7/256$), and forcing
+$(0,1,2,3)$ gives eight ($8/256$), with the remaining cuts exact to numerical
+precision.  A sweep over all $35$ choices of the forced cut gives at least five
+defects in every case (the next values are $6.04/256$, $7.01/256$, $7.07/256$
+and $8.00/256$), the minimum being $5/256$ at $(0,2,3,5)$.  Random Stiefel
+initializations optimized with Adam and L-BFGS reach only spread states
+($\approx20.9/256$), and deflating any one of the four extra defects of the
+five-defect state raises the loss to $7$--$8/256$.  The five-defect
+configuration is itself a stationary point of
+the full loss (gradient norm $4\times10^{-9}$), with positive Rayleigh quotients
+($\approx0.47$) on random directions; a perturbation of $0.05$ in the state
+vector nevertheless sends it to the $3/256$ plateau, so its basin is shallow.
+The seven- and eight-defect configurations are also stationary (gradients below
+$2\times10^{-8}$), with Rayleigh quotients decreasing to $\approx0.44$ and
+$\approx0.42$ as the number of defects grows.
+The constrained optima we found contain five to eight (nearly) uniform
+rank-$128$ defects, so the lowest value reached in this search is $5/256$,
+above the rank-$64$ plateau; we did not find a single-defect configuration.
+
+Enphasing the two $\AME(4,4)$ blocks on their $16$ support entries preserves
+$2$-unitarity and adds $32$ real parameters to the two-block family; random starts
+still converge to the same rational plateaus---exactly $3/256$ with $34$ good cuts
+in one run, and $10/256$ in another---never below $3/256$.  Replacing the blocks by
+generic $\AME(4,4)$ states generated by optimization, which lie in continuous
+full-support LU families, stalls at $14.5$--$17.8/256$; the $3/256$ plateau is
+therefore specific to the algebraically aligned blocks.
+
+Figure~\ref{fig:loss} shows the loss along the main two-block optimizations.  The
+shared-gate run decreases from $0.114$ to $0.051$ and the subsequent independent-gate
+run reaches the plateau $3/256$; the second stage of the shifted matchings also
+levels off at positive values.  No run shows a decrease toward zero once the plateau
+is reached.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_loss.pdf}
+  \caption{Loss \eqref{eq:loss} along the main two-block optimizations: a shared gate,
+  the first independent-gate stage, and the long independent-gate run.  The dashed
+  line is $3/256$.  The long run reaches the plateau and does not decrease further.}
+  \label{fig:loss}
+\end{figure}
+
+\subsection{Other structured families}
+
+We also searched the following families; Table~\ref{tab:families} collects the best
+losses.  In a graph-product (percolation) ansatz, the state is
+$\psi(x)=\prod_{(i,j)\in E}H_{x_i,x_j}$ on a graph $E$ with a complex matrix $H$ on
+each edge, normalized; we tested shared and per-edge matrices on the complete graph
+$K_8$, the cube $Q_3$, the complete bipartite graph $K_{4,4}$, the cycle $C_8$, and
+two disjoint $K_4$'s.  In the flat phase ansatz, $H_{x_i,x_j}=\exp(\ii\varphi_{x_i,x_j})$
+so that all coefficients have equal magnitude; the state is a continuous-phase
+generalized graph state.  We also tested a cubic polynomial phase
+$\theta(x)=\sum_i a_ix_i+\sum_{i<j}b_{ij}x_ix_j+\sum_{i<j<k}c_{ijk}x_ix_jx_k$ and
+random contractions of six $\AME(4,4)$ perfect tensors with $8$ physical legs and
+bond dimension $4$ (300 random topologies).  A permutation-invariant state has the
+same four-party marginal on every four-subset, so the AME condition reduces to a
+single marginal equation; optimizing over the $165$-dimensional symmetric subspace
+gives a minimal single-cut deviation of $7.36/256$, i.e.\ a total loss
+$L=258/256$, so this family contains no solution.  Cyclic-shift-symmetric states,
+with or without a linear local-phase twist $\theta_{i,y}=\phi_i y$
+($\sum_i\phi_i=0$), form a larger family; optimizing the $8230$ orbit amplitudes
+gives spread full-rank states with $L\approx18.6$--$18.7/256$, again far from
+zero.  Optimization over the real
+subspace from random starts stalls at $19.2/256$, like the generic complex Haar
+starts, so real states are not competitive either.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{l|c}
+\hline
+Family & best $L$ \\
+\hline
+Two blocks, one shared gate & $0.05125$ \\
+Two blocks, four independent gates & $\mathbf{0.01172}$ \\
+Shifted matchings $k=1,2,3$ & $0.02370$, $0.03530$, $0.04278$ \\
+Extra ninth gate & $0.01172$ (no improvement) \\
+Graph product, shared $H$ (best: $Q_3$) & $0.2425$ \\
+Graph product, per-edge $H$ (best: $Q_3$) & $0.0989$ \\
+Flat phase states (best: $K_8$) & $0.0822$ \\
+Cubic polynomial phase & $0.1321$ \\
+Six perfect tensors, random networks & $0.09375$ \\
+Permutation-invariant state & $1.0067$ \\
+Cyclic-shift-symmetric, linear twist & $0.0726$ \\
+\hline
+\end{tabular}
+\caption{Best loss \eqref{eq:loss} for each ansatz family.  $\AME(8,4)$ requires
+$L=0$.}
+\label{tab:families}
+\end{table}
+
+\section{Discussion}
+
+The numerical search did not find an $\AME(8,4)$ state.  The best state is an
+\emph{almost} $\AME$ state: it satisfies all but one of the independent four-party
+conditions, and the failure is explained by a rank deficiency of the tensor-network
+topology.  We regard this as the main quantitative finding of our exploration.
+
+A constructive route suggested by the coexistence picture is to superpose two
+orthogonal near-$\AME$ states, $|\Psi\rangle=(|A\rangle+|B\rangle)/\sqrt2$, with
+different failing cuts.  At the failing cut of $|A\rangle$, suppose that $\rho_A=P/r$
+is uniform on a subspace of dimension $r$ and that $|B\rangle$ is maximally mixed on
+the same cut.  The cross reduction $X=\Tr_{S^c}|A\rangle\langle B|$ must satisfy
+$X+X^\dagger=I/256-P/r$.  For $r<256$ the right-hand side has full rank $256$, while
+the left-hand side has rank at most $2\operatorname{rank}M_A=2r$, where $M_A$ is the
+flattening of $|A\rangle$.  Hence
+\begin{equation}
+  r\ge128 .
+  \label{eq:superrank}
+\end{equation}
+More generally, the flattening of a superposition is
+$M_\Psi=\sum_i c_iM_i$, so
+$\operatorname{rank}M_\Psi\le\sum_i\operatorname{rank}M_i\le kr$ for $k$ branches of
+Schmidt rank at most $r$; since a max-mixed marginal forces
+$\operatorname{rank}M_\Psi=256$, one needs $\sum_i\operatorname{rank}M_i\ge256$, i.e.\
+$kr\ge256$.  A two-branch superposition therefore needs $r\ge128$; three rank-64
+branches are still excluded, and four are the minimum number that can repair a
+rank-64 marginal.  We tested the excluded case: scanning the complex
+coefficients (24 values) of the superposition of the near-solution with a hundred
+random party permutations (each typically giving a different failing cut) always
+collapsed back to a single branch, with best loss exactly $3/256$.  The cross terms
+did not compensate the failing marginal.
+
+A second obstruction appears at the cuts where every branch is max mixed.  Let
+$U_i=16M_i$ be the flattening of branch $i$ at such a cut, scaled so that
+$U_iU_i^\dagger=I$.  The superposition is max mixed there if and only if
+$F=\sum_i c_iU_i$ satisfies $FF^\dagger=N I$, i.e.\ $F/\sqrt N$ is unitary.  For two
+branches $F=U_1(c_1I+c_2W)$ with $W=U_1^\dagger U_2$ unitary, and the eigenvalues of
+$c_1I+c_2W$ must all have modulus $\sqrt N$; for a generic spectrum of $W$ this forces
+$c_1c_2=0$.  This is the mechanism behind the collapse observed in every
+superposition experiment above: mixing branches with unrelated local structures
+breaks maximal mixing at their common good cuts before the failing cut can be
+repaired.  A successful multibranch construction must therefore use branches whose
+relative flattenings form a unitary error basis, with coefficients taken from a
+complex Hadamard matrix, so that $F$ is unitary at every common cut.
+
+A simple attempt at rank lifting illustrates the constraint.  If $V$ acts on a single
+party and is anti-Hermitian unitary, then at every cut the flattening of $V|A\rangle$
+is a unitary left or right multiple of $M_A$; the superposition
+$(|A\rangle+V|A\rangle)/\sqrt2$ has $M_\Psi=(I+v)M_A/\sqrt2$ (or
+$M_A(I+v^T)/\sqrt2$), and $(I+v)/\sqrt2$ is unitary.  The failing marginal is
+therefore unitarily equivalent to $\rho_A$ and keeps its rank; we verified
+numerically that every such single-party choice leaves the loss at exactly $3/256$.
+Multi-party products can change the Schmidt rank, but then the common-cut unitary
+condition of the previous paragraph is no longer automatic.  We tested this condition
+on the $108$-element ququart Clifford group acting diagonally on the eight parties.
+At a good cut, a nontrivial coefficient $z$ can keep the cut max mixed only if the
+relative flattening $W_S=U_A^\dagger V_SU_AV_{\mathrm{comp}}^T$ has a two-point
+spectrum; among the $108$ Clifford elements only the identity has this property at
+the sampled cut, and none of the $107$ nontrivial diagonal superpositions preserved
+the $34$ good cuts.  Three hundred random non-diagonal Clifford products likewise
+produced no candidate with $34$ good cuts.
+
+A direct rank-128 construction was also attempted.  Parameterizing the failing
+marginal as $AA^\dagger/128$ with a $256\times128$ isometry $A$ (and a second isometry
+for the complement), so that the failing cut is uniform of rank $128$ by construction,
+and optimizing the other $34$ cuts failed to converge: random isometries stall at
+$34$-cut loss $\approx29/256$, a Schmidt-based initialization starts at $19/256$, and
+Riemannian gradient descent lowers it by less than $0.1/256$ in $300$ steps.  A
+homotopy continuation makes the obstruction quantitative: interpolating the failing
+Schmidt spectrum linearly from the near-solution's spectrum to the uniform rank-128
+spectrum, and optimizing the Schmidt frames at each step, gives a $34$-cut loss that
+grows monotonically from $0$ at $t=0$ to $18.95/256$ at $t=1$ (total loss
+$3/256\to19.95/256$).  The rank-128 endpoint is therefore not connected to the
+near-solution by a path of $34$-good states.  An optimization over arbitrary product
+single-party unitaries $V$ ($128$ real parameters) and a complex coefficient $z$,
+minimizing the $35$-cut loss of $(|A\rangle+zV|A\rangle)/\sqrt{1+|z|^2}$, likewise did
+not improve on $3/256$: four of five starts returned to the $3/256$ rank-64 plateau,
+and one reached a rank-128 failing marginal only at the higher total loss $5.81/256$.
+We did not find a rank-128 near-solution; the rank-64, $3/256$ plateau remains the best
+state of our searches.
+
+The plateau also has a simple stationarity explanation.  Suppose that, across some
+cut, $\rho_S=P_S/r$ is uniform on a subspace of dimension $r$.  For a first-order
+variation $|\psi\rangle\to|\psi\rangle+|\delta\rangle$ with
+$\langle\psi|\delta\rangle=0$, the flattening $M$ satisfies
+$\operatorname{Tr}(M^\dagger dM)=0$; since $P_SM=M$, this gives
+$\operatorname{Tr}(P_S\,d\rho_S)=0$.  Consequently a loss built from the spectrum of
+$\rho_S$ alone---purity, entropy, or an eigenvalue penalty---has zero first variation
+at $|\psi\rangle$, because $\operatorname{Tr}(f'(\rho_S)\,d\rho_S)$ reduces to a
+multiple of $\operatorname{Tr}(P_S\,d\rho_S)$.  Only second-order information, or a
+variation that changes the supporting subspace non-perturbatively, can move the search
+off the plateau.  This is a likely reason why local searches stall at exactly
+$3/256$.
+
+\subsection*{Structural bounds}
+
+Every near-solution has a sharper description in terms of a five-party subspace.
+For a five-set $S$ write
+$|\psi\rangle=\sum_{a\in\{0,1,2,3\}^3}|\phi_a\rangle_S|a\rangle_{S^c}$ with a
+$1024\times64$ isometry $M=(\phi_0,\dots,\phi_{63})$.  The three-party marginal is
+$M^\dagger M=I_{64}/64$; the five-party marginal is $P_S=MM^\dagger$, a rank-64
+projector; the five cuts inside $S$ are max mixed exactly when $P_S$ is 4-uniform.
+For the near-solution this holds for $48$ of the $56$ five-subsets; the eight invalid
+sets are those containing the failing cut $U=\{0,2,3,5\}$ or its complement.  For a
+valid $S$ the five inside cuts are exact, and among the thirty mixed cuts
+twenty-nine are exact and the cut $U$ alone fails at $3/256$.  The ancilla unitary
+$U(64)$ acts as $M\to MU^T$: it preserves the inside-$S$ cuts but changes all thirty
+mixed cuts, so it is not a gauge freedom.  Fixing $M$ from the near-solution and
+optimizing $U(64)$ over the thirty mixed cuts leaves the near-solution stationary
+(gradient $1.2\times10^{-6}$, loss exactly $3/256$); Haar starts reach
+$18.02$--$18.10/256$, and a fixed Pauli-stabilizer subspace reaches $18.12/256$.  We
+found no exact solution of the thirty mixed-cut equations.  We also sampled
+$4$-uniform Pauli-stabilizer subspaces globally.  Such a subspace is exactly a
+$4$-dimensional isotropic subspace $S$ of the ten-qubit Pauli group whose restriction
+to each ququart is bijective (the sixteen group elements give sixteen distinct
+single-ququart Paulis); the acceptance rate of random isotropic subspaces is about
+$4\times10^{-5}$, and the $\GF_2$ check is fast.  For five independently sampled
+subspaces, short $U(64)$ optimizations from Haar starts plateau at
+$20.5$--$20.6/256$; longer runs for one such subspace reached $18.1/256$.  No sampled
+stabilizer subspace approaches the $3/256$ of the near-solution.  A constraint-projection
+sampling of the non-stabilizer $4$-uniform manifold around the near-solution's
+subspace (random perturbations with $\varepsilon\le0.1$, projected by Riemannian
+gradient descent to a constraint violation below $5\times10^{-6}$) leaves the
+fixed-subspace $U(64)$ optimum at $3.00$--$3.01/256$; Haar starts reach
+$19.8$--$20.0/256$.  The $3/256$ plateau is therefore rigid under
+$4$-uniform-preserving deformations of $V_S$.  A homotopy sampler that applies
+nonlocal unitary deformations to the near-solution's subspace, up to distance $0.5$
+in the space of rank-$64$ projectors, and projects back onto the $4$-uniform
+manifold gives classes whose fixed-subspace $U(64)$ optima increase monotonically
+from $3.0002/256$ to $3.079/256$, never below $3.000/256$.  A homotopy from a
+ten-qubit stabilizer $4$-uniform subspace (fixed-subspace optimum $18.36/256$)
+remains in a separate region with optima $18.29$--$18.50/256$; interpolation between
+the two anchors fails at the midpoint, so the sampled manifold has at least two
+separated regions, and the near-solution's region contains the lowest optima.  The
+plateau is not an artifact of the first-order optimizer: replacing Adam by L-BFGS
+with analytic gradients and a strong-Wolfe line search, or by damped Newton--CG with
+finite-difference Hessian-vector products, leaves the outcome unchanged---from the
+near-solution and from a $1024$-term sparse seed with random noise both optimizers
+return to exactly $3/256$, while the $\GF(4)$ graph-state seed reaches other
+stationary values between $6/256$ and $14/256$.  Two caveats on the loss landscape.
+First, \eqref{eq:loss} is not scale invariant: if a state of squared norm $N$ is
+inserted without the $1/N$ normalization, the loss
+$\sum_A\|N\rho_A-I/256\|^2$ can be lowered by shrinking the state without improving
+it.  For the $34/35$ near-solution the marginals satisfy
+$\sum_A\operatorname{Tr}\rho_A^2=38/256$, so the unnormalized loss is
+$(38N^2-70N+35)/256$, minimized at $N=35/38$, where it equals
+$105/9728<3/256$; all optimizers used here renormalize at every evaluation.
+Second, replacing the quadratic loss by $\sum_A d_A^p$ with $p>1$, or by a smooth
+maximum of the $d_A$, spreads the defect over all cuts (maximum deviation
+$0.54/256$ at total $11/256$), but descending these spread states with the quadratic
+loss returns them to exactly $3/256$; the Pareto frontier trades maximum against
+total deviation without going below $3/256$.  A Hessian diagnostic on the
+$34$-cut variety gives the same picture: at the near-solution the Hessian of the
+$34$-cut loss has the $122$ gauge null directions (the single-party
+$SU(4)^{\otimes8}$ orbit, the global phase, and the radial direction), and on a
+random $12$-dimensional gauge-orthogonal subspace its Rayleigh quotients lie in
+$[0.49,0.51]$, with no additional flat directions at the sampled resolution.
+Optimizing invertible local filters (the SLOCC orbit) applied to the near-solution,
+from random filters of moderate strength, also returns to exactly $3/256$ with the
+same defect structure; the plateau is therefore not an artifact of the unitary orbit.
+
+Networks of non-stabilizer perfect tensors are a separate candidate class.  The
+$O_{16}$ perfect tensor (real, orthogonal, support $64$) is an $\AME(4,4)$ state that
+is not a stabilizer state: only two Paulis have expectation $\pm1$, whereas a
+stabilizer state on eight qubits has $256$.  We sampled $10^4$ random six-tensor
+$5+3$ topologies with $O_{16}$ vertices and identity bonds; $109$ had full rank $256$
+on all five physical four-cuts.  The best bare network has loss $24.83/256$;
+optimizing its eight bond unitaries and logical-leg $U(64)$ lowers this to
+$22.95/256$.  The other rank-passing topologies plateau at $23.0$--$25.3/256$.
+Increasing the number of tensors improves the bare network: at $T=7$ (five thousand
+topologies, $115$ rank passers) the best state has loss $20.81/256$ with $15$ good
+cuts.  At $T=8$ (four thousand topologies, $99$ rank passers) the best state reaches
+$21.47/256$ with $11$ good cuts, and at $T=9$ (three thousand topologies, $133$ rank
+passers) the best sampled state is $29.48/256$ with $3$ good cuts.  The family
+therefore plateaus at $20$--$21/256$ for $T=6$--$8$ and does not approach the
+$3/256$ near-solution.
+
+The continuous families of $\AME(4,4)$ tensors behave differently.  Enphasing any
+nonzero entry of the $\GF(4)$ permutation representative by a phase preserves
+$2$-unitarity, and the resulting $5+3$ networks, after optimizing the vertex phases,
+the bond unitaries and the logical $U(64)$, converge to exactly $3/256$, with $34$ of
+the $35$ cuts at numerical zero and a single rank-$64$ failing cut.  Different random
+starts fail on different cuts---$(0,2,4,6)$, $(0,1,2,3)$, and $(0,4,6,7)$ in our
+runs---but the loss is always exactly $3/256$.  The plateau is therefore not specific
+to the two-block construction: it is reached by two independent families, the
+two-block gates and the enphased perfect-tensor networks, which strengthens the
+evidence that $3/256$ is a structural floor for these constructions.  Generic
+full-support $\AME(4,4)$ tensors, generated by optimization and lying in continuous
+LU families, are more rank-generic in the networks (passer rates $40$--$60\%$
+instead of $2\%$) but plateau at $15.5$--$26/256$ after optimization; the $3/256$
+attraction requires the near-stabilizer enphased tensors.
+
+Multi-copy SDP hierarchies cannot settle the problem at the levels we implemented.
+Any SDP whose constraints are PSD, operator-marginal equations, and whole-copy PPT is
+feasible at every copy number $k$, because $\Gamma_0=(I_H/D)^{\otimes k}$ reproduces
+all AME marginal values; the first valid constraints it fails are the complement
+purities for $|S|>n/2$, which must be added.  The exact level-2 purity SDP is
+infeasible for $(4,2)$ and $(8,2)$ but feasible for $(8,4)$; a level-2.5 relaxation
+with all 3-cycle moments and the single-party three-copy rectangle is feasible on the
+known-nonexistent $(7,2)$ and therefore cannot certify nonexistence of $(8,4)$.  At
+the next level we tested the two smallest genuinely mixed three-copy rectangle
+patterns; in the $S_n$-invariant reduction they are linearly dependent on the
+constraints already present (the rank of the linear system is unchanged), and the
+augmented SDP remains feasible on $(7,2)$.  The full level-4 ($m=4$) purification is
+computationally out of reach, with about $10^8$ positive-semidefinite scalars.
+
+Several structured families are excluded by elementary arguments.  A flat state with
+uniform amplitudes on a minimal support would be an index-unity orthogonal array
+$OA(4^4,8,4,4)$; the Bush bound gives $k\le v+t-1=7<8$.  On $1024$-term
+$\GF_2$-linear supports whose four-party projections are surjective, optimizing
+all complex amplitudes rather than only phases did not beat $3/256$ in our tests:
+a special support admits the flat state at $3/256$ as a stationary point and a
+second basin at $6/256$ (two rank-$64$ defects), while two random supports
+converge to $15$--$16/256$.  Fixed-point tensors of the abelian quantum doubles
+with total quantum dimension four ($\Z_4$ and $\Z_2\times\Z_2$) have bond
+dimension four but Schmidt rank four across every four-four cut, with deviation
+$63/256$; they are stabilizer states in the respective conventions.  No standard
+nonabelian model with total quantum dimension four and integer quantum dimensions
+was found.  Any network of GF(4)
+$\AME(4,4)$ tensors with
+identity bonds is a stabilizer state, excluded by \cite{BMS}.  Within the $\Z_4$
+convention, an exhaustive enumeration of the $2^{28}$ quadratic-phase states with
+$\{0,1\}$ edge labels shows that this subfamily reaches at most $28/35$ cuts, while
+the full canonical $\Z_4$ graph-state class is excluded by \cite{Wojcik}.  The
+256-point DFT gives $8/35$, and the Singer difference-set Hadamard of order $256$
+(the cyclic $(255,127,63)$ Hadamard, built from the trace of $\GF(2^8)$) is not
+$4$-unitary: only $1$ of the $35$ cuts is max mixed, with total loss $165.2/256$.
+
+A larger flat family behaves much better.  The Sylvester Hadamard
+$S=H_2^{\otimes8}$ admits the $512$-parameter phase orbit $H=D_1SD_2$ with
+unit-modulus diagonal $D_i$; every member is again a complex Hadamard, hence a flat
+state.  Optimizing the $35$-cut loss over these phases gives a state with $32$ cuts
+exactly maximally mixed: the three failing cuts
+$V_1=\{0,1,4,7\}$, $V_2=\{0,2,6,7\}$, $V_3=\{0,3,4,6\}$ each have a marginal with
+$64$ eigenvalues equal to $1/64$ and deviation exactly $3/256$, so the total loss is
+$9/256$.  The failures are spectral rather than rank obstructions: for random phases
+all $35$ flattenings have rank $256$, and the rank-$64$ structure appears only at
+the optimized point.  The optimum is stable under further phase refinement.  It is
+also a critical point of the unrestricted $35$-cut loss, not merely of the
+phase-restricted one: the gradient of the scale-invariant loss is
+$2\times10^{-8}$, and on a random ten-dimensional subspace orthogonal to the
+$512$-dimensional phase-orbit tangent space the Hessian Rayleigh quotients are
+$0.40$--$0.41$, consistent with a strict local minimum of the full loss.
+Optimizing invertible local filters applied to this state likewise returns to
+$9/256$, so the plateau persists in the SLOCC orbit.  It
+cannot be combined with the non-flat $34/35$ state by a two-state superposition: at
+the $31$ common good cuts the ratio $W=M_{\mathrm{NS}}M_F^{-1}$ does not satisfy
+$W^2\propto I$ (the eigenvalues of $W^2$ spread with maximal deviation about $1$
+from their mean), whereas a sum $aM_1+bM_2$ of two unitaries is unitary only when
+$W^2$ is a scalar multiple of the identity.  Hence no constant-coefficient
+combination $a|\psi_{\mathrm{NS}}\rangle+b|\psi_F\rangle$ is unitary at those cuts.
+This comparison uses the near-solution \eqref{eq:twoblock} and the flat state above.
+The same test on pairs of numerically found $34/35$ states with different failing
+cuts gives the same outcome: at the common good cuts the eigenvalues of $W^2$ spread
+over about $1$, so no two-branch superposition of this kind preserves them.
+
+Other Hadamard bases do not improve on this.  We constructed about $2400$
+order-$256$ Hadamard matrices from Bush-type (Kharaghani) designs,
+McFarland--Menon difference sets, Williamson arrays, Singer labelings, and Butson
+$BH(256,4)$ constructions; no bare matrix exceeds $8/35$ good cuts, and the total
+losses range from $163/256$ to $1125/256$ (Sylvester).  Optimizing the same
+$512$-dimensional row/column phase orbit on these bases, from warm and random
+starts, never produced a state with more than $32/35$ good cuts: the best
+genuinely different bases reach $25/35$ with total $12/256$ (the ququart Fourier base
+$F_4^{\otimes4}$) and $20/35$ with $12.5/256$ ($F_4\otimes$Sylvester$_{64}$), while
+the other bases collapse to a single good cut.  Tensor products of Sylvester factors
+are literally the Sylvester matrix, so regrouping the factors does not change the
+cut pattern; $F_4$ is not diagonally equivalent to $H_4$, so the Fourier bases are
+genuinely different.
+
+\begin{proposition}[Tensor-product Hadamards]\label{prop:tensor}
+Let $H$ be a grid tensor product of two or more complex Hadamard factors,
+$H[r,c]=\prod_f A_f(r|_{R_f},c|_{C_f})$, with the row and column bits partitioned
+into factor sets $R_f,C_f$ of size $k_f$.  Then $H$ is not $4$-unitary, and the flat
+state $H/256$ is not $\AME(8,4)$.
+\end{proposition}
+\begin{proof}
+At a four-four cut $S$ the $256\times256$ flattening factorizes as
+$M_S=\bigotimes_f N_f(S)$.  The conditions $M_SM_S^\dagger=256I$ and
+$M_S^\dagger M_S=256I$ force every factor to have constant singular values, and
+because the total row and column dimensions are equal, every $N_f$ to be square;
+hence every cut splits every factor's bits equally,
+$|R_f\cap S|+|C_f\cap S|=k_f$.  Let $W(f,P)$ be the number of factor-$f$ bits in
+party $P$.  The equality for all $35$ cuts forces $W(f,P)=k_f/4$ for every $P$, so
+$k_f\in\{0,4,8\}$.  With at least two proper factors this leaves only $\{4,4\}$: two
+order-$16$ factors, each with one bit in every party.  A four-party cut then induces
+an arbitrary $4|4$ split of the factor's eight bits, so each order-$16$ factor must
+itself be $4$-unitary, i.e.\ an $\AME(8,2)$ state, which does not exist
+\cite{Scott}.  Contradiction.
+\end{proof}
+
+\begin{corollary}[Party-level tensor products]\label{cor:partyprod}
+Let the eight parties be split into two or more nonempty sets, and suppose the
+pure state factorizes as a tensor product of factors supported on those sets
+(the factors may be arbitrary, not necessarily Hadamard or even unitary).  Then
+the state is not $\AME(8,4)$.
+\end{corollary}
+\begin{proof}
+Since the partition has at least two parts and at most one part can contain more
+than four parties, some factor is supported on a set $R$ with $1\le|R|\le4$.
+Choose a four-subset $S\supset R$, possible because $S$ may take any $4-|R|$
+additional parties from the complement.  Across $S$ the flattening is
+$M_S=v\otimes N$, where $v$ collects all legs of the $R$-factor on the row side
+(a column vector) and $N$ is the flattening of the remaining factors.  Hence
+$\rho_S=M_SM_S^\dagger=(vv^\dagger)\otimes(NN^\dagger)$ has rank at most
+$\operatorname{rank}(NN^\dagger)\le4^{4-|R|}<256$, whereas $I/256$ has rank
+$256$.  Therefore $\rho_S\ne I/256$.
+\end{proof}
+
+The stabilizer no-go applies to the eight-party state, not to the five-party
+subspace: Pauli-stabilizer 4-uniform rank-64 subspaces of $(\C^4)^{\otimes5}$ exist in
+the ten-qubit (GF(4)-type) Pauli group---they are $[[5,3,2]]_4$ codes in that
+convention, and we verified that all five four-party marginals of an explicit
+example equal $I_{256}$ exactly.  In the ququart Heisenberg--Weyl ($\Z_4$) convention
+no such stabilizer subspace exists: the two $\Z_4$ generators of a rank-$64$
+stabilizer code project bijectively onto $\Z_4^2$ at each party, their local
+symplectic products are odd units, and five odd units give an odd total commutation
+exponent, contradicting commutativity.  The ten-qubit examples suffice for the $5+3$
+family: a generic joint ancilla unitary $U(64)$ moves such a stabilizer Choi state
+outside the single-party-LU orbit of stabilizer states, so BMS does not exclude the
+$5+3$ family.
+
+\begin{proposition}[Codeword-stabilized no-go]\label{prop:cws}
+No codeword-stabilized or union-stabilizer code in the qudit Heisenberg--Weyl
+($\Z_4$) framework has parameters $((7,4,4))_4$.
+\end{proposition}
+\begin{proof}
+Codeword-stabilized (CWS) and union-stabilizer codes are a non-additive family not
+covered by the stabilizer no-go.  A pure $((7,4,4))_4$ code is MDS and hence pure.
+In a CWS code with word stabilizer
+$S$, the full stabilizer of the word state with $|S|=4^7$, the diagonal
+Knill--Laflamme conditions for all Pauli errors of block weight at most $3$ force $S$
+to have minimum block weight at least $4$: if $E\in S$ has weight at most $3$, then
+$W_lEW_l^\dagger$ stabilizes the $l$-th codeword for every $l$, so
+$\langle w_l|W_lEW_l^\dagger|w_l\rangle=\pm1$, contradicting the purity condition for
+the Pauli operator $W_lEW_l^\dagger$ of the same weight; a nonlinear classical code
+cannot remove such an element.  Suppose that such an $S$ exists.  Let
+$T=\{0,2\}^{14}$, let $\pi:\Z_4^{14}\to\GF_2^{14}$ be the mod-two reduction and let
+$U=\pi(S)$, of dimension $a$.  Then $S\cap T=2U^{\perp}$: the inclusion follows from
+$0=B(f,2w)=2B_2(\pi f,w)\pmod 4$ for $f\in S$ and $2w\in S$, and the sizes agree since
+$|S\cap T|=2^{14-a}=|2U^{\perp}|$.  Hence $U^{\perp}$ is an additive code over $\GF_4$
+of length $7$, with block distance at least $4$, and $2^{14-a}$ elements.  The
+Singleton bound gives $a\ge6$, while $U$ is totally isotropic, so $a\le7$.  If $a=7$,
+$U$ is a maximal isotropic subgroup with no element of block weight at most $3$, i.e.\
+the stabilizer of a seven-qubit $\AME(7,2)$ state, which does not exist \cite{HGS}.
+If $a=6$, $U^{\perp}$ would be an additive MDS code over $\GF_4$ of length $7$ with
+$r=14-a=8$ (dimension $k=r/2=4$ over $\GF_4$).  Such a code does not exist: the
+Griesmer-type bounds and the classification of additive MDS codes over $\GF_4$
+exclude it \cite{BLP,BGL}, and independently an exhaustive enumeration of its normal
+forms---up to coordinate permutation the code is the graph of an $\GF_2$-linear map
+$\GF_4^4\to\GF_4^3$, which leaves $46\,656$ normalized cases, a search validated on
+the known $(6,3,4)_4$ code---finds no solution.  Contradiction.  Hence no CWS or union-stabilizer code exists for
+$\AME(8,4)$.  (In passing, the self-dual quantum MacWilliams identity fixes the weight
+enumerator that a hypothetical $\Z_4$-Weyl $[[7,0,4]]_4$ stabilizer state would have,
+$(A_0,\dots,A_7)=(1,0,0,0,105,1008,4830,10440)$, and the qudit shadow inequalities are
+satisfied; the exclusion above does not rely on these facts.)
+\end{proof}
+
+Union-stabilizer states in the binary ($\GF(2)^h$) convention are not covered by
+\cite{BMS}, which excludes single stabilizer states, nor by
+Proposition~\ref{prop:cws}, which is formulated in the qudit Heisenberg--Weyl
+framework.  We tested $|\psi\rangle=\sum_{l=1}^L\alpha_lW_l|G\rangle$ for
+$L=2,3,4$, with $|G\rangle$ a $16$-qubit graph state (the exact graph-state form
+of the $\GF(4)$ $34/35$ state), Pauli words $W_l$, and arbitrary complex
+$\alpha_l$.  Every Pauli word factorizes across any cut, so each branch has the
+base marginal spectra and the failing-cut marginal has rank at most $16L^2$
+($64$, $144$, $256$ for $L=2,3,4$).  An exact phase-parity screen for the $34$
+flat cuts leaves $126$ of $4463$ candidate words for $L=2$; magnitude scans over
+all passers give failing deviation exactly $15/256$ at rank $16$, never rank
+$32$ or $64$.  The phase-consistent triples and quadruples ($400$ and $113$)
+also give $15/256$ at rank $16$, and nonlinear optimization of ten structured
+$L=4$ families returns $15/256$; random graph-word samples reach at best
+$19.0004/256$.  Hence the best union-stabilizer state found is $34/35$ at
+$15/256$, far above $3/256$; for $L=2$ the rank bound alone gives
+$d\ge3/256$, so this family cannot improve on the plateau.  In the $\Z_4$-Weyl
+convention the seed is not the standard graph state---the generators
+$X_i\prod_jZ_j^{C_{ij}}$ with $C_{ij}=2\operatorname{Tr}(G_{ij})$ do not
+stabilize it, and neither does any weight-one or weight-two Weyl word---so the
+restriction screen is unavailable; a direct
+relative-unitary screen over $6720$ Weyl words leaves $24$ passers, all
+single-party two-torsion words, and all give $15/256$ at rank $16$; bounded
+$L=3,4$ searches also return $15/256$.
+
+The negative results are consistent with the known obstructions.  Quadratic phases
+reduce to graph/stabilizer states and are excluded in the $\GF(4)$ convention
+\cite{BMS}.  Any solution must be non-stabilizer and must have more than $4^4$ nonzero
+amplitudes in every product basis \cite{Bernal,QiqcOP}, so minimally supported and
+low-rank tensor networks are natural to fail.  The six-perfect-tensor
+networks with bond dimension four also failed, suggesting that either a larger bond
+dimension or a different topology (as in the decomposition results of
+\cite{Casas,PW} for $k=6,8$) is required.
+
+Several research directions could sharpen the search.  First, the state-polynomial
+semidefinite hierarchy for quantum codes \cite{SDP} is formulated for qubit codes:
+it uses Hermitian Pauli letters with $\pm1$ anticommutation zeros, and its
+completeness argument relies on the quasi-Clifford classification available there.
+Ququart Heisenberg--Weyl letters are non-Hermitian and commute up to fourth roots of
+unity, so that structure is absent; moreover the level-one moment matrix would be
+indexed by $16^8$ letters and the L\"ov\'asz-type relaxation would have
+$16^8\times16^8$ entries.  In its published form the hierarchy therefore does not
+give a certificate for $(8,4)$; a phase-aware qudit generalization would need a
+different completeness argument.  Concretely, the weight-only qudit relaxation is
+feasible---an explicit Euclidean self-dual $[8,4,5]_{16}$ MDS code supplies a
+feasible point---whereas a qubit-style parity surrogate (imposing $x=0$ whenever a
+label has an odd difference between its $X$- and $Z$-letter counts) is infeasible
+but invalid for the Heisenberg--Weyl commutator $i^{B(a,b)}$; a valid
+phase-aware relaxation using the symplectic form $B\bmod4$ is the missing
+ingredient.  Even the naive candidate $G_{a,b}=i^{B(a,b)}\overline{G_{a,b}}$ is
+invalid: it fails on the known $\AME(4,4)$ state by up to $0.5$, because
+$\operatorname{Tr}(\rho P(b-a))$ carries a free phase.  The valid route would
+require the $\mathrm{Sp}(2,\Z_4)\wr S_n$-reduced Hermitian-part moment SDP,
+with $170\,544$ ($\mathrm{Sp}$) or $116\,280$ ($\mathrm{GL}$) pair-orbit
+variables at $n=7$.  The pure-code zeros leave $146\,419$ multisets, on which
+the lifted weight-only linear system has rank $19$ and is feasible.  The
+phase-aware linear relations can be derived exactly: for $P_aP_b=i^{B}P_{a+b}$
+the Hermitian-part products satisfy
+$M_{11}-M_{22}=\cos(\pi B/2)\,T$ and $M_{12}+M_{21}=\sin(\pi B/2)\,T$ (with the
+swapped analogues), validated on $\AME(4,4)$ to $2\times10^{-16}$; together with
+Hermiticity they reduce the real dimension to $146\,419$ but remain compatible
+with the weight-only solution (an explicit feasible point exists).  The
+remaining gap is the PSD block structure of the Hermitian-part moment matrix
+under $\mathrm{Sp}(2,\Z_4)\wr S_7$.  An $S_7$-only decomposition is intractable:
+the trivial block alone is $170\,544^2$ (about $116$ GB), and the largest $S_7$
+block has size $2\,170\,560$.  The full wreath-product reduction is now
+explicit.  The local $\mathrm{Sp}(2,\Z_4)$ character table has ten classes and
+degrees $1,1,1,1,2,2,3,3,3,3$, and the local permutation module decomposes as
+\[
+  \C^{16}=3\cdot\mathbf1\oplus2\cdot\mathbf2_a
+  \oplus\mathbf3_a\oplus\mathbf3_b\oplus\mathbf3_c
+\]
+(multiplicities $(1,3),(2,2),(3,1),(3,1),(3,1)$), so the local commutant is
+$A_1=\mathrm{End}_{\mathrm{Sp}}(\C^{16})
+=M_3(\C)\oplus M_2(\C)\oplus\C^3$.  Since the symmetric algebra of a direct
+sum is the tensor product of the symmetric algebras, the global commutant is
+\[
+  A=(A_1^{\otimes7})^{S_7}=\mathrm{Sym}^7(A_1)
+  =\bigoplus_{a+b+c=7}\mathrm{Sym}^a(M_3)\otimes\mathrm{Sym}^b(M_2)
+  \otimes\mathrm{Sym}^c(\C^3).
+\]
+By Schur--Weyl, $\mathrm{Sym}^a(M_d)=\mathrm{Schur}_a(d)
+=\bigoplus_{\lambda\vdash a,\ \ell(\lambda)\le d}M_{s_\lambda(1^d)}(\C)$,
+and $\mathrm{Sym}^c(\C^3)$ is commutative of dimension $\binom{c+2}{2}$.
+Hence the moment matrix splits into PSD blocks of size
+$s_\lambda(1^3)\,s_\mu(1^2)$, one for each partition $\lambda\vdash a$ with at
+most three parts, $\mu\vdash b$ with at most two parts, and each of the
+$\binom{c+2}{2}$ colour multisets.  An exact integer enumeration gives $815$
+blocks, $\sum m_\rho^2=170\,544$ (the phase-free orbital count), and largest
+block $72$.  The $\mathrm{Sp}(2,\Z_4)\wr S_7$-reduced $\Gamma$ relaxation is
+therefore a standard small-block SDP; infeasibility would prove nonexistence,
+while feasibility would be inconclusive.  The linear constraints themselves
+were checked exactly on the $\AME(4,4)$ control: the pure zeros (all forbidden
+pairs give $\Gamma=0$), the Krawtchouk/KL relations (the weight enumerator
+$A_i=(1,0,0,60,195)$ satisfies them with equality), and the identities
+C0--C4 all hold to machine precision.  In the qudit case Eq.~(65) applies only
+to commuting pairs, $E_AE_B^\dagger=E_B^\dagger E_A$ (condition~(i) of the
+paper), together with the triple-permutation condition~(ii); on the
+$\AME(4,4)$ control the raw equality then holds exactly on all commuting pairs
+($1007/1007$).  Non-commuting pairs are excluded from Eq.~(65); for them the
+general moment identity carries a phase,
+$\Gamma_{A,A-B}=[\varphi(A,A-B)/\varphi(A,B)]\,\Gamma_{AB}$.
+That phase-carrying identity is itself a valid linear constraint on
+$\Gamma$.  With the definition
+$\Gamma_{AB}=\chi_A^*\chi_B\langle E_AE_B^\dagger\rangle$ and
+$\chi_A=\langle E_A\rangle$ of \cite{SDP}, the state-dependent $\chi$
+factors cancel in the ratio, so the phase is fixed by the labels; and
+every $S\in\mathrm{Sp}(2,\Z_4)$ satisfies $\det S\equiv1\pmod4$, so
+$i^{\langle A,B\rangle}$ is invariant under the symmetry group and the
+identity survives the group average.  We verified the phase on the
+$\AME(4,4)$ control on genuine nonzero pairs (the ratio is exactly
+$1,\ii,-1,-\ii$ for $\langle A,B\rangle=0,1,2,3$).  This strengthens the
+commutation-conditional set: in the orbit space the identity pairs
+$(A,B)$ with $(A,A-B)$, and on the complex orbit space
+$\mathrm{Sym}^7(A_1)$ of dimension $170\,544$ the associated involution
+$D_\varphi^{-1}R$ has a fixed subspace of dimension $85\,822$
+(codimension $84\,722$), of which the phase-one relations are a part.
+In block space the same involution is $U_{\mathrm{blk}}=TPT^{-1}$, where
+$P$ is the orbit permutation carrying the phases ($P^2=1$) and $T$ the
+orbit-to-block transform.  We verified that the local involution mixes
+the three Wedderburn components---its transported $16\times16$ matrix
+has off-component norm comparable to its on-component norm---so no
+site-by-site product formula is available and the full $T$ is required.
+The fast transform described below makes $U_{\mathrm{blk}}$ and the
+projection $(I+U_{\mathrm{blk}})/2$ computable, and the resulting
+$\ell=2$ feasibility question is addressed numerically below.  The qubit
+anticommutation zero, Eq.~(63), is not imposed: the control violates its naive
+qudit analogues, and the Heisenberg--Weyl commutator $i^{B}$ would require a
+separate derivation.  With the commutation-conditional relation the free orbit
+components are $1679$ at $n=4$ and $109\,055$ at $n=7$.
+
+The block machinery and the constraint set were validated end-to-end on the
+$n=4$ control.  The mixed-sector block formula was verified exactly on $n=2$
+and $n=3$ (the tensor product of the aligned local Wedderburn blocks with
+Sym$^2/\Lambda^2$ projections, no connecting map), and the $n=4$ builder
+reproduces the trace identity $\operatorname{Tr}E_j=\sum_\rho d_\rho
+\operatorname{Tr}X_\rho(j)$ to $6\times10^{-12}$.  The $n=4$ control SDP has
+$1678$ real variables, $66$ equality and $4$ inequality rows, and $108$
+Hermitian PSD blocks; with the locked constraint set it solves feasible (SCS,
+objective zero), with the group-averaged $\AME(4,4)$ $\Gamma$ as an exact
+witness (block eigenvalues $\ge-3\times10^{-16}$) and solver residuals at the
+$10^{-9}$ level.  At $n=7$ the target has $109\,055$ real variables and $815$
+blocks.  The forward block map is now implemented as a fast transform: a
+stable substitution on the $16^7$ letter monomials composed with a
+block-diagonal reassembly over the Wedderburn blocks costs about
+$2.4\times10^8$ complex multiplications per application, two to four
+orders of magnitude below the earlier dense estimate, while the adjoint
+satisfies $\langle Tx,y\rangle=\langle x,T^\dagger y\rangle$ to
+$10^{-14}$ and the inverse round-trips to $2\times10^{-11}$.  The
+constraint set, however, has only about $150$ real rows, and every constraint
+matrix is the group average of a \emph{product} element, whose Wedderburn
+blocks are computable site-by-site from the local data.  The product formula
+was validated exactly at $n=4$ against the orbital-sum construction, and at
+$n=7$ by exact trace identities: $\operatorname{Tr}M_2=\operatorname{Tr}D=1$
+for every letter orbit, $\operatorname{Tr}M_0=1$ only for the all-zero letter,
+and $\operatorname{Tr}C_4=16^7$.  Working directly in the $170\,544$-dimensional
+block space, cyclic projections onto the affine constraints and the PSD cone
+converge to an explicit feasible point of the $n=7$ relaxation with the
+constraint set C0--C4 and the Krawtchouk/KL relations, without the pure zeros
+and Eq.~(65): the refined point has normalized equality residual
+$7\times10^{-16}$, block eigenvalues $\ge-7\times10^{-16}$, and raw residuals
+$8\times10^{-8}$ against right-hand sides up to $2\times10^{7}$.  Adding the
+single-letter part of condition A, $P_{\mathrm{int}}\Gamma=0$ for the
+projector onto letters of symplectic weight $1,2,3$, is a cheap block
+projection, and the iteration remains feasible (equality residual
+$9\times10^{-10}$, block eigenvalues $\ge-9\times10^{-16}$).  By conic duality
+these feasible points force the corresponding dual optima to be exactly zero:
+for every dual-feasible $y$, weak duality gives
+$b\cdot y=\langle\sum_i y_iH_i,\Gamma\rangle\le 0$, while $y=0$ attains zero.
+Hence the moment relaxation at these levels cannot certify nonexistence of
+$\AME(8,4)$.  The weight-one part of the difference zeros is expressible
+through the product formula: the $364=13\cdot28$ weight-one orbits (one
+non-diagonal local pair type and six from $\{z/z,h/h,p/p\}$) have
+product-form blocks, and imposing all of them keeps the relaxation feasible.
+The enlarged system has $794$ normalized equality rows; a joint projection
+with a blockwise Gram matrix (condition number $2.3\times10^{18}$) lowers the
+residual from $11.6$ to $9.6\times10^{-8}$, with block eigenvalues
+$\ge-9\times10^{-16}$ and maximum raw weight-one orbit coefficient
+$|c_o|=1.3\times10^{-9}$.  The weight-one zeros alone therefore do not make
+the relaxation infeasible.  Of the difference-weight-two zeros, the $432$
+``cheap'' non-commuting orbits ($48$ non-commuting pair types times nine
+diagonal multisets, $65\,142$ arrangements) were also imposed in a
+$1640$-row joint system; cyclic projection lowered the normalized residual
+from $3.1$ to $4.8\times10^{-6}$, with block eigenvalues
+$\ge-1.4\times10^{-15}$ and support leakage $\approx3\times10^{-18}$, before
+the iteration was stopped, consistent with feasibility but short of the
+target tolerance.  The remaining weight-two and -three zeros ($1479+6825$
+orbits) and Eq.~(65) remain unimplemented, so the full $\ell=2$ relaxation
+is not settled here.  This matters for calibration: the
+qubit $(7,1,4)_2$ nonexistence of \cite{SDP} is proved at this same
+intermediate Lov\'asz ($\ell=2$) level, so the full $\ell=2$ ququart
+relaxation---with complete condition A and Eq.~(65)---is the natural target.
+
+Adding the phase-carrying identity $c=Pc$ to the enlarged $794$-row system
+closes the remaining gap at this level apart from the remaining
+weight-two/three zeros and Eq.~(65).  We implemented this level and tested it.  The
+transform is applied in balanced eigencoordinates
+$c\mapsto\Lambda^{-1/2}E^{-1}c$, where $E\Lambda E^{-1}$ is the
+eigendecomposition of the symmetric seventh power of the local site map;
+in these coordinates the forward operator has norm $57.5$ and the
+involution $P$ amplifies by $0.79$ (in block coordinates the same
+involution amplifies by $2.9\times10^2$).  The transform is strongly
+non-normal: the eigenvalue-modulus spread of the symmetric power is
+$2.02^7\approx1.4\times10^2$, while its singular-value spread is
+$6.46^7\approx4.7\times10^5$.  Balancing fixes the large norm but
+not the smallest singular value: the inverse maps random unit vectors to
+norm $\approx10^3$, so $\sigma_{\min}(T)\lesssim10^{-3}$ and
+$\operatorname{cond}(T)\gtrsim6\times10^4$.  Every first-order feasibility
+method we tried stalls or diverges at this conditioning.  Cyclic
+projections with the oblique projection $(I+U_{\mathrm{blk}})/2$ on the
+verified feasible point amplify by $2.9\times10^2$ per application (the
+affine residual grows from $10^{-7}$ to $6\times10^4$).
+Chambolle--Pock with Dykstra projections, and a split-dual variant with
+exact affine, PSD and support projections, keep $c=Pc$ to
+$2\times10^{-14}$ throughout but leave the primal image $Tc$ with affine
+residual stuck at $4.6\times10^1$ and a negative block minimum
+eigenvalue.  A conjugate-gradient solve of the $794$-row normal equations
+diverges, with the residual oscillating between $2\times10^1$ and
+$6\times10^1$ times $\|b\|$.  The same phase-augmented
+alternating-projection scheme converges monotonically on the $n=4$
+control from a $10\%$ perturbation (phase-identity residual
+$8.4\times10^{-3}\to1.5\times10^{-4}$, block minimum eigenvalue
+$-10^{-16}$), so the $n=7$ failures reflect the conditioning of $T$, not
+an implementation error.  Consequently the phase-augmented level remains
+\emph{undecided}: neither a feasible point nor a Farkas certificate was
+obtained.  The inverse-free dual stationarity
+$T^\dagger M=T^\dagger\mathcal A^\dagger y+(I-P^\dagger)z$, with
+$\mathcal A$ the affine constraint matrix, $M\succeq0$ blockwise and
+$b\cdot y>0$, is the concrete form a nonexistence certificate would take.
+
+A variational reformulation puts the same question in a different light.  Let
+\begin{equation}
+  |\psi\rangle=\frac{1}{\sqrt D}\sum_{ij}U_{ij}|i\rangle_A|j\rangle_B
+\end{equation}
+be an $\AME(8,d)$ state with $d>4$, $D=d^4$, and let $S_i\subset\C^d$ be
+four-dimensional subspaces with projectors $\Pi_i$.  Set
+$\Pi=\bigotimes_i\Pi_i$ and $p=\langle\psi|\Pi|\psi\rangle$.  For every cut,
+\begin{equation}
+  p=\frac1D\Tr\!\bigl(\Pi_AU_A\Pi_{A^c}^{\mathsf T}U_A^\dagger\bigr),
+\end{equation}
+where $\Pi_{A^c}^{\mathsf T}$ is the transpose (equivalently the projector onto
+the complex-conjugate subspace $\overline{S}_{A^c}$).  The projected state
+$\Pi|\psi\rangle/\sqrt p$ has four-party reduction
+\[
+  \rho_A=\frac{1}{pD}\,\Pi_AU_A\Pi_{A^c}^{\mathsf T}U_A^\dagger\Pi_A .
+\]
+It is $\AME(8,4)$ if and only if for every four-cut $A$ this compression is a
+scalar multiple of $\Pi_A$ (its trace is $Dp$, so the scalar is $Dp/4^4$).
+Since $\Tr(PQ)\le\operatorname{rank}Q$ for projectors $P,Q$, we have
+$p\le(4/d)^4$ for every cut.  A sufficient condition is $p=(4/d)^4$: it
+forces $U_A\Pi_{A^c}^{\mathsf T}U_A^\dagger\ge\Pi_A$ for every cut, hence
+$U_A$ maps $\overline{S}_{A^c}$ onto $S_A$, and then the compression is
+$\Pi_A$ itself.  (The same argument with qubit subspaces gives
+$p\le(2/d)^2$ for $\AME(4,d)$ parents; equality would force the analogous
+subspace mapping and hence $\AME(4,2)$, which does not exist.)  Neither the
+coupled and mixed-phase constructions \cite{Pandya26} nor the
+twice-a-prime-power family \cite{TwicePrime} supplies such a parent: they
+produce only odd-party or odd-field states.  A first numerical test of the
+sufficient condition uses the $\AME(8,7)$ extended Reed--Solomon state
+(the uniform superposition over the $[8,4,5]_7$ code, $2401$ codewords) and
+gradient ascent over the eight Grassmannians $\mathrm{Gr}(4,7)$: the maximum
+projection probability found is $p\approx8\times10^{-6}$, four orders of
+magnitude below $(4/7)^4=0.1066$.  This parent therefore does not support
+the maximal-probability subspace-preserving route; the more general
+scalar-compression condition is not tested by this objective.
+
+The projective Clifford phases act on the state Gram matrix but not on
+$\Gamma$.  An attempted shortcut through the phase part does not produce a
+linear programme: the global commutant of the monomial group $\tilde H\wr S_7$
+on the letter space has dimension $\binom{12}{7}=792$ and is commutative, but
+it is the symmetry algebra of the state Gram matrix
+$G_{ab}=\langle E_a^\dagger E_b\rangle$, not of the Lov\'asz matrix
+$\Gamma_{AB}=\chi_A^*\chi_B\langle E_AE_B^\dagger\rangle$ that carries the code
+constraints.  On a two-ququart control and on the $\AME(4,4)$ state we verified
+that under a local Clifford
+$\Gamma'_{AB}=\Gamma_{S^{-1}A,S^{-1}B}$, all phases cancelling, so the symmetry
+group of the $\Gamma$ relaxation is exactly the permutation group
+$\mathrm{Sp}(2,\Z_4)\wr S_n$.  The invariant Gram matrix, by contrast, is
+forced to the identity ($G_{aa}=1$ together with monomial invariance
+diagonalizes it) and does not meet the degree-two purity constraints; the $792$
+count therefore does not reduce the $\Gamma$ relaxation to an LP.
+The shadow inequality is only the first level and
+does not exclude the parameter set.  Tensor-rank invariants are saturated for
+any hypothetical solution---every four-four flattening has maximal rank---and
+beyond quadratic phases no known rank criterion characterizes the exact
+vanishing of the required character sums; a finite-field covolume comparison in
+the style of recent theta-lift proofs degenerates because the marginal Gram
+matrices are pinned to $I/256$.  Second, the moment-map formulation of the AME conditions as a
+common zero of the $U(4)^S$ moment maps, together with the Klyachko/Horn
+inequalities for the $35$ four-party spectra, may yield a representation-theoretic
+obstruction.  Third, discrete Wigner functions and magic measures could quantify the
+non-stabilizerness required of a solution.  Finally, systematic phase-coded
+orthogonal arrays and difference matrices may provide non-stabilizer constructions
+that random optimization does not reach.
+
+We emphasize that the existence of $\AME(8,4)$ remains open.  The present note
+reports a computational exploration and a structured near-solution; it neither
+constructs an $\AME(8,4)$ state nor proves that none exists.  It does exclude the
+stabilizer, canonical graph-state, quadratic-phase, grid-tensor-product Hadamard, and
+codeword-stabilized and union-stabilizer families, so a solution, if one exists, must
+lie outside all of them.
+
+\section*{Data availability}
+
+\begin{sloppypar}
+The four optimized gates of the best state, the scripts used to generate the data,
+and the figures are included as ancillary files with this preprint.  The gates are
+stored in the ancillary file \texttt{near\_solution\_gates.npz} as a complex array of
+shape $(4,16,16)$; the state is obtained from \eqref{eq:twoblock} with $U_i$ acting on
+parties $(i,4+i)$.  The same gates are printed to four decimal places in
+Appendix~\ref{app:gates}, and Table~\ref{tab:cuts} lists the deviations of all 35
+cuts.
+\end{sloppypar}
+
+\appendix
+\section{The near-solution data}
+
+The ancillary file \texttt{near\_solution\_gates.npz} contains the array
+\texttt{gates} of shape $(4,16,16)$ and the array \texttt{party\_pairs} equal to
+$[[0,4],[1,5],[2,6],[3,7]]$.  With the block state \eqref{eq:ame44}, the state is
+\begin{equation}
+  |\Psi\rangle
+  =(\texttt{gates}[0]\otimes\cdots\otimes\texttt{gates}[3])
+  \bigl(|A\rangle\otimes|A\rangle\bigr),
+\end{equation}
+where each gate acts on the pair indicated by \texttt{party\_pairs} and as the
+identity elsewhere.  The loss \eqref{eq:loss} of this state is $3/256$; all cuts but
+$S=\{0,2,3,5\}$ are maximally mixed to numerical precision.
+
+The gate matrices are printed to four decimal places in
+Appendix~\ref{app:gates}, and the deviations of all 35 cuts are listed in
+Table~\ref{tab:cuts}.  The printed gates are for inspection; the ancillary file
+contains the full double-precision data.
+
+\input{cuts_table.tex}
+\clearpage
+\input{gates_appendix.tex}
+\begin{thebibliography}{99}
+\bibitem{Helwig} W. Helwig, W. Cui, J. I. Latorre, A. Riera, and H.-K. Lo, Absolute
+maximal entanglement and quantum secret sharing, Phys.\ Rev.\ A \textbf{86}, 052304
+(2012).
+\bibitem{Goyeneche} D. Goyeneche, D. Alsina, J. I. Latorre, A. Riera, and
+K. \.Zyczkowski, Absolutely maximally entangled states, combinatorial designs, and
+multiunitary matrices, Phys.\ Rev.\ A \textbf{92}, 032316 (2015).
+\bibitem{HESG} F. Huber, C. Eltschka, J. Siewert, and O. G\"uhne, Bounds on
+absolutely maximally entangled states from shadow inequalities, and the quantum
+MacWilliams identity, J.\ Phys.\ A:\ Math.\ Theor.\ \textbf{51}, 175301 (2018);
+arXiv:1708.06298.
+\bibitem{BMS} S. Ball, E. Moreno, and R. Simoens, Stabilizer codes over fields of
+even order, IEEE Trans.\ Inf.\ Theory \textbf{71}(5), 3707--3718 (2025);
+arXiv:2401.06618.
+\bibitem{DZ} Z. Dahbi and A. Za\"ir, Entanglement-rank duality in quadratic phase
+quantum states, arXiv:2605.05167 (2026).
+\bibitem{PW} B. Pozsgay and I. M. Wanless, Tensor network decompositions for
+absolutely maximally entangled states, Quantum \textbf{8}, 1339 (2024);
+arXiv:2308.07042.
+\bibitem{Survey} G. Rajchel-Mieldzio\'c, R. Bistro\'n, A. Rico, A. Lakshminarayan,
+and K. \.Zyczkowski, Absolutely maximally entangled pure states of multipartite
+quantum systems, Rep.\ Prog.\ Phys.\ \textbf{89}, 057601 (2026); arXiv:2508.04777.
+\bibitem{RL} S. Gupta, U. Kandpal, A. Paul, A. Shankar, A. Lakshminarayan, and
+S. Dhomkar, Reinforcement learning framework for discovering maximally entangled
+states, arXiv:2612.03319 (2026).
+\bibitem{Bernal} A. Bernal, On the existence of absolutely maximally entangled states
+of minimal support, Quantum Phys.\ Lett.\ \textbf{6}, 1 (2017), arXiv:1603.06082; and
+On the existence of absolutely maximally entangled states of minimal support II,
+arXiv:1807.00218 (2018).
+\bibitem{Wojcik} J. W\'ojcik, O. Makuta, W. Bruzda, and R. Augusiak, On non-existence
+of absolutely maximally entangled canonical graph states in even local dimensions,
+arXiv:2603.18193 (2026).
+\bibitem{HGS} F. Huber, O. G\"uhne, and J. Siewert, Absolutely maximally entangled
+states of seven qubits do not exist, Phys.\ Rev.\ Lett.\ \textbf{118}, 200502 (2017);
+arXiv:1608.06228.
+\bibitem{Scott} A. J. Scott, Multipartite entanglement, quantum-error-correcting
+codes, and entropic inequalities, Phys.\ Rev.\ A \textbf{69}, 052330 (2004).
+\bibitem{BLP} S. Ball, M. Lavrauw, and T. Popatia, Griesmer type bounds for additive
+codes over finite fields, integral and fractional MDS codes, arXiv:2406.08916 (2024).
+\bibitem{BGL} S. Ball, G. Gamboa, and M. Lavrauw, On additive MDS codes over small
+fields, Adv.\ Math.\ Commun.\ \textbf{17}(4), 828--844 (2023); arXiv:2012.06183.
+\bibitem{Shi} Shi, Zhang, Zhao, and Li, Complete existence classification of
+seven-partite absolutely maximally entangled states, arXiv:2608.01011 (2026).
+\bibitem{Casas} B. Casas, G. Rajchel-Mieldzio\'c, M. P{\l}odzie\'n, W. Bruzda, and
+K. \.Zyczkowski, Quantum circuits for high-dimensional absolutely maximally entangled
+states, arXiv:2504.05394 (2025).
+\bibitem{Hontarenko} Hontarenko and \.Zyczkowski, Absolutely maximally entangled
+states of $2q$ parties in every odd prime-power dimension $q$, arXiv:2609.11796
+(2026).
+\bibitem{Bevins} Bevins et al., Symmetry-guided construction and exact
+certification of absolutely maximally entangled states, arXiv:2608.05781
+(2026).
+\bibitem{Pandya26} Pandya, Absolutely maximally entangled states in composite
+dimensions beyond product constructions, arXiv:2612.00509 (2026).
+\bibitem{TwicePrime} Explicit absolutely maximally entangled states in
+dimensions twice a prime power, arXiv:2611.17216 (2026).
+\bibitem{Raissi} Raissi, Gogolin, Riera, and Ac\'in, Constructing optimal quantum
+error correcting codes from absolute maximally entangled states, arXiv:1701.03359.
+\bibitem{SDP} G. Angl\`es Munn\'e, A. Nemec, and F. Huber, SDP bounds on quantum
+codes, arXiv:2408.10323 (2024).
+\bibitem{OQP35} Open Quantum Problems, Problem 35, IQOQI Vienna,
+\url{https://oqp.iqoqi.oeaw.ac.at/}.
+\bibitem{QiqcOP} Eight-ququart AME state and the $((7,4,4))$ ququart MDS code,
+\url{https://qiqc-op.com/problem/op_b08ad9d4371ed0cb/}.
+\end{thebibliography}
+\end{document}

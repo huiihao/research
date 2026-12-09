@@ -1,0 +1,35 @@
+identity gates loss 0.72265625 x256=185.0000 good 10
+D:\lefttosolve\agents\tensor_code\opt416.py:47: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  L=L+d; devs.append(float(d))
+[416 s1 id] it 0 L 0.480992 (123.134/256) good 3 best 0.480992 t 0.9s
+[416 s1 id] it 50 L 0.109321 (27.986/256) good 3 best 0.109321 t 29.8s
+[416 s1 id] it 100 L 0.106019 (27.141/256) good 3 best 0.106019 t 53.3s
+[416 s1 id] it 150 L 0.103413 (26.474/256) good 3 best 0.103413 t 83.8s
+[416 s1 id] it 200 L 0.095210 (24.374/256) good 3 best 0.095030 t 117.1s
+[416 s1 id] it 250 L 0.084759 (21.698/256) good 3 best 0.084759 t 150.7s
+[416 s1 id] it 300 L 0.081473 (20.857/256) good 3 best 0.081473 t 178.6s
+[416 s1 id] it 350 L 0.070275 (17.990/256) good 3 best 0.070275 t 213.8s
+[416 s1 id] it 400 L 0.068881 (17.634/256) good 3 best 0.068881 t 242.8s
+[416 s1 id] it 450 L 0.067595 (17.304/256) good 3 best 0.067595 t 267.6s
+[416 s1 id] it 500 L 0.064377 (16.481/256) good 3 best 0.064377 t 294.0s
+[416 s1 id] it 550 L 0.062389 (15.971/256) good 3 best 0.062389 t 322.9s
+[416 s1 id] it 600 L 0.061385 (15.714/256) good 3 best 0.061385 t 348.8s
+[416 s1 id] it 650 L 0.060990 (15.613/256) good 3 best 0.060804 t 383.5s
+[416 s1 id] it 700 L 0.059897 (15.334/256) good 3 best 0.059897 t 414.1s
+[416 s1 id] it 750 L 0.054485 (13.948/256) good 3 best 0.054478 t 442.6s
+[416 s1 id] it 800 L 0.053049 (13.581/256) good 3 best 0.053049 t 464.4s
+[416 s1 id] it 850 L 0.035558 (9.103/256) good 3 best 0.035558 t 491.5s
+[416 s1 id] it 900 L 0.035158 (9.000/256) good 3 best 0.035158 t 514.9s
+[416 s1 id] it 950 L 0.035156 (9.000/256) good 19 best 0.035156 t 538.9s
+[416 s1 id] it 1000 L 0.035156 (9.000/256) good 26 best 0.035156 t 563.5s
+[416 s1 id] it 1050 L 0.035156 (9.000/256) good 26 best 0.035156 t 586.5s
+[416 s1 id] it 1100 L 0.035157 (9.000/256) good 15 best 0.035156 t 606.8s
+[416 s1 id] it 1150 L 0.035156 (9.000/256) good 15 best 0.035156 t 628.6s
+[416 s1 id] it 1200 L 0.035156 (9.000/256) good 21 best 0.035156 t 654.1s
+[416 s1 id] it 1250 L 0.035156 (9.000/256) good 21 best 0.035156 t 675.6s
+[416 s1 id] it 1300 L 0.035156 (9.000/256) good 20 best 0.035156 t 696.0s
+[416 s1 id] it 1350 L 0.035158 (9.000/256) good 7 best 0.035156 t 715.9s
+[416 s1 id] it 1400 L 0.035156 (9.000/256) good 17 best 0.035156 t 731.9s
+[416 s1 id] it 1450 L 0.035156 (9.000/256) good 17 best 0.035156 t 745.4s
+[416 s1 id] DONE L 0.03515625 (9.0000/256) good 17 maxdev 3.906e-03

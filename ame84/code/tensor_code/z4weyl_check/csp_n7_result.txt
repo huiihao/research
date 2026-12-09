@@ -1,0 +1,1 @@
+CSP n=7,k=4: number of solutions = 0

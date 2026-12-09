@@ -1,0 +1,9 @@
+it 0: joint eq 9.64e-08 ineq -1.16e-09 mineig -8.66e-16 supp 2.17e-18 t=5
+it 5: joint eq 7.78e+03 ineq -1.14e+03 mineig -5.56e+03 supp 4.75e-12 t=29
+it 10: joint eq 1.08e+04 ineq -1.68e+03 mineig -7.99e+03 supp 4.70e-12 t=43
+it 15: joint eq 1.56e+04 ineq -2.71e+03 mineig -1.27e+04 supp 4.16e-12 t=55
+it 20: joint eq 2.28e+04 ineq -5.53e+03 mineig -2.10e+04 supp 4.12e-12 t=68
+it 25: joint eq 3.35e+04 ineq -8.36e+03 mineig -3.53e+04 supp 4.73e-12 t=81
+it 30: joint eq 5.67e+04 ineq -8.90e+03 mineig -5.95e+04 supp 5.56e-12 t=94
+not converged; partial saved
+done t=94

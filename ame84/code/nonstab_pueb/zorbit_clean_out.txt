@@ -1,0 +1,24 @@
+failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+form check: direct=1.003604945922 form=1.003604945922 diff=2.22e-16
+form check: direct=1.004338956806 form=1.004338956806 diff=4.44e-16
+form check: direct=1.004371016756 form=1.004371016756 diff=0.00e+00
+pair (0,1): form-loss=2.005664e+01 total=20.73567/256 good=15 worst=(0, 4, 6, 7):2.7606/256 t=10s
+pair (0,2): form-loss=2.006055e+01 total=12.00000/256 good=19 worst=(0, 4, 5, 7):3.0000/256 t=14s
+pair (0,3): form-loss=2.005957e+01 total=14.76724/256 good=19 worst=(0, 4, 6, 7):0.9991/256 t=25s
+pair (0,4): form-loss=2.006494e+01 total=3.00000/256 good=18 worst=(0, 5, 6, 7):3.0000/256 t=29s
+pair (5,1): form-loss=2.006494e+01 total=3.00000/256 good=19 worst=(0, 5, 6, 7):3.0000/256 t=33s
+pair (5,2): form-loss=2.006396e+01 total=3.00000/256 good=19 worst=(0, 5, 6, 7):3.0000/256 t=37s
+pair (5,3): form-loss=2.006299e+01 total=13.00000/256 good=21 worst=(0, 4, 5, 7):1.0000/256 t=42s
+pair (5,4): form-loss=2.005566e+01 total=18.00000/256 good=18 worst=(0, 5, 6, 7):3.0000/256 t=46s
+pair (6,1): form-loss=2.006201e+01 total=15.00000/256 good=19 worst=(0, 3, 4, 6):1.0000/256 t=51s
+pair (6,2): form-loss=2.006445e+01 total=3.00000/256 good=17 worst=(0, 5, 6, 7):3.0000/256 t=55s
+pair (6,3): form-loss=2.006250e+01 total=3.00000/256 good=19 worst=(0, 5, 6, 7):3.0000/256 t=59s
+pair (6,4): form-loss=2.006201e+01 total=7.28058/256 good=20 worst=(0, 5, 6, 7):3.0000/256 t=69s
+pair (7,1): form-loss=2.006445e+01 total=3.00000/256 good=19 worst=(0, 5, 6, 7):3.0000/256 t=73s
+pair (7,2): form-loss=2.006445e+01 total=3.00000/256 good=21 worst=(0, 5, 6, 7):3.0000/256 t=78s
+pair (7,3): form-loss=2.006250e+01 total=3.00000/256 good=19 worst=(0, 5, 6, 7):3.0000/256 t=82s
+pair (7,4): form-loss=2.006055e+01 total=21.00000/256 good=20 worst=(0, 5, 6, 7):3.0000/256 t=86s
+
+BEST pair: 0 4 total 3.0000000000006213 /256
+phases [np.float64(3.2035853852649475e-07), np.float64(4.8331219687112596e-08), np.float64(8.246625248773283e-08)] form-loss 20.064941406249996 norm 0.9999999999999998
+cuts: [((0, 5, 6, 7), 3.0), ((0, 1, 3, 5), 0.0), ((0, 2, 5, 7), 0.0), ((0, 2, 3, 5), 0.0), ((0, 1, 6, 7), 0.0), ((0, 1, 3, 7), 0.0), ((0, 3, 5, 6), 0.0), ((0, 2, 6, 7), 0.0)]

@@ -1,0 +1,12 @@
+MAX good cuts = 28 over all 2^28 graphs
+number of graphs attaining max (approx, race) = 357840
+example graph bits = 89493062
+  good= 0 count=30705664
+  good= 8 count=81508560
+  good=12 count=55811280
+  good=14 count=53631360
+  good=16 count=25956000
+  good=18 count=10604160
+  good=20 count=8837472
+  good=24 count=1023120
+  good=28 count=357840

@@ -1,0 +1,4 @@
+[sparse s0 rank128] call 0 others 7.597497e-02 (19.4496/256) dU 3.906250e-03 (1.0000/256) total 0.079881 (20.4496/256) [12s]
+[sparse s0 rank128] call 1 others 2.304942e-02 (5.9007/256) dU 3.906250e-03 (1.0000/256) total 0.026956 (6.9007/256) [28s]
+[sparse s0 rank128] call 2 others 1.562503e-02 (4.0000/256) dU 3.906250e-03 (1.0000/256) total 0.019531 (5.0000/256) [44s]
+[sparse s0] DONE best others 1.56250303e-02 (4.000008/256) saved D:/lefttosolve/oma-research/rank128_sparse_s0_u0235.npy

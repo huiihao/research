@@ -1,0 +1,58 @@
+stage 1: permutation sampling
+  sample    0 (rand/rand, phased=False) loss 0.12865 good 1  [0s]
+  sample  100 (rand/bit, phased=False) loss 0.13447 good 1  [18s]
+  sample  200 (rand/aff, phased=False) loss 0.22102 good 1  [37s]
+  sample  300 (rand/rand, phased=False) loss 0.12885 good 1  [51s]
+  sample  400 (rand/bit, phased=False) loss 0.13482 good 1  [64s]
+  sample  500 (rand/aff, phased=False) loss 0.21361 good 1  [81s]
+  sample  600 (rand/rand, phased=False) loss 0.12845 good 1  [101s]
+  sample  700 (rand/bit, phased=False) loss 0.14609 good 1  [117s]
+  sample  800 (rand/aff, phased=False) loss 0.21604 good 1  [134s]
+top samples:
+  s=679 aff/rand phased=True loss 0.126877 (32.48/256) good 1
+  s=283 aff/rand phased=True loss 0.126981 (32.51/256) good 1
+  s=871 aff/rand phased=True loss 0.126986 (32.51/256) good 1
+  s=649 aff/rand phased=True loss 0.127065 (32.53/256) good 1
+  s=757 aff/rand phased=True loss 0.127156 (32.55/256) good 1
+  s=301 aff/rand phased=True loss 0.127179 (32.56/256) good 1
+  s=721 aff/rand phased=True loss 0.127189 (32.56/256) good 1
+  s=493 aff/rand phased=True loss 0.127195 (32.56/256) good 1
+  s=25 aff/rand phased=True loss 0.127248 (32.58/256) good 1
+  s=445 aff/rand phased=True loss 0.127252 (32.58/256) good 1
+good-count distribution: {1: 900}
+stage 2: Adam phases on top samples
+        it     1 loss 0.12839575 (32.869/256) good 1/35 min 1.19e-33
+        it   175 loss 0.12024594 (30.783/256) good 1/35 min 1.20e-33
+        it   350 loss 0.12001483 (30.724/256) good 1/35 min 1.23e-33
+  sample 679 (aff/rand) Adam loss 0.120015 (30.72/256) good 1
+        it     1 loss 0.12762152 (32.671/256) good 1/35 min 1.17e-33
+        it   175 loss 0.11997984 (30.715/256) good 1/35 min 1.19e-33
+        it   350 loss 0.11966575 (30.634/256) good 1/35 min 1.20e-33
+  sample 283 (aff/rand) Adam loss 0.119665 (30.63/256) good 1
+        it     1 loss 0.12700995 (32.515/256) good 1/35 min 1.19e-33
+        it   175 loss 0.11980789 (30.671/256) good 1/35 min 1.19e-33
+        it   350 loss 0.11951057 (30.595/256) good 1/35 min 1.19e-33
+  sample 871 (aff/rand) Adam loss 0.119510 (30.59/256) good 1
+        it     1 loss 0.12768238 (32.687/256) good 1/35 min 1.20e-33
+        it   175 loss 0.12010643 (30.747/256) good 1/35 min 1.19e-33
+        it   350 loss 0.11995213 (30.708/256) good 1/35 min 1.18e-33
+  sample 649 (aff/rand) Adam loss 0.119951 (30.71/256) good 1
+        it     1 loss 0.12793405 (32.751/256) good 1/35 min 1.18e-33
+        it   175 loss 0.11998942 (30.717/256) good 1/35 min 1.17e-33
+        it   350 loss 0.11977556 (30.663/256) good 1/35 min 1.19e-33
+  sample 757 (aff/rand) Adam loss 0.119775 (30.66/256) good 1
+        it     1 loss 0.12771036 (32.694/256) good 1/35 min 1.18e-33
+        it   175 loss 0.12018378 (30.767/256) good 1/35 min 1.18e-33
+        it   350 loss 0.11994128 (30.705/256) good 1/35 min 1.18e-33
+  sample 301 (aff/rand) Adam loss 0.119941 (30.70/256) good 1
+best after Adam: aff/rand 0.11951043750821254 1
+stage 3: transposition local search
+  round 0: no improvement
+        it     1 loss 0.11951044 (30.595/256) good 1/35 min 1.16e-33
+        it   100 loss 0.11949156 (30.590/256) good 1/35 min 1.19e-33
+        it   200 loss 0.11947662 (30.586/256) good 1/35 min 1.20e-33
+        it   300 loss 0.11935891 (30.556/256) good 1/35 min 1.17e-33
+        it   400 loss 0.11935731 (30.555/256) good 1/35 min 1.19e-33
+        it   500 loss 0.11935732 (30.555/256) good 1/35 min 1.17e-33
+FINAL monomial: loss 0.11935732 (30.555/256) good 1
+done monomial search in 2105s

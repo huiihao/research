@@ -1,0 +1,16 @@
+﻿rows: 150 eq, 6 ineq
+Hermiticity max dev 8.14e-16 ; min eigenvalue -9.72e-16
+raw eq residual max abs 4.596e-03  (rhs max 1.678e+07)
+raw eq residual max rel 2.837e-04 ; violations 2
+normalized eq residual max 4.065e-07
+raw ineq min -5.551e-17 (violations 0)
+Gram eigenvalues min/max -4.742e-16 2.772e+00
+near-null directions: 6 ; |c| there max 1.449e-14
+refine it 0: norm eq 3.465e-07 mineig -7.228e-16
+refine it 50: norm eq 1.175e-10 mineig -7.377e-16
+refine it 100: norm eq 4.263e-14 mineig -7.456e-16
+refine it 150: norm eq 1.174e-15 mineig -6.088e-16
+refine it 200: norm eq 1.998e-15 mineig -7.231e-16
+refine it 250: norm eq 1.421e-14 mineig -4.599e-16
+refined: herm 8.50e-16 mineig -6.89e-16 raw eq 8.196e-08 norm eq 6.609e-16
+saved n7_pocs_solution_refined.npy; t=63

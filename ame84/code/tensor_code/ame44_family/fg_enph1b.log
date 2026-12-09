@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 119, in <module>
+    scan(T,N,mode,seed)
+    ~~~~^^^^^^^^^^^^^^^
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 101, in scan
+    S=contract(tens,bonds,phys,log)
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 44, in contract
+    T=np.tensordot(tens[i],tens[j],axes=(ai,aj))
+  File "C:\Users\ysnly\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\numeric.py", line 1191, in tensordot
+    raise ValueError("shape-mismatch for sum")
+ValueError: shape-mismatch for sum

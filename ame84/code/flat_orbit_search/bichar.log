@@ -1,0 +1,91 @@
+base: loss 0.08203125 good 28
+        it     1 loss 0.08202811 (20.999/256) good 28/35 min 7.71e-34
+        it   100 loss 0.04558627 (11.670/256) good 1/35 min 9.16e-34
+        it   200 loss 0.03907508 (10.003/256) good 12/35 min 8.14e-34
+        it   300 loss 0.03906250 (10.000/256) good 28/35 min 8.46e-34
+        it   400 loss 0.03906250 (10.000/256) good 28/35 min 8.38e-34
+[perturb0.005] loss 0.03906250 (10.000/256) good9 28 good10 28 max 1.172e-02 [184s]
+        it     1 loss 0.08197899 (20.987/256) good 1/35 min 7.70e-34
+        it   100 loss 0.04976787 (12.741/256) good 1/35 min 9.05e-34
+        it   200 loss 0.04295679 (10.997/256) good 1/35 min 8.88e-34
+        it   300 loss 0.03906265 (10.000/256) good 12/35 min 7.83e-34
+        it   400 loss 0.03906250 (10.000/256) good 28/35 min 8.02e-34
+[perturb0.02] loss 0.03906250 (10.000/256) good9 28 good10 28 max 1.172e-02 [388s]
+        it     1 loss 0.08177878 (20.935/256) good 1/35 min 8.38e-34
+        it   100 loss 0.05025672 (12.866/256) good 1/35 min 9.10e-34
+        it   200 loss 0.04623181 (11.835/256) good 1/35 min 8.83e-34
+        it   300 loss 0.04199233 (10.750/256) good 12/35 min 8.28e-34
+        it   400 loss 0.04199219 (10.750/256) good 24/35 min 8.16e-34
+[perturb0.05] loss 0.04199219 (10.750/256) good9 24 good10 24 max 1.172e-02 [600s]
+        it     1 loss 0.08094096 (20.721/256) good 1/35 min 8.52e-34
+        it   100 loss 0.05091557 (13.034/256) good 1/35 min 9.42e-34
+        it   200 loss 0.04513387 (11.554/256) good 1/35 min 8.86e-34
+        it   300 loss 0.04400726 (11.266/256) good 12/35 min 8.33e-34
+        it   400 loss 0.03906265 (10.000/256) good 12/35 min 8.30e-34
+[perturb0.1] loss 0.03906265 (10.000/256) good9 12 good10 12 max 1.172e-02 [797s]
+        it     1 loss 0.11337039 (29.023/256) good 1/35 min 9.57e-34
+        it   100 loss 0.05075377 (12.993/256) good 1/35 min 9.66e-34
+        it   200 loss 0.04102366 (10.502/256) good 1/35 min 9.05e-34
+        it   300 loss 0.04101563 (10.500/256) good 20/35 min 8.85e-34
+        it   400 loss 0.04101563 (10.500/256) good 20/35 min 9.06e-34
+[unif0] loss 0.04101563 (10.500/256) good9 20 good10 20 max 1.172e-02 [998s]
+        it     1 loss 0.11408908 (29.207/256) good 1/35 min 9.11e-34
+        it   100 loss 0.04512112 (11.551/256) good 1/35 min 9.28e-34
+        it   200 loss 0.04101574 (10.500/256) good 6/35 min 8.98e-34
+        it   300 loss 0.04101563 (10.500/256) good 20/35 min 8.94e-34
+        it   400 loss 0.04101563 (10.500/256) good 20/35 min 9.17e-34
+[unif1] loss 0.04101563 (10.500/256) good9 20 good10 20 max 1.172e-02 [1237s]
+        it     1 loss 0.11366660 (29.099/256) good 1/35 min 9.49e-34
+        it   100 loss 0.04963056 (12.705/256) good 1/35 min 9.22e-34
+        it   200 loss 0.04101663 (10.500/256) good 6/35 min 9.41e-34
+        it   300 loss 0.04101563 (10.500/256) good 20/35 min 9.60e-34
+        it   400 loss 0.04101563 (10.500/256) good 20/35 min 9.36e-34
+[unif2] loss 0.04101563 (10.500/256) good9 20 good10 20 max 1.172e-02 [1538s]
+        it     1 loss 0.09974655 (25.535/256) good 1/35 min 9.60e-34
+        it   100 loss 0.04974757 (12.735/256) good 1/35 min 9.51e-34
+        it   200 loss 0.04251963 (10.885/256) good 1/35 min 9.08e-34
+        it   300 loss 0.03906275 (10.000/256) good 12/35 min 8.91e-34
+        it   400 loss 0.03906250 (10.000/256) good 28/35 min 8.75e-34
+[gauss3] loss 0.03906250 (10.000/256) good9 28 good10 28 max 1.172e-02 [1857s]
+        it     1 loss 0.09911555 (25.374/256) good 1/35 min 9.47e-34
+        it   100 loss 0.05034357 (12.888/256) good 1/35 min 9.71e-34
+        it   200 loss 0.03914008 (10.020/256) good 1/35 min 8.88e-34
+        it   300 loss 0.03906250 (10.000/256) good 28/35 min 8.88e-34
+        it   400 loss 0.03906252 (10.000/256) good 28/35 min 8.93e-34
+[gauss4] loss 0.03906251 (10.000/256) good9 28 good10 1 max 1.172e-02 [2109s]
+        it     1 loss 0.10138598 (25.955/256) good 1/35 min 9.52e-34
+        it   100 loss 0.04490084 (11.495/256) good 1/35 min 9.12e-34
+        it   200 loss 0.04306646 (11.025/256) good 12/35 min 9.33e-34
+        it   300 loss 0.03906274 (10.000/256) good 12/35 min 9.57e-34
+        it   400 loss 0.03906250 (10.000/256) good 28/35 min 8.76e-34
+[gauss5] loss 0.03906250 (10.000/256) good9 28 good10 24 max 1.172e-02 [2290s]
+        it     1 loss 0.11262515 (28.832/256) good 1/35 min 1.96e-34
+        it   100 loss 0.05854051 (14.986/256) good 1/35 min 9.30e-34
+        it   200 loss 0.04892945 (12.526/256) good 1/35 min 9.41e-34
+        it   300 loss 0.04468059 (11.438/256) good 1/35 min 9.19e-34
+        it   400 loss 0.04467774 (11.438/256) good 18/35 min 9.47e-34
+[lattice0] loss 0.04467774 (11.438/256) good9 18 good10 17 max 1.172e-02 [2473s]
+[lattice0-rounded] exact good 1/35, float good 1, loss 6.24825209e-02 (15.9955/256)
+        it     1 loss 0.11310323 (28.954/256) good 1/35 min 1.79e-34
+        it   100 loss 0.06603968 (16.906/256) good 1/35 min 9.20e-34
+        it   200 loss 0.04598265 (11.772/256) good 1/35 min 9.36e-34
+        it   300 loss 0.04392471 (11.245/256) good 12/35 min 9.45e-34
+        it   400 loss 0.04252307 (10.886/256) good 12/35 min 9.37e-34
+[lattice1] loss 0.04252306 (10.886/256) good9 12 good10 12 max 1.172e-02 [2657s]
+[lattice1-rounded] exact good 1/35, float good 1, loss 6.44016564e-02 (16.4868/256)
+        it     1 loss 0.11372969 (29.115/256) good 1/35 min 1.82e-34
+        it   100 loss 0.05699311 (14.590/256) good 1/35 min 9.26e-34
+        it   200 loss 0.04989071 (12.772/256) good 1/35 min 9.35e-34
+        it   300 loss 0.04587338 (11.744/256) good 1/35 min 9.46e-34
+        it   400 loss 0.04504230 (11.531/256) good 12/35 min 9.67e-34
+[lattice2] loss 0.04503679 (11.529/256) good9 12 good10 12 max 7.478e-03 [2890s]
+[lattice2-rounded] exact good 1/35, float good 1, loss 6.31129295e-02 (16.1569/256)
+        it     1 loss 0.11391377 (29.162/256) good 1/35 min 1.82e-34
+        it   100 loss 0.06062823 (15.521/256) good 1/35 min 9.39e-34
+        it   200 loss 0.04862887 (12.449/256) good 1/35 min 9.15e-34
+        it   300 loss 0.04103183 (10.504/256) good 1/35 min 1.00e-33
+        it   400 loss 0.04101595 (10.500/256) good 20/35 min 9.99e-34
+[lattice3] loss 0.04101595 (10.500/256) good9 20 good10 12 max 1.172e-02 [3112s]
+[lattice3-rounded] exact good 1/35, float good 1, loss 5.91724515e-02 (15.1481/256)
+BEST: {"tag": "perturb0.02", "loss": 0.039062500009646166, "good9": 28, "good10": 28, "maxdev": 0.011718749998279907}
+done bichar phase search in 3115s

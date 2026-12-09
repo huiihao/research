@@ -1,0 +1,15 @@
+﻿resumed
+it 0: joint eq 3.23e-07 ineq -3.87e-09 mineig -9.22e-16 supp 2.23e-18 t=1
+it 5: joint eq 2.89e-07 ineq -3.47e-09 mineig -1.06e-15 supp 2.23e-18 t=9
+it 10: joint eq 2.59e-07 ineq -3.11e-09 mineig -7.58e-16 supp 2.20e-18 t=17
+it 15: joint eq 2.32e-07 ineq -2.79e-09 mineig -9.50e-16 supp 2.33e-18 t=24
+it 20: joint eq 2.08e-07 ineq -2.50e-09 mineig -7.93e-16 supp 2.20e-18 t=31
+it 25: joint eq 1.86e-07 ineq -2.24e-09 mineig -1.11e-15 supp 2.35e-18 t=37
+it 30: joint eq 1.67e-07 ineq -2.00e-09 mineig -8.09e-16 supp 2.20e-18 t=44
+it 35: joint eq 1.50e-07 ineq -1.79e-09 mineig -1.19e-15 supp 2.22e-18 t=50
+it 40: joint eq 1.34e-07 ineq -1.61e-09 mineig -9.67e-16 supp 2.22e-18 t=56
+it 45: joint eq 1.20e-07 ineq -1.44e-09 mineig -1.01e-15 supp 2.23e-18 t=62
+it 50: joint eq 1.08e-07 ineq -1.29e-09 mineig -1.21e-15 supp 2.28e-18 t=69
+it 55: joint eq 9.64e-08 ineq -1.16e-09 mineig -8.66e-16 supp 2.17e-18 t=75
+FEASIBLE at it 55
+done t=75

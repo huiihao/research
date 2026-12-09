@@ -1,0 +1,40 @@
+STAGE 7: local H~ structure; block multiplicities BLOCKED (not the PSD solve)
+
+0. RECORD FIX (requested): in stage6_cycleindex.py the phase-free control line
+   used W_free = sum |O|^l, which is wrong; corrected to the transfer value
+   W_l = n_orbits * |Sp|^l = 16 * 48^l.  The phase-aware number (792) was
+   already correct and is unchanged.
+
+1. LOCAL MONOMIAL GROUP H~ (verified):
+   - |H~| = 64; element orders: 44 of order 4, 19 of order 2, 1 identity.
+   - 13 conjugacy classes, sizes [1,8,4,4,8,2,4,8,8,4,8,4,1].
+   - Irrep degrees [1^8, 2^2, 4^3] (eight 1-dim, two 2-dim, three 4-dim),
+     sum d^2 = 64.
+   - The local module W = C^16 is MULTIPLICITY-FREE over H~:
+        W = 1a + 1b + 2a + 4a + 4b + 4c
+     (six distinct irreps, multiplicity 1 each).  Checks: sum n^2 = 6 (the
+     phase-aware local commutant), sum n*d = 16.  The local centralizer is
+     therefore COMMUTATIVE, C^6.
+
+2. GLOBAL COUNT (verified, stage 6): phase-aware commutant dimension 792
+   (= C(12,7)); trivial multiplicity 1; m_max <= floor(sqrt(792)) = 28.
+
+3. BLOCK MULTIPLICITIES: NOT COMPUTED.  The naive diagonal Schur-Weyl
+   decomposition  W^{otimes 7} = sum_lambda Specht_lambda (x) S_lambda(W)
+   (with m = multiplicity of the H~ irrep in S_lambda(W)) is INVALID for the
+   wreath product (it gave sum m^2 = 2.4e11, not 792) and is discarded.
+   The correct object is the wreath-product centralizer algebra
+        C^{otimes 7} rtimes S7   (C = C^6 the local centralizer),
+   acting on W^{otimes 7}; its Wedderburn decomposition gives the block sizes
+   m_rho.  This requires the standard Clifford/Macdonald representation theory
+   of H~ wr S7 (irreps labelled by multisets of H~-irreps with Specht
+   modules), not the diagonal GL(W) Schur-Weyl decomposition.
+
+4. PSD STATUS: not formulated, not solved.  Without the block decomposition
+   and the block projectors the small PSD cannot be written down.  The size
+   obstruction is gone (blocks <= 28), but the representation-theoretic
+   construction of the projectors is the remaining step.
+
+5. FILES: stage7_hgroup.py (H~ structure, local decomposition),
+   results_stage7.txt.  stage7_mult.py is the invalid diagonal-Schur-Weyl
+   attempt, kept only as a record of the rejected route.

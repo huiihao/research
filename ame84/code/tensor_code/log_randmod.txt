@@ -1,0 +1,18 @@
+building pool...
+  state 0 res 1.8259291851654472e-09
+  state 1 res 9.98924860877627e-10
+  state 2 res 2.1763952215477164e-09
+  state 3 res 8.572851975971399e-10
+  state 4 res 7.913288317942039e-10
+  state 5 res 6.821912422742852e-10
+  state 6 res 7.099826094952908e-10
+  state 7 res 1.3295263223689346e-09
+  state 8 res 1.6238377456342513e-09
+  state 9 res 8.617604452206488e-10
+trial 0 new best 0.996094 (x256 255.000) good 18 t 0.1
+trial 1 new best 0.316406 (x256 81.000) good 20 t 0.2
+trial 14 new best 0.175781 (x256 45.000) good 28 t 1.2
+trial 32 new best 0.175781 (x256 45.000) good 28 t 2.6
+trial 47 new best 0.140625 (x256 36.000) good 27 t 3.8
+DONE pool mod valid 150 best 0.14062499974371245 x256 35.99999993439039 trial 47
+best network ['CPAM', 'OKDJ', 'LNEO', 'KBGP', 'HIFL', 'MNIJ']

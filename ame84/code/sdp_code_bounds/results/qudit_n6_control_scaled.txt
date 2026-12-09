@@ -1,0 +1,4 @@
+### q16 n6 d4 control
+X-SCALED n=6 q=16 D=4 delta=4 parity=False solver=SCS
+  status=optimal free=46 blocks=16 blockdim=50
+  max equality residual 9.17e-09 | min block eigenvalue -9.17e-09

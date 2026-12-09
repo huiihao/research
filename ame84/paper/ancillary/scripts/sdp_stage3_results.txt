@@ -1,0 +1,61 @@
+STAGE 3: PSD block structure and tractability
+
+Space: non-invariant moment basis V = (C^16)^{otimes 7} (16 local pair-orbit
+types per site; S7 permutes sites).  Schur-Weyl:
+   V = sum_lambda Specht_lambda(S7) (x) M_lambda,  dim M_lambda = s_lambda(1^16).
+An S7-invariant moment matrix has PSD blocks M_lambda of size s_lambda(1^16).
+
+S7 BLOCK SIZES (hook-content formula, exact):
+  lambda=(7):        170,544     (trivial; after pure zeros/swap 146,419)
+  (6,1):             697,680
+  (5,2):           1,240,320
+  (5,1,1):         1,162,800
+  (4,3):           1,054,272
+  (4,2,1):         2,170,560   <-- LARGEST S7 BLOCK
+  (4,1,1,1):       1,007,760
+  (3,3,1):         1,165,248
+  (3,2,2):         1,028,160
+  (3,2,1,1):       1,485,120
+  (3,1^4):           477,360
+  (2,2,2,1):         495,040
+  (2,2,1^3):         396,032
+  (2,1^5):           116,688
+  (1^7):              11,440
+Checks: sum m_lambda^2 = 15,508,763,342,592 = C(262,7) (S7-invariant entries);
+        sum m_lambda*dim(Specht) = 268,435,456 = 16^7.
+NOTE: the 146,419 figure is the TRIVIAL S7 block after zeros/swap, not the
+largest block; the largest S7 block is 2,170,560.
+
+MEMORY / TIME (dense real symmetric, matrix only):
+  trivial block 170,544:            116 GB
+  trivial after zeros/swap 146,419:  85.8 GB  (+ solver workspace ~2-3x -> 200-350 GB)
+  largest block 2,170,560:          18.8 TB
+  all S7 blocks:                   124 TB
+=> the S7-only PSD route is INTRACTABLE: the 146k block alone is beyond 64 GB
+   and at/beyond 128 GB with workspace; the largest block is 18.8 TB; the
+   solver time scale is ~n^3 (years for n~1.5e5).
+
+FULL Sp(2,Z4) wr S7 REDUCTION:
+  The number of Sp pair orbits is 170,544; if the moment matrix is invariant
+  under the full Sp wr S7, its PSD blocks m_rho satisfy sum m_rho^2 = 170,544,
+  hence the largest block is at most floor(sqrt(170,544)) = 412.  This is the
+  only tractable PSD route (blocks <= ~412), but the explicit block
+  decomposition (Sp(2,Z4) irreps of the 16-dim local permutation module,
+  wreath-product branching, and the projective Clifford phases) is NOT yet
+  constructed.  The real/imaginary (Hermitian-part) split and the
+  orbit-stabilizer relations are part of this Sp reduction, not independent
+  reductions; local Sp within monomials acts site-wise and is the same symmetry.
+  CAVEAT: the 170,544 count is for the Sp action on labels without phases.
+  The projective phases may enlarge the orbits/invariant count; the exact
+  phase-projective block sizes require the Clifford-group action to be tracked.
+
+TRUNCATED PSD:
+  A valid truncation (restrict to low-weight monomials) is small enough to
+  solve, but low truncations are expected FEASIBLE: the controls AME(4,4),
+  AME(6,4) exist and the group's 2-copy/3-copy moment SDPs are feasible.  A
+  truncation that is infeasible would have to capture the high-weight phase
+  structure; not attempted at a certifying scale here.
+
+CONCLUSION: the 146k block is avoidable only via the full Sp(2,Z4) wr S7 block
+decomposition (largest block <= 412); the S7-only reduction is intractable
+(86 GB-18.8 TB).  The remaining task is the explicit Sp block construction.

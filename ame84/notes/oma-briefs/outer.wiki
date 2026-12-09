@@ -1,0 +1,6 @@
+#REDIRECT [[Outer billiards]]
+
+{{Redirect category shell|
+{{R to plural}}
+{{R from move}}
+}}

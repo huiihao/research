@@ -1,0 +1,61 @@
+Sylvester base: loss 4.394531 (1125.00/256) good 8/35
+        it     1 loss 0.17775440 (45.505/256) good 1/35 min 8.58e-34
+        it   150 loss 0.09380355 (24.014/256) good 1/35 min 9.35e-34
+        it   300 loss 0.06411864 (16.414/256) good 1/35 min 7.80e-34
+[unif0] loss 0.06381654 (16.337/256) good9 1 good10 1 max 7.176e-03 [75s]
+        it     1 loss 0.18089907 (46.310/256) good 1/35 min 8.83e-34
+        it   150 loss 0.09355178 (23.949/256) good 1/35 min 8.78e-34
+        it   300 loss 0.05768764 (14.768/256) good 1/35 min 8.79e-34
+[unif1] loss 0.05740557 (14.696/256) good9 1 good10 1 max 3.577e-03 [149s]
+        it     1 loss 0.19020371 (48.692/256) good 1/35 min 9.15e-34
+        it   150 loss 0.09622105 (24.633/256) good 1/35 min 9.44e-34
+        it   300 loss 0.06283215 (16.085/256) good 1/35 min 9.85e-34
+[unif2] loss 0.06265333 (16.039/256) good9 1 good10 1 max 4.138e-03 [227s]
+        it     1 loss 0.19029257 (48.715/256) good 1/35 min 9.69e-34
+        it   150 loss 0.09602006 (24.581/256) good 1/35 min 8.54e-34
+        it   300 loss 0.05104844 (13.068/256) good 1/35 min 9.05e-34
+[unif3] loss 0.04971117 (12.726/256) good9 1 good10 1 max 3.711e-03 [301s]
+        it     1 loss 0.17747359 (45.433/256) good 1/35 min 8.91e-34
+        it   150 loss 0.09255319 (23.694/256) good 1/35 min 9.07e-34
+        it   300 loss 0.03520081 (9.011/256) good 1/35 min 7.98e-34
+[unif4] loss 0.03519921 (9.011/256) good9 1 good10 1 max 1.171e-02 [373s]
+        it     1 loss 0.18710982 (47.900/256) good 1/35 min 9.36e-34
+        it   150 loss 0.09430621 (24.142/256) good 1/35 min 9.13e-34
+        it   300 loss 0.05513994 (14.116/256) good 1/35 min 8.51e-34
+[unif5] loss 0.05501918 (14.085/256) good9 1 good10 1 max 8.105e-03 [455s]
+        it     1 loss 0.19216814 (49.195/256) good 1/35 min 8.67e-34
+        it   150 loss 0.09429891 (24.141/256) good 1/35 min 8.58e-34
+        it   300 loss 0.05950329 (15.233/256) good 1/35 min 8.96e-34
+[unif6] loss 0.05943566 (15.216/256) good9 1 good10 1 max 3.845e-03 [550s]
+        it     1 loss 0.18495159 (47.348/256) good 1/35 min 8.67e-34
+        it   150 loss 0.09255917 (23.695/256) good 1/35 min 9.34e-34
+        it   300 loss 0.06520526 (16.693/256) good 1/35 min 8.23e-34
+[unif7] loss 0.06511855 (16.670/256) good9 1 good10 1 max 3.343e-03 [635s]
+        it     1 loss 0.41207306 (105.491/256) good 1/35 min 1.05e-33
+        it   150 loss 0.10304987 (26.381/256) good 1/35 min 9.16e-34
+        it   300 loss 0.09555356 (24.462/256) good 1/35 min 8.23e-34
+[gauss0] loss 0.09551310 (24.451/256) good9 1 good10 1 max 5.653e-03 [707s]
+        it     1 loss 0.44486951 (113.887/256) good 1/35 min 9.16e-34
+        it   150 loss 0.10402014 (26.629/256) good 1/35 min 9.15e-34
+        it   300 loss 0.09631194 (24.656/256) good 1/35 min 8.36e-34
+[gauss1] loss 0.09628986 (24.650/256) good9 1 good10 1 max 5.467e-03 [774s]
+        it     1 loss 4.26021937 (1090.616/256) good 1/35 min 1.00e-33
+        it   150 loss 0.14563154 (37.282/256) good 1/35 min 1.12e-33
+        it   300 loss 0.11770483 (30.132/256) good 1/35 min 1.16e-33
+[small0] loss 0.11760633 (30.107/256) good9 1 good10 1 max 6.091e-03 [844s]
+        it     1 loss 4.26466456 (1091.754/256) good 1/35 min 9.03e-34
+        it   150 loss 0.14071817 (36.024/256) good 1/35 min 1.16e-33
+        it   300 loss 0.11739132 (30.052/256) good 1/35 min 1.16e-33
+[small1] loss 0.11730850 (30.031/256) good9 1 good10 1 max 6.429e-03 [914s]
+best before refinement: {"tag": "unif4", "loss": 0.035199205986693044, "good9": 1, "good10": 1, "maxdev": 0.011706621010798068}
+        it     1 loss 0.03519921 (9.011/256) good 1/35 min 8.17e-34
+        it   100 loss 0.03515625 (9.000/256) good 32/35 min 8.31e-34
+        it   200 loss 0.03515625 (9.000/256) good 32/35 min 8.45e-34
+        it   300 loss 0.03515637 (9.000/256) good 1/35 min 8.45e-34
+        it   400 loss 0.03515633 (9.000/256) good 2/35 min 8.48e-34
+        it   500 loss 0.03515637 (9.000/256) good 2/35 min 8.45e-34
+        it   600 loss 0.03515641 (9.000/256) good 3/35 min 8.30e-34
+        it   700 loss 0.03515632 (9.000/256) good 9/35 min 8.26e-34
+[refined] loss 0.03515633 (9.000/256) good9 3 good10 2 max 1.172e-02 [1076s]
+BEST: {"tag": "refined", "loss": 0.03515632997216926, "good9": 3, "good10": 2, "maxdev": 0.011718756856792294}
+done syl search in 1076s

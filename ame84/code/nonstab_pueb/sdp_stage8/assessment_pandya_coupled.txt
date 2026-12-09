@@ -1,0 +1,51 @@
+ASSESSMENT: Pandya 2026 coupled / mixed-phase constructions vs AME(8,4)
+(2026-12-04)
+
+Source: P. Pandya, arXiv:2612.00509 (extracted text in pandya2612.txt).
+
+Theorem 1 (verbatim): "Let N = 2k + 1. If there is a k-uniform density
+matrix of N parties with local dimension r and rank R, and an AME(N + 1, q)
+state with q >= R, then an AME(N, rq) state exists."
+
+Consequences for the target AME(8,4):
+- The coupled construction outputs AME(N, rq) with N = 2k + 1 ODD.  The
+  target has N = 8 even, so no instantiation of Theorem 1 can produce it
+  (regardless of the parent state).
+- The paper's other new family, the mixed-phase states (Section IV), is
+  constructed "over any odd finite field"; local dimension 4 is even
+  (characteristic 2), so that construction does not apply either.
+- The composite-dimension product route d = rq with N = 8 would need an
+  AME(8,q) parent: q = 2 requires AME(8,2) (nonexistent; AME qubit maximum
+  is 6 parties), and q = 4, r = 1 is the target itself.  So the composite
+  route is circular for (8,4).
+- The concrete new states of the paper (AME(11,30), AME(13,26), four-level
+  seeds for AME(13,4q)) are all odd-N; none is at (8,4).
+
+Additional 2026 construction checked: arXiv:2611.17216 ("Explicit AME states
+in dimensions twice a prime power").  It produces AME(N, 2q) for every ODD
+N >= 3 and odd prime power q >= max{N, 2^{N-2}} (families AME(9,2q) q>=5,
+AME(11,2q) q>=5, AME(13,2q) q>=17, AME(15,2q) q>=9, AME(17,2q) q>=67).
+Neither condition can give (8,4): N=8 is even, and 2q=4 would need q=2, which
+is not an odd prime power.  So this family also does not reach AME(8,4).
+
+Conclusion: the 2026 coupled and mixed-phase constructions of
+arXiv:2612.00509, and the twice-a-prime-power construction of
+arXiv:2611.17216, do not reach AME(8,4).  This is a clean negative result
+for these literature routes; it does not bear on the existence question.
+
+Context (literature check, late 2026): AME(8,4) remains open.
+- Stabilizer additive codes: excluded (Ball-Moreno-Simoens, arXiv:2401.06618,
+  IEEE TIT 2024: no [[7,1,4]]_4 and no [[8,0,5]]_4 stabilizer code).
+- Minimal support: excluded (Bernal 2019: minimally supported AME(N,4) only
+  for N <= 6, so AME(8,4) needs > 4^4 amplitudes in every product basis).
+- Z_d graph states: excluded for d even and 4|N (Wojcik et al. 2026).
+- Weight/shadow inequalities: insufficient (qiqc-op problem page; Huber-Grassl
+  table lists [[8,0,5]]_4 as the bound, not excluded).
+- SDP hierarchy (Angles Munne-Nemec-Huber, arXiv:2408.10323) is the current
+  frontier: it proves nonexistence of the qubit (7,1,4)_2 code but is
+  restricted to qubits via quasi-Clifford algebras; the ququart case is
+  untouched.  The present project's Gamma/block relaxation is the ququart
+  analogue, compute-blocked in its naive form; the Farkas-dual reformulation
+  (n4_dual_sdp_test.py validated) is the new attack.
+
+No claim of solution or impossibility is made.

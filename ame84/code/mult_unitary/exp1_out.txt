@@ -1,0 +1,70 @@
+=== DFT_m states: T = exp(2 pi i x y / m)/256, x,y in Z_256, base-4 parties ===
+DFT_m m=2                                      good  0/35 maxdev 0.9961 sumdev 24.8633
+DFT_m m=4                                      good  0/35 maxdev 0.9961 sumdev 19.8633
+DFT_m m=8                                      good  0/35 maxdev 0.9961 sumdev 11.6284
+DFT_m m=16                                     good  0/35 maxdev 0.9961 sumdev 9.6768
+DFT_m m=32                                     good  0/35 maxdev 0.4419 sumdev 5.4094
+DFT_m m=64                                     good  0/35 maxdev 0.6633 sumdev 4.8130
+DFT_m m=128                                    good  0/35 maxdev 0.3935 sumdev 2.5964
+DFT_m m=256                                    good  8/35 maxdev 0.6532 sumdev 2.5247
+  m=256 good cuts: [(0, 1, 2, 3), (0, 1, 2, 4), (0, 1, 3, 5), (0, 1, 4, 5), (0, 2, 3, 6), (0, 2, 4, 6), (0, 3, 5, 6), (0, 4, 5, 6)]
+  DFT256 rank pattern: [((0, 1, 2, 3), 256), ((0, 1, 2, 4), 256), ((0, 1, 2, 5), 64), ((0, 1, 2, 6), 64), ((0, 1, 2, 7), 64), ((0, 1, 3, 4), 64), ((0, 1, 3, 5), 256), ((0, 1, 3, 6), 64), ((0, 1, 3, 7), 64), ((0, 1, 4, 5), 256), ((0, 1, 4, 6), 64), ((0, 1, 4, 7), 64), ((0, 1, 5, 6), 48), ((0, 1, 5, 7), 44), ((0, 1, 6, 7), 8), ((0, 2, 3, 4), 48), ((0, 2, 3, 5), 64), ((0, 2, 3, 6), 256), ((0, 2, 3, 7), 64), ((0, 2, 4, 5), 64), ((0, 2, 4, 6), 256), ((0, 2, 4, 7), 64), ((0, 2, 5, 6), 64), ((0, 2, 5, 7), 64), ((0, 2, 6, 7), 44), ((0, 3, 4, 5), 64), ((0, 3, 4, 6), 64), ((0, 3, 4, 7), 16), ((0, 3, 5, 6), 256), ((0, 3, 5, 7), 64), ((0, 3, 6, 7), 48), ((0, 4, 5, 6), 256), ((0, 4, 5, 7), 64), ((0, 4, 6, 7), 48), ((0, 5, 6, 7), 28)]
+  DFT256 good cuts: [(0, 1, 2, 3), (0, 1, 2, 4), (0, 1, 3, 5), (0, 1, 4, 5), (0, 2, 3, 6), (0, 2, 4, 6), (0, 3, 5, 6), (0, 4, 5, 6)]
+
+=== Tensor DFT4 (product of 4 Bell pairs) ===
+F4^{otimes 4}                                  good  8/35 maxdev 0.9961 sumdev 4.3945
+  good cuts: [(0, 1, 2, 3), (0, 1, 2, 7), (0, 1, 3, 6), (0, 1, 6, 7), (0, 2, 3, 5), (0, 2, 5, 7), (0, 3, 5, 6), (0, 5, 6, 7)]
+
+=== bicharacter flat states over Z_4^4, C invertible mod 4 ===
+bichar C=I                                     good  8/35 maxdev 0.9961 sumdev 4.3945
+     good: [(0, 1, 2, 3), (0, 1, 2, 7), (0, 1, 3, 6), (0, 1, 6, 7), (0, 2, 3, 5), (0, 2, 5, 7), (0, 3, 5, 6), (0, 5, 6, 7)]
+bichar C=all-ones                              good  0/35 maxdev 0.2461 sumdev 2.2383
+     good: []
+bichar C=swap01+swap23                         good  8/35 maxdev 0.9961 sumdev 4.3945
+     good: [(0, 1, 2, 3), (0, 1, 2, 6), (0, 1, 3, 7), (0, 1, 6, 7), (0, 2, 3, 4), (0, 2, 4, 6), (0, 3, 4, 7), (0, 4, 6, 7)]
+bichar C=H2-like                               good  8/35 maxdev 0.9961 sumdev 1.9883
+     good: [(0, 2, 4, 6), (0, 2, 4, 7), (0, 2, 5, 6), (0, 2, 5, 7), (0, 3, 4, 6), (0, 3, 4, 7), (0, 3, 5, 6), (0, 3, 5, 7)]
+bichar random C s=0                            good  0/35 maxdev 0.1211 sumdev 1.4883
+     good: []
+bichar random C s=1                            good 12/35 maxdev 0.0586 sumdev 0.2930
+     good: [(0, 1, 2, 4), (0, 1, 2, 7), (0, 1, 3, 4), (0, 1, 3, 7), (0, 2, 4, 5), (0, 2, 4, 6), (0, 2, 4, 7), (0, 2, 5, 6), (0, 3, 4, 5), (0, 3, 4, 6), (0, 3, 4, 7), (0, 3, 5, 6)]
+bichar random C s=2                            good  8/35 maxdev 0.0586 sumdev 0.3242
+     good: [(0, 1, 3, 4), (0, 1, 3, 5), (0, 1, 4, 7), (0, 1, 5, 7), (0, 2, 3, 4), (0, 2, 3, 5), (0, 2, 4, 7), (0, 2, 5, 7)]
+
+=== group-developed states, psi = a Z4 phase function on Z_4^4 ===
+group-developed linear phase (1,2,0,0)         good  0/35 maxdev 0.9961 sumdev 34.8633
+group-developed quadratic sum d_i^2            good  0/35 maxdev 0.9961 sumdev 9.3633
+group-developed random phases (not Hadamard)   good  0/35 maxdev 0.1235 sumdev 1.0311
+
+=== minimal-support states (Bernal-excluded class) ===
+permutation state pi s=0                       good  1/35 maxdev 0.0080 sumdev 0.2202
+     good: [(0, 1, 2, 3)]
+permutation state pi s=1                       good  1/35 maxdev 0.0081 sumdev 0.2232
+     good: [(0, 1, 2, 3)]
+diagonal state random phases                   good  8/35 maxdev 0.1161 sumdev 0.8987
+     good: [(0, 1, 2, 3), (0, 1, 2, 7), (0, 1, 3, 6), (0, 1, 6, 7), (0, 2, 3, 5), (0, 2, 5, 7), (0, 3, 5, 6), (0, 5, 6, 7)]  ranks: [16, 58, 60, 61, 63, 256]
+
+=== Bruzda-Helwig ansatz P F4^{otimes 4} (k=4) ===
+P F4^t4 pi s=0                                 good  1/35 maxdev 0.0075 sumdev 0.2163
+     good: [(0, 1, 2, 3)]
+P F4^t4 pi s=1                                 good  1/35 maxdev 0.0078 sumdev 0.2201
+     good: [(0, 1, 2, 3)]
+P F4^t4 pi s=2                                 good  1/35 maxdev 0.0078 sumdev 0.2188
+     good: [(0, 1, 2, 3)]
+  support of 16*(I x F4t^dag)|psi> = 256 (expect 256); max |off-support| = 0.00e+00
+
+=== product of two AME(4,4) states (18/35) ===
+AME44x2 0123|4567                              good 18/35 maxdev 0.9961 sumdev 1.9336
+     good: [(0, 1, 4, 5), (0, 1, 4, 6), (0, 1, 4, 7), (0, 1, 5, 6), (0, 1, 5, 7), (0, 1, 6, 7), (0, 2, 4, 5), (0, 2, 4, 6), (0, 2, 4, 7), (0, 2, 5, 6), (0, 2, 5, 7), (0, 2, 6, 7), (0, 3, 4, 5), (0, 3, 4, 6), (0, 3, 4, 7), (0, 3, 5, 6), (0, 3, 5, 7), (0, 3, 6, 7)]
+AME44x2 interleaved 0246|1357                  good 18/35 maxdev 0.9961 sumdev 1.9336
+     good: [(0, 1, 2, 3), (0, 1, 2, 5), (0, 1, 2, 7), (0, 1, 3, 4), (0, 1, 3, 6), (0, 1, 4, 5), (0, 1, 4, 7), (0, 1, 5, 6), (0, 1, 6, 7), (0, 2, 3, 5), (0, 2, 3, 7), (0, 2, 5, 7), (0, 3, 4, 5), (0, 3, 4, 7), (0, 3, 5, 6), (0, 3, 6, 7), (0, 4, 5, 7), (0, 5, 6, 7)]
+AME44x2 0145|2367                              good 18/35 maxdev 0.9961 sumdev 1.9336
+     good: [(0, 1, 2, 3), (0, 1, 2, 6), (0, 1, 2, 7), (0, 1, 3, 6), (0, 1, 3, 7), (0, 1, 6, 7), (0, 2, 3, 4), (0, 2, 3, 5), (0, 2, 4, 6), (0, 2, 4, 7), (0, 2, 5, 6), (0, 2, 5, 7), (0, 3, 4, 6), (0, 3, 4, 7), (0, 3, 5, 6), (0, 3, 5, 7), (0, 4, 6, 7), (0, 5, 6, 7)]
+
+=== known near-AME states ===
+jiyong GF(4) graph state                       good 34/35 maxdev 0.0586 sumdev 0.0586
+     failing cut: (0, 3, 5, 6) dev*256 = 15.0
+two-block gated near-solution                  good 34/35 maxdev 0.0117 sumdev 0.0117
+     failing cut: (0, 2, 3, 5) dev*256 = 2.9999999588254345
+
+total time 27.9s

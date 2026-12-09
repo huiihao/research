@@ -1,0 +1,51 @@
+import numpy as np
+from itertools import combinations
+rng=np.random.default_rng(0)
+def gadd(a,b): return a^b
+mul=[[0]*4 for _ in range(4)]
+log={1:0,2:1,3:2}; pw={0:1,1:2,2:3}
+for a in range(4):
+    for b in range(4):
+        mul[a][b]=0 if (a==0 or b==0) else pw[(log[a]+log[b])%3]
+psi=np.zeros((4,)*4,dtype=complex)
+for x in range(4):
+    for y in range(4):
+        psi[x,y,gadd(x,y),gadd(x,mul[2][y])]=0.25
+subsets=[]
+for S in combinations(range(8),4):
+    if tuple(sorted(set(range(8))-set(S))) not in subsets: subsets.append(S)
+I=np.eye(256)/256
+def ame_loss(state):
+    s=state.reshape((4,)*8); loss=0.0
+    for S in subsets:
+        comp=[i for i in range(8) if i not in S]
+        T2=s.transpose(list(S)+comp).reshape(256,-1); rho=T2@T2.conj().T
+        loss+=np.linalg.norm(rho-I)**2
+    return float(loss)
+slots=[(v,l) for v in range(6) for l in range(4)]
+letters=[chr(ord('a')+i) for i in range(16)]  # a..p
+best=(1e9,None); valid=0
+N=300
+for trial in range(N):
+    perm=rng.permutation(24); phys=list(perm[:8]); rest=list(perm[8:])
+    labels={}
+    for k,slot in enumerate(phys): labels[slots[slot]]=letters[k]
+    for b in range(8):
+        a1,a2=rest[2*b],rest[2*b+1]
+        labels[slots[a1]]=letters[8+b]; labels[slots[a2]]=letters[8+b]
+    args=[]; subs=[]
+    for v in range(6):
+        s=''.join(labels[(v,l)] for l in range(4)); subs.append(s); args.append(psi); args.append(s)
+    out=''.join(letters[k] for k in range(8))
+    try:
+        st=np.einsum(*args,out,optimize='greedy')
+    except Exception as e:
+        continue
+    st=np.asarray(st).reshape(-1); nrm=np.linalg.norm(st)
+    if nrm<1e-12: continue
+    valid+=1; st=st/nrm; l=ame_loss(st)
+    if l<best[0]: best=(l,trial,subs,out)
+    if l<1e-9:
+        print('FOUND',trial,l,subs,flush=True); break
+print('valid',valid,'best',best[0],'trial',best[1],flush=True)
+if best[2]: print('best network',best[2],best[3])

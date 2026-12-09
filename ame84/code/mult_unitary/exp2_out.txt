@@ -1,0 +1,49 @@
+=== dot-product family psi = i^{a(x).b(y)}/256 over Z_4^4 ===
+a=b=id                              good  8 sumdev 4.3945 maxdev 0.9961
+a=digit-affine,b=id                 good  8 sumdev 4.3945 maxdev 0.9961
+a=id,b=digit-affine                 good  8 sumdev 4.3945 maxdev 0.9961
+trial   0 kind 0 good  1 sumdev 0.2203 NEW BEST
+trial   2 kind 2 good  1 sumdev 0.1288 NEW BEST
+trial   5 kind 2 good  1 sumdev 0.1286 NEW BEST
+trial   8 kind 2 good  1 sumdev 0.1286 NEW BEST
+trial  14 kind 2 good  1 sumdev 0.1285 NEW BEST
+trial  17 kind 2 good  1 sumdev 0.1284 NEW BEST
+trial  26 kind 2 good  1 sumdev 0.1284 NEW BEST
+trial  44 kind 2 good  1 sumdev 0.1284 NEW BEST
+dot-product random scan: best sumdev 0.12838, good 1; good distribution: {1: 60}
+hill climb start good 1 sumdev 0.12838
+  step   2 good  1 sumdev 0.12836
+  step   4 good  1 sumdev 0.12834
+  step   5 good  1 sumdev 0.12831
+  step  10 good  1 sumdev 0.12829
+  step  13 good  1 sumdev 0.12824
+  step  14 good  1 sumdev 0.12823
+  step  15 good  1 sumdev 0.12821
+  step  20 good  1 sumdev 0.12818
+  step  21 good  1 sumdev 0.12816
+  step  22 good  1 sumdev 0.12816
+  step  23 good  1 sumdev 0.12814
+  step  24 good  1 sumdev 0.12805
+  step  25 good  1 sumdev 0.12805
+  step  26 good  1 sumdev 0.12803
+  step  27 good  1 sumdev 0.12802
+  step  29 good  1 sumdev 0.12801
+  step  30 good  1 sumdev 0.12798
+  step  34 good  1 sumdev 0.12796
+  step  39 good  1 sumdev 0.12794
+  step  40 good  1 sumdev 0.12792
+  step  43 good  1 sumdev 0.12789
+  step 150 good  1 sumdev 0.12724
+dot-product hill climb final good 1 sumdev 0.12697  (27s)
+
+=== integer-product family psi = omega^{a(x)b(y)}/256 (monomial orbit of F256) ===
+a=b=id (DFT256)                     good  8 sumdev 2.5247 maxdev 0.6532
+a=digit-affine,b=id                 good  8 sumdev 2.5247 maxdev 0.6532
+a=id,b=affine256                    good  8 sumdev 0.6944 maxdev 0.0661
+trial   0 kind 0 good  1 sumdev 0.2157 NEW BEST
+trial   2 kind 2 good  1 sumdev 0.1399 NEW BEST
+trial   3 kind 3 good  1 sumdev 0.1389 NEW BEST
+trial   6 kind 2 good  1 sumdev 0.1346 NEW BEST
+trial  15 kind 3 good  1 sumdev 0.1345 NEW BEST
+int-product random scan: best sumdev 0.13449, good 1; good distribution: {1: 40}
+total time 30s

@@ -1,0 +1,3 @@
+### qubit full primal n=7 d=4 parity=1
+Z-PRIMAL n=7 q=4 D=2 delta=4 parity_zero=True solver=SCS
+  status=infeasible free=63 blocks=20 blockdim=70

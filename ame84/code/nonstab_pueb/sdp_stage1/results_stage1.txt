@@ -1,0 +1,45 @@
+STAGE 1: Sp(2,Z4)-reduced Hermitian-part basis for ((7,4,4))_4 / AME(8,4)
+
+1. Local Hermitian generators of the 16 Weyl labels P(a,b)=X^a Z^b:
+   E1=(P+P^dag)/2, E2=(P-P^dag)/(2i).
+   Nonzero generators: 28 of 32.  12 non-2-torsion labels have both E1,E2;
+   the 4 labels (0,0),(2,0),(0,2),(2,2) have E1 only (E2=0).
+   Clifford action U P U^dag = chi P(S(a,b)) induces the exact SO(2) rotation
+   (E1,E2) -> (Re chi E1' - Im chi E2', Im chi E1' + Re chi E2'); verified for
+   F, chi in {1,i,-1}: chi=1 -> I, chi=i -> [[0,-1],[1,0]], chi=-1 -> -I,
+   residual 0.0.
+
+2. Sp(2,Z4) pair orbits (local): 16 (|Sp|=48; GL gives 15, |GL|=96).
+   Sizes: 1x1, 3x3, 6x1, 12x6, 24x3, 48x2.
+   Hamming S_16 local types: 5.  The Sp refinement splits them by the
+   Z4 symplectic product B(a,b) in {0,1,2,3} and by 2-torsion data.
+   6 of the 16 orbits are closed under the swap (a,b)->(b,a).
+
+3. Multisets of local pair-orbit types:
+   n=7: Sp C(22,7)=170,544; GL C(21,7)=116,280.
+   n=8: Sp C(23,7)=490,314; GL C(22,7)=319,770.
+   Pure zeros (delta=4, n=7; wt(a),wt(b),wt(a-b) not in {1,2,3}):
+   146,419 surviving multisets.
+   All 330 Hamming keys (i,j,t,p) are represented; e.g. key (1,1,1,0)
+   splits into 9 Sp multisets, (1,2,1,0) into 18.
+
+4. Linear constraint system (no PSD):
+   Hamming/Lovasz equality set on the 330 aggregated variables:
+   20 rows (normalization, structure x7, row sums x8, KL/MacWilliams x4),
+   rank 19 (one dependency), 311 free.
+   Lifted to the Sp basis: coefficients are constant on Hamming keys, so the
+   rank is still 19; 146,419 variables, 146,400 free after equalities.
+   The system is CONSISTENT/FEASIBLE: the weight-only feasible z-solution
+   lifts by putting the mass on one representative multiset per Hamming key.
+   No contradiction, hence no linear certificate.
+
+5. Controls: weight-only SDP feasible for n=4 delta=3 (residual 1.9e-9) and
+   n=6 delta=4 (3.6e-9); lifted Sp linear systems feasible by construction.
+   Target n=7 K=4 delta=4: weight-only SDP feasible (residual 9.8e-10).
+
+6. Missing for a certifying phase-aware LP: the additional linear relations
+   within Hamming keys from (i) the antisymmetric (imaginary) moment part
+   vanishing on swap-closed global orbits, and (ii) the Sp Hermitian-part
+   block structure (representation theory of Sp(2,Z4) and S_7).  Not derived
+   in stage 1; without them the Sp basis is a refinement of the weight-only
+   system and gives no certificate.

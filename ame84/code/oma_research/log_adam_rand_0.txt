@@ -1,0 +1,7 @@
+  adam 0 others 33.9997/256 total 34.9997/256 t 0.5
+  adam 50 others 22.4200/256 total 23.4200/256 t 24.8
+  adam 100 others 21.3963/256 total 22.3963/256 t 192.5
+  adam 150 others 20.9183/256 total 21.9183/256 t 261.4
+  adam 200 others 20.7600/256 total 21.7600/256 t 295.3
+  adam 250 others 20.6269/256 total 21.6269/256 t 322.7
+DONE rand s0 U(0, 2, 3, 5) best others 19.916382/256 total 20.916382/256

@@ -1,0 +1,1052 @@
+GATE 2 STATUS AND HONEST BOTTOM LINE (2026-12-04)
+=================================================
+
+1. WHAT IS VALIDATED
+   - n=2 mixed sector (M3M2, q15): block = B3[t](x)B2[u] + B3[u](x)B2[t] (t!=u),
+     B3[t](x)B2[t] (t=u), in the aligned Wedderburn gauge (local M2 V2(x)W2
+     alignment; complex arithmetic). Exact: 6-dim system sigma_min 3.0e-14,
+     residual 6.2e-15; S^-1 B15 S = model for all 136 orbitals, 3.3e-14.
+   - n=3 (2,1): X_j = sum over distinct site permutations of
+     P_lambda(B3[type at M3 j](x)B3[type at M3 k])P_lambda (x) A2a[type at M2 i],
+     Sym^2 and Lambda^2, with the SYMMETRIZED product 1/2(X(x)Y+Y(x)X) restricted
+     to the subspace. Exact on all 816 orbitals x 3 cosets in both sectors:
+     max abs residual 1.67e-13 (lambda=(2)), 3.2e-14 (lambda=(1,1)).
+   - n=4 block machinery: 108 blocks, sum m^2 = 3876, sum m*d = 65536; trace
+     identity Tr(E_j) = sum_rho d_rho Tr(X_rho(j)) at 6e-12.
+   - n=4 CONTROL SDP (Gate 1): final locked constraint set (Weyl convention;
+     pure zeros; commutation-conditional Eq. 65; C0-C4; Eqs. 66/68; Eq. 69 with
+     >= and equality for 1<j<delta; NO Eq. 63). 1678 real variables, 66 eq + 4
+     ineq rows, 108 Hermitian PSD blocks. Exact witness: group-averaged AME(4,4)
+     Gamma (7420-letter support; trace 256; Hermiticity 0.0; pure zeros 0.0;
+     Eq. 65 0.0 over 3106 checks; blocks PSD to -2.8e-16). SCS: status optimal,
+     objective 0, 215.7 s; returned point residuals 1.2e-9 / -3.9e-11 /
+     block min eigenvalue -3.5e-9.
+
+2. WHY THE n=7 TARGET IS OUT OF REACH WITH THE PRESENT MACHINERY
+   - 815 blocks, sum m^2 = 170,544, max m = 72.
+   - Forward map (gamma -> all blocks): sum over blocks of
+     prod_alpha C(16+m_alpha-1,m_alpha) = 1.218e10 split terms;
+     weighted by block dimension, ~1.62e12 operations per application.
+   - Class-sequential union-state contraction estimate ~1.16e11 operations per
+     forward application. An iterative (ADMM/proximal) solver needs hundreds to
+     thousands of F/F^* calls: 1e13-1e14 operations.
+   - Dense SDP model: ~1.85e10 coefficient entries (~1e11 bytes) — impossible.
+   - n=4 calibration: 2.6e6 split terms, 8.1e7 split x m^2; the dense control
+     SDP solved in 215 s with 1678 variables. n=7 is ~2e4 times the forward cost
+     and ~65 times the variables.
+   - Conclusion: no target SDP run was performed. A fast wreath-product /
+     Schur-transform for Sym^7(A_1) (research-level) or a different decision
+     route is required.
+
+3. EXPECTED OUTCOME AND CERTIFICATE DISCIPLINE
+   - The weight-only relaxation is feasible and most Gamma constraints are
+     pure-state identities; the target relaxation is likely FEASIBLE.
+     Feasibility = this relaxation level cannot decide AME(8,4): INCONCLUSIVE,
+     not a certificate.
+   - An infeasibility claim would require the full n=7 solve (or an equivalent
+     certified dual) with the locked constraint set, validated against every
+     constraint and against the n=4 control. No such certificate exists.
+   - The problem remains OPEN. The best explicit state remains 34/35 (3/256).
+
+4. FILES (D:\lefttosolve\agents\nonstab_pueb\sdp_stage9\)
+   n4_sdp_constraints.npz, n4_sdp_solve.py, n4_sdp_solve2.py,
+   n4_sdp_solution.npy, n4_vars.pkl, n4_components.pkl,
+   n4_component_sums.npz, n4_orbb/, n4_blocks_test.py, n4_local.npz,
+   n4_local_and_schur.py, n4_ame44_gamma_avg.npy, n4_ame44_avg_blocks.npz,
+   n3_formula_verified.py, n3_Q72_aligned.npy, n3_Q36_aligned.npy,
+   n3_B3.npy, n3_A2a.npy, n3_M2.npy, n3_O2.npy, n3_U2a.npy,
+   n2_q15_basis_test.py, n2_q15_M2_final.npy, n2_q15_O2_final.npy,
+   n2_q15_S6_final.npy, n2_q15_T6_final.npy.
+
+5. WHAT WOULD CHANGE THE PICTURE
+   - A fast (polynomial-time) Fourier transform for Sym^7(A_1) or an equivalent
+     structured SDP solver: would make the target relaxation runnable.
+   - A direct construction of an invariant feasible point satisfying the locked
+     constraints with PSD blocks: would establish feasibility (inconclusive).
+   - Otherwise the Gamma/block relaxation route has delivered its verdict: it is
+     fully validated at n=4 but cannot decide the n=7 existence question within
+     the present compute.
+
+6. STRUCTURED n=7 FEASIBILITY SEARCH (final cheap task) - OUTCOME AND REASONING
+   - Linear constraints alone: at n=7 there are 36 letter orbits (multisets of
+     7 local vector types z/h/p, sizes 1/3/12). C1 and Eq. 69 involve only the
+     (a,0)/(a,a) orbital coefficients; C2 row sums need, per representative
+     letter, the distribution of the local pair types of (a_s,b_s) over b.
+     This distribution is computable by a 7-site DP with a multiset state:
+     ~1.9e7 operations per representative, ~6.9e8 for all 36 (minutes). The
+     linear system (underdetermined: ~1e5 variables, ~150 real rows) is
+     certainly feasible, so linear feasibility is not the binding issue.
+   - PSD is the binding issue. An orbital with nonzero coefficient contributes
+     to all 815 blocks generically (the class operators are nonzero), so even a
+     sparse ansatz requires evaluating all 815 blocks over its support (feasible
+     for O(100) support orbitals, minutes to tens of minutes with the validated
+     class-factored block builder).
+   - NO feasible point was constructed within the remaining budget. The
+     obstructions: (i) the C2 DP itself is feasible but was not implemented in
+     the remaining time; (ii) more importantly, satisfying the linear
+     constraints and the block PSD simultaneously is exactly the SDP, and the
+     structured ansaetze (identity, diagonal-only, weight-enumerator lifts) are
+     expected to fail PSD or the off-diagonal constraints; no repair mechanism
+     exists without the full map.
+   - OUTCOME: no feasible point found. Per the protocol this is NOT a
+     certificate and NOT evidence of nonexistence; the Gamma-relaxation route
+     remains compute-blocked at n=7. Honest bottom line unchanged: the problem
+     remains OPEN; the best explicit state remains 34/35 (3/256); this
+     relaxation level is expected to be feasible (inconclusive) if it can ever
+     be run, and a nonexistence certificate would require the full n=7 solve or
+     an equivalent validated dual with the locked constraint set.
+
+7. FARKAS-DUAL REFORMULATION (new attack, 2026-12-04 later)
+   - Observation: the primal relaxation R0 has ~150 real linear constraints and
+     PSD blocks as variables.  By conic duality, its infeasibility is certified
+     by y with b.y > 0 and M(y) = sum_i y_i H_i <= 0 (blockwise), where H_i are
+     the Hermitian constraint elements.  This is an SDP with ~150 variables (not
+     1e5): the constraint blocks of only ~82 product elements are needed.
+   - The constraint elements are group averages of PRODUCT elements and are
+     computed site-by-site:
+        M_i = (1/7!) sum_{pi in S_7} (x)_s M(type_{pi(s)}),
+        M(v) in {M0(v)=L_{type(v,0)}/|orb|,
+                 M2(v)=sum_b L_{type(v,b)}/|orb|,
+                 D(v)=L_{type(v,v)}/|orb|}.
+     Validation at n=4: product formula equals the direct orbital sum to 1e-14
+     for C1/C2 across zzzz/hhhp/pppp (n4_dual_constraint_blocks.py).
+   - The n=4 dual SDP (control; primal feasible) is exactly bounded with optimum
+     0: 68 (later 69 with C0) variables, 108 PSD blocks, SCS solves in ~1.3 s
+     (n4_dual_sdp_test.py).  This validates the formulation, the Hermitian real
+     embedding, and the d_rho weights.
+   - n=7 setup (n7_setup.py): 815 blocks, sum m^2 = 170,544, max m = 72; 75
+     Schur module bases Q_lambda built with sparse Young symmetrizers + range
+     finding (youngq.py).  A d_rho bug (multiplicity nn vs irrep dimension dn)
+     was caught by the exact trace identity and fixed: dval uses dn=[1,2,3,3,3].
+   - n=7 element build (n7_build_constraints.py): all 36 letter orbits x 3
+     families built in 285 s; exact checks: Tr(A2)=Tr(D)=1 for every orbit,
+     Tr(M0)=1 iff the letter is all-zero, Tr(C4)=16^7.  Saved n7_elements.pkl.
+   - Constraint set of R0: C0 (Gamma_00=1), C1 (36), C2 (36, coefficient 4096 =
+     D^n/K), C3 (4096), C4 (2^24), KL_j (K/D^n=1/4096; equality j=2,3 because
+     delta=4; inequalities for the other j).  Pure zeros and Eq65 are NOT
+     imposed (weakened R0; a certificate would still be valid for the full
+     relaxation).
+   - Two solution routes prepared: (a) dual SDP n7_dual_sdp.py (SCS, ~151 real
+     variables, 815 PSD blocks, real embedding); (b) primal cyclic projections
+     n7_pocs.py (affine + half-space + PSD projections in the 170,544-dim block
+     space).  Results pending when this note was written.
+   - INTERPRETATION DISCIPLINE: dual optimum 0 => R0 feasible => this level is
+     inconclusive for AME(8,4); dual unbounded => R0 infeasible => (numerical)
+     evidence that the Gamma relaxation itself excludes AME(8,4), which would
+     require independent verification before any claim.
+
+8. OUTCOME OF THE n=7 RUN (2026-12-04, later)
+   - R0 (C0,C1,C2,C3,C4,KL; NO pure zeros, NO Eq65) is FEASIBLE.
+     Cyclic projections (n7_pocs.py) converged from zero in 90 iterations:
+     normalized eq residual 4.1e-7, inequality violation 0, block min
+     eigenvalue -9.7e-16.  Independent verification + refinement
+     (n7_verify_pocs.py): Hermiticity 8.5e-16; refined normalized eq residual
+     6.6e-16; raw eq residual 8.2e-8 against RHS up to 1.68e7; min eigenvalue
+     -6.9e-16; Gram eigenvalues in [-4.7e-16, 2.77] with the RHS components
+     on the 6 near-null directions at 1.4e-14 (the linear system is
+     consistent).  Saved: n7_pocs_solution_refined.npy.
+   - Consequence (strong duality): the Farkas dual of R0 has optimum exactly 0
+     (y=0 gives 0; primal feasibility gives <=0).  So NO infeasibility
+     certificate exists for this level: the C1-C4/KL moment relaxation cannot
+     decide AME(8,4).  This is a definitive negative result for the R0 level,
+     obtained without the compute-blocked forward map.
+   - STRENGTHENING R1: add the single-letter part of condition A,
+     P_int Gamma = 0 with P_int the projector onto letters of symplectic
+     weight 1,2,3 (n7_pint.py; rank check 122955 = 105+4725+118125, error
+     2e-2 absolute / 1.6e-7 relative).  The R0 feasible point already has
+     ||P_int X||/||X|| = 2.3% (worst block 10.8%), so the constraint removes
+     only a small part of the block space (the intermediate letters are
+     122955 of 268435456, i.e. 0.046%).  R1 IS FEASIBLE (n7_pocs_purezero.py,
+     cyclic projections with the block projection X -> (I-P)X(I-P)):
+     converged at iteration 920 with normalized eq residual 8.6e-10,
+     inequality violation 6e-12, block min eigenvalue -9.4e-16, and support
+     violation 1.6e-17.  Saved n7_pocs_purezero_solution.npy.
+   - Therefore neither R0 nor R1 certifies nonexistence of AME(8,4); both
+     levels are inconclusive.
+
+9. LEVEL CALIBRATION AGAINST arXiv:2408.10323 (2026-12-04, later)
+   - The qubit (7,1,4)_2 nonexistence in arXiv:2408.10323 is proved at the
+     INTERMEDIATE LOVASZ / GAMMA RELAXATION level (ell=2, degree-two state
+     polynomials <E_a^dagger>E_a), NOT at a higher level of the hierarchy.
+     Their Gamma has the same structure as ours (Gamma_00=1, Gamma_a0=Gamma_aa,
+     multiplication/permutation, projector sums, KL, pure zeros), reduced by
+     the Terwilliger algebra of the (qubit) Hamming scheme to size O(n^4).
+   - Hence the ququart analogue with the FULL locked constraint set (including
+     condition A and Eq. 65) is exactly the right ell=2 target.  Our R0/R1
+     feasibility shows the constraint subset we can compute is too weak; the
+     missing condition-A difference zeros (wt(A-B) in {1,2,3}) and Eq. 65 are
+     precisely what separates R1 from the qubit no-go.  Whether the full
+     ell=2 ququart relaxation is infeasible is OPEN.
+   - The paper's restriction to qubits is via quasi-Clifford algebras; a
+     ququart treatment needs the d=4 Heisenberg-Weyl basis, qudit MacWilliams,
+     and a qudit Terwilliger reduction.  Our Sp(2,Z4) wreath-product block
+     decomposition is the qudit symmetry reduction; the missing piece is the
+     block action of the pair-space (difference-weight) and multiplication
+     operators.
+   - A possible route to the difference zeros: the local dephasing
+     superoperator T_s (Gamma_AB -> Gamma_AB if A_s=B_s else 0) satisfies
+     T_s(L)=diag(L) in A_1, and the difference projectors are
+     Pi_w=[x^w] prod_s(T_s + x(1-T_s)).  On the orbit coefficients this is the
+     symmetric power Sym^7(xI+(1-x)D), D = dephasing matrix on A_1; the
+     all-site dephasing acts on the blocks as
+     X'_rho = sum_o gamma_o(X) Y_o^{(rho)}, gamma_o=(1/|orbit|) sum_sigma
+     d_sigma Tr(Y_o^{(sigma) dagger} X_sigma), where P_o are the letter-orbit
+     projectors.  Generalizing this to the symmetrized PARTIAL dephasings is
+     the open technical step; Eq. 65 remains a separate problem.
+
+10. DIFFERENCE-ZERO DIAGNOSTIC AT THE R1 POINT (n7_check_diffzeros.py)
+   - Coefficients c_o=<E_o,X'>/|orbit|, with exact controls:
+     {0^7}: c=1.000000 (Gamma_00=1 exact);
+     {13^7} (all h/h): c=1.975685e-3;  {4^7} (all p/p): c=5.012884e-6.
+   - Genuine difference-weight-1 orbits {t,13^6} (letters weight >=6, so not
+     killed by the single-letter condition), the 13 non-diagonal local types:
+        t=1 6.96e-8; t=2 2.50e-7; t=3 6.96e-8; t=5 9.03e-8;
+        t=6 1.6868e-4; t=7 5.772e-5; t=8 9.03e-8; t=9 1.6868e-4;
+        t=10 5.772e-5; t=11 2.50e-7; t=12 9.03e-8; t=14 9.03e-8;
+        t=15 4.9417e-4.
+     For {t,4^6} the values are 1e-9 to 1.46e-6 (max at t=15).
+   - The largest violation 4.94e-4 (orbit {15,13^6}) is about 25% of the
+     diagonal control c_{hh}=1.98e-3.  Type 15 has symplectic product 0
+     (v=(0,2),w=(2,0)), so the pair (A,B) commutes; Eq. 65 (commuting pairs)
+     together with the single-letter condition would force Gamma_AB=0, since
+     A-B has weight 1.  Its nonzero value therefore also demonstrates that
+     Eq. 65 is binding at the R1 point.
+   - CONCLUSION: R1 does NOT satisfy the full condition A; the full ell=2
+     relaxation (complete condition A + Eq. 65) is strictly stronger than R1
+     and its feasibility is OPEN.  This is exactly the level of the qubit
+     (7,1,4)_2 no-go, so completing it is the natural next target.
+
+11. A VARIATIONAL REFORMULATION VIA HIGHER-DIMENSIONAL PARENTS
+   (checked literature: not found; related to projected-branch constructions
+   arXiv:2612.00509, arXiv:2611.17216, and to r-uniform subspaces,
+   Huber-Grassl Quantum 4, 284 (2020)).
+   - CORRECTED DERIVATION (2026-12-04, final): let |psi> = (1/sqrt D)
+     sum_{ij} U_{ij}|i>_A|j>_B be AME(8,d), D=d^4, and S_i ⊂ C^d 4-dim
+     subspaces with projectors Pi_i, Pi = tensor Pi_i, p = <psi|Pi|psi>.
+     The projected state Pi|psi>/sqrt(p) has four-party reduction
+        rho_A = (pD)^{-1} Pi_A U_A Pi_{A^c}^T U_A^dagger Pi_A
+     (NOT Pi_A/(d^4 p): the Pi_{A^c} inside the partial trace cannot be
+     dropped, and for complex amplitudes the TRANSPOSE Pi_{A^c}^T appears,
+     identity <psi|(Pi_A x Pi_B)|psi> = (1/D) Tr(Pi_A U Pi_B^T U^dagger);
+     verified numerically to 3e-16 on the AME(4,3) state with random complex
+     2-dim subspaces, including p and the marginal).  It is AME(8,4) iff for
+     every 4-cut A the compression Pi_A U_A Pi_{A^c}^T U_A^dagger Pi_A is a
+     SCALAR multiple of Pi_A; its trace is Dp, so the scalar is Dp/4^4.
+   - Bound: for projectors P,Q, Tr(PQ) <= rank(Q) = 4^4, so
+     p = (1/D) Tr(Pi_A U_A Pi_{A^c}^T U_A^dagger) <= (4/d)^4 for every cut.
+     The equality case p=(4/d)^4 is SUFFICIENT: it forces
+     U_A Pi_{A^c}^T U_A^dagger >= Pi_A, i.e. U_A maps the conjugate subspace
+     overline{S}_{A^c} ONTO tensor_{i in A} S_i; then the compression is Pi_A
+     and the projected state is AME(8,4).  It is NOT necessary: smaller p can
+     still satisfy the scalar-compression condition.  (An earlier version of
+     this note wrongly claimed iff p=(4/d)^4 with Pi instead of Pi^T;
+     corrected here; the transpose identity was verified to 3e-16.)
+   - Consistency check: for AME(4,2) (nonexistent) the same bound gives
+     p <= (2/d)^2 for qubit subspaces of AME(4,d) parents; equality would
+     force the subspace-preserving projection and hence AME(4,2), so equality
+     never occurs.
+   - The known 2026 constructions do not supply such a parent: coupled /
+     mixed-phase (arXiv:2612.00509) are odd-N or odd-field; twice-a-prime-power
+     (arXiv:2611.17216) gives AME(N,2q) with N odd, q odd.  A numerical
+     search over AME(8,d) parents and local 4-dim subspaces maximizing p is a
+     concrete possible route, but equality is a codimension-one rigid
+     condition and no parent with it is known.
+   - FIRST NUMERICAL TEST (parent_projection_search.py): parent = the
+     AME(8,7) extended Reed-Solomon code state, |psi> = (1/sqrt(2401)) sum over
+     the [8,4,5]_7 code codewords (f(0..6), lead f), f cubic over F_7.  This
+     state is AME(8,7) because every 4-coordinate projection of the MDS code
+     is bijective.  Gradient ascent (torch, complex QR parametrization) over
+     the eight Grassmannians Gr(4,7) maximizes
+        p = (1/2401) sum_{c,c'} prod_i <c_i|Pi_i|c'_i>,
+     with target p=(4/7)^4=0.106622 (the SUFFICIENT equality condition; the
+     full necessary-and-sufficient condition is the scalar compression above).
+     Random subspaces give p~5e-6; gradient ascent (3 restarts x 400 steps)
+     plateaus at BEST p = 8.0e-6 (target 0.106622, ratio 7.48e-5), four
+     orders of magnitude below the target.  So the canonical AME(8,7) RS
+     parent does NOT reach the maximal-probability subspace-preserving
+     projection (heuristic; the more general scalar-compression condition is
+     not tested by this objective).  Saved parent_projection_best.npy.
+   - NOTE: the full pure-zero condition also contains the difference-weight
+     part (wt(A-B) in {1,2,3}, about 9100 of the 170544 pair orbits), which is
+     NOT a product set in the letter space and is not implemented.  Eq65 is
+     also not imposed.  If R1 is feasible, the relaxation program's remaining
+     open levels are the full condition A and Eq65; their blocks require the
+     forward map over the relevant orbitals and are not currently computable
+     with the product formula.
+
+12. LEAN W1 POCS RESULT (2026-12-07)
+   - All 364 difference-weight-1 orbit blocks computed (n7_w1_orbits.npy,
+     993 MB; exact trace checks sum d_rho Tr = 0, deviations <=1e-9).
+   - n7_pocs_w1_lean.py (per-orbit hyperplane projections, H memmapped,
+     ~1 GB RAM, checkpointed) ran 300 iterations from the R1 point:
+     R1 equality residual 8.6e-3 at it 60 -> 4.4e-3 at it 130 -> 1.06e-3 at
+     it 300; inequality violation 6.6e-5; block min eigenvalue ~-1e-15;
+     support 2e-18.  The decay is ~1/k (hyperbolic), NOT geometric;
+     reaching 1e-7 would need ~1e5-1e6 iterations.
+   - The earlier dense joint-Gram POCS (all 794 rows, Eq ~2.2 GB) was killed
+     by the system memory-pressure reaper at iteration 20; it had reduced the
+     joint normalized residual from 11.6 to 0.144.  Its Gram condition is
+     3.1e18.
+   - CONCLUSION: the sequential hyperplane method is too slow to decide
+     R1+W1; the blockwise/Gram lean version or the dual SDP is required.
+     Neither has been run to completion.  R1+W1 remains UNDECIDED; the
+     problem remains OPEN.
+
+
+13. R1 + ALL 364 WEIGHT-1 PURE ZEROS: NUMERICALLY FEASIBLE (2026-12-07)
+   - 794 normalized equality rows (150 R1 + 644 orbit Hermitian rows) on
+     disk (n7_w1_rows.dat, 2.2 GB); 794x794 Gram blockwise; Gram
+     condition 2.33e18.
+   - Joint-Gram POCS (n7_pocs_w1_gram.py) from the R1 point: joint
+     residual 11.6 -> 9.6e-8 after ~555 total iterations (500 + 55
+     resumed); FEASIBLE declared at resumed iteration 55; solution saved
+     n7_w1_gram_solution.npy.
+   - Independent verification (n7_verify_w1.py): Hermiticity 5.3e-16; min
+     block eigenvalue -8.7e-16; support 1.9e-10 w.r.t. the raw interpolated
+     P_int (the cleaned projector used in the iterations gives ~1e-18);
+     max raw weight-1 orbit coefficient |c_o| = 1.26e-9 (essentially exact
+     zeros); R1 equality residual max abs 0.115 (C4, rel 6.8e-9), max
+     relative 7.7e-5; KL inequality normalized violation <=1.2e-9 (raw
+     values negative but of order ||h||*1e-9; functionals' scale ~1e9).
+   - CONSEQUENCE: the weight-1 part of condition A does NOT by itself make
+     the relaxation infeasible.  Remaining locked constraints: the
+     difference-weight-2 and -3 zeros (1,911 + 6,825 = 8,736 orbits) and
+     Eq. 65.  Full ell=2 relaxation UNDECIDED; AME(8,4) remains OPEN.
+
+14. COST OF THE REMAINING ell=2 CONSTRAINTS (2026-12-07)
+   - Weight-2 zeros: C(14,2)*21 = 1,911 orbits; total arrangement sum
+     C(7,2)*13^2*3^5 = 21*169*243 = 862,407 (13x weight-1); orbit blocks
+     ~1,911*170,544*16 = 5.2 GB; compression cache per non-diagonal pair
+     up to 5^7*8 ~ 6e5 entries; estimated 20-50 CPU-hours.
+   - Weight-3 zeros: C(15,3)*15 = 6,825 orbits; total arrangement sum
+     C(7,3)*13^3*3^4 = 35*2197*81 = 6,232,395 (94x weight-1); estimated
+     weeks of CPU in the present product-form implementation.
+   - Eq. 65: about 6.1e4 independent equalities among orbit coefficients;
+     their blocks require the full orbital forward map (per-orbital
+     arrangement sums up to 5040; no product-form shortcut), i.e. the
+     original compute-blocked map.
+   - CONCLUSION: the full ell=2 relaxation (complete condition A + Eq. 65)
+     is not reachable with the present implementation and hardware.  The
+     strongest verified statement remains: R1 + all 364 weight-1 zeros is
+     numerically feasible.  AME(8,4) remains OPEN.
+
+15. COMMUTING / NON-COMMUTING SPLIT OF THE DIFFERENCE ZEROS (2026-12-07)
+   - Eq. 65 (commuting pairs) + the single-letter condition P_int Gamma = 0
+     imply Gamma_AB = 0 whenever wt(A-B) in (0,4): the partner (A,A-B)
+     contains the intermediate-weight letter A-B and is killed by the
+     single-letter support.  So the COMMUTING part of condition A follows
+     from Eq. 65; only the NON-COMMUTING part is independent.
+   - Exact counts (local symplectic products from the type table):
+       weight 1: 364 orbits = 224 commuting + 140 non-commuting
+                 (66,339 arrangements) -- ALL imposed (R1+W1 feasible)
+       weight 2: 1911 = 903 + 1008 (862,407 arrangements)
+       weight 3: 6825 = 2730 + 4095 (6,228,495 arrangements)
+     Remaining independent pure zeros: 1008 + 4095 = 5,103 non-commuting
+     orbits, with ~7.09e6 arrangement terms; plus the Eq. 65 relations
+     themselves (about 6.1e4 equalities requiring the full forward map).
+   - AME(8,4) remains OPEN.
+
+16. PHASED MULTIPLICATION IDENTITY: A MISSING LINEAR CONSTRAINT (2026-12-07)
+   - Exact identity for any state's Gamma: with E_A E_B^dag = phi(A,B) E_{A-B},
+     Gamma_{A,A-B} = [phi(A,A-B)/phi(A,B)] Gamma_{AB} = i^{<A,B>} Gamma_{AB},
+     where <A,B> = sum_s (x_A z_B - z_A x_B) mod 4 (label (x,z) per site).
+   - VERIFIED on the AME(4,4) control with 25 GENUINE NONZERO pairs (chi
+     support 7420): the ratio is exactly 1, i, -1, -i for <A,B> = 0,1,2,3
+     (worst error 0.0).  So it is a true complex-linear identity, not just
+     a commuting-pair statement.
+   - The locked relaxation imposed only the commuting case (Eq. 65, sigma=1);
+     the non-commuting cases were excluded ('not a constraint of the
+     relaxation').  At the W1 feasible point the identity is VIOLATED for
+     cheap allowed weight-4 orbit pairs (computed exactly via the product
+     formula):
+       pair1 <A,B>=1: c_o=2.747e-9, c_f=4.074e-9, required c_f=i c_o,
+                      |c_f - i c_o| = 4.91e-9;
+       pair2 <A,B>=2: c_o=1.670e-9, c_f=2.461e-9, required c_f=-c_o,
+                      |c_f + c_o| = 4.13e-9.
+     The violations are of the same order as the coefficients themselves.
+   - IMPLICATIONS: (i) combined with the single-letter support P_int Gamma=0,
+     the identity gives Gamma_AB=0 whenever wt(A-B) in (0,4) (the partner
+     (A,A-B) contains the intermediate-weight letter A-B and vanishes), i.e.
+     ALL of condition A, including the 4,531 non-commuting orbits that were
+     out of reach; (ii) for allowed orbits it identifies orbit coefficients
+     up to the phase i^{<A,B>}, reducing the relaxation's variable space
+     beyond the team's 109,055.  Both the orbit map f and the phase are
+     local/computable.
+   - OPEN: whether imposing the full phased identity (plus Eq. 65) makes the
+     relaxation infeasible.  This is now the most promising concrete lead;
+     it requires a block-space parametrization of the identifications or the
+     corresponding orbital functionals.  AME(8,4) remains OPEN.
+
+17. REFINEMENT OF SECTION 16: ONLY f1 IS A UNIVERSAL Gamma-CONSTRAINT (2026-12-07)
+   - Of the six triple-partners, only f1:(A,B)->(A,A-B) has a ratio
+     Gamma_{A,A-B}/Gamma_{AB} = i^{<A,B>} in which the chi factors cancel
+     EXACTLY.  The other five partners have ratios multiplied by
+     conj(chi_C)/chi_C (state-dependent phases): on the AME(4,4) control the
+     f2 ratio happens to be a 4th root of unity only because that state's
+     chi phases are special; in general it is not a constraint on Gamma.
+     Hence the team's exclusion of the six-way permutation relation for
+     non-commuting pairs was correct, BUT the f1 relation itself IS a
+     universal complex-linear constraint and was not imposed (the paper's
+     Eq. 65 is stated commutation-conditionally).
+   - All five local partner maps are well-defined on the 16 local pair
+     types (no representative ambiguity); f1 acts on types by the table
+     f1 = [0,1,2,4,3,6,5,10,9,8,7,13,12,11,14,15].
+   - Status unchanged otherwise: AME(8,4) OPEN; adding f1 (with Eq. 65)
+     requires the pair-space/double-commutant action of the local map
+     t:(a,b)->(a,a-b), a concrete but unimplemented next step.
+
+18. f1/Eq. 65 VIOLATIONS AT THE W1 POINT: RELATIVE ORDER ONE (2026-12-07)
+   - Sample of 8 cheap allowed weight-4 orbits (four non-diagonal local
+     types + three h/h sites) at the verified W1 feasible point, exact
+     product-form coefficients (n7_f1_sample.py):
+       nd=(10,10,10,10) sym0: |c_o|=1.33e-8 |c_f|=4.03e-10 rel=0.97
+       nd=(10,10,10,1)  sym3: 7.21e-10 1.05e-9 1.21
+       nd=(10,10,1,1)   sym2: 1.67e-9 2.46e-9 1.68
+       nd=(10,1,1,1)    sym1: 2.75e-9 4.07e-9 1.21
+       nd=(7,7,7,7)     sym0: 1.33e-8 4.03e-10 0.97
+       nd=(8,8,8,8)     sym0: 5.61e-8 4.03e-10 0.99
+       nd=(9,9,9,9)     sym0: 3.91e-8 1.15e-8 0.71
+       nd=(14,14,14,14) sym0: 5.61e-8 9.26e-8 0.39
+     (rel = |c_f - i^sym c_o| / max(|c_o|,|c_f|)).
+   - The sym=0 cases are the paper's Eq. 65 equalities; the W1 point
+     violates them by relative order one.  This confirms that our R0/R1/W1
+     systems (which deliberately omitted Eq. 65) are strictly weaker than
+     the paper's locked relaxation; the locked n=7 relaxation (with Eq. 65
+     and the f1 non-commuting relations) is the real open target and its
+     feasibility is UNKNOWN.  Imposing the cheap f1/Eq. 65 relations in the
+     joint-Gram POCS is a concrete strengthening; the full set remains
+     compute-blocked (orbital forward map).  AME(8,4) remains OPEN.
+
+19. f1 VALIDITY RESOLVED AND LOCAL STRUCTURE (2026-12-07)
+   - Convention check: this project defines chi_A = <E_A> (stage9_gamma_check.py,
+     check_gamma_ame44_correct.py), and the note (ame84_note.tex line 873)
+     states the general moment identity Gamma_{A,A-B}=[phi(A,A-B)/phi(A,B)]Gamma_{AB}
+     for non-commuting pairs.  With chi_C=<E_C> the derivation is exact:
+       Gamma_{AB}=phi(A,B) chi_A^* chi_B chi_{A-B},
+       Gamma_{A,A-B}=phi(A,A-B) chi_A^* chi_{A-B} chi_B,
+     so the chi factors cancel and the ratio is phi(A,A-B)/phi(A,B), independent
+     of the state.  The identity is therefore a VALID LINEAR CONSTRAINT.
+   - Orbit-level validity: the phase is i^{<A,B>} with <A,B>=sum_s sym(a_s,b_s).
+     All 48 elements of Sp(2,Z4) have det = 1 mod 4 (verified by enumeration),
+     hence sym(Sa,Sb)=det(S) sym(a,b)=sym(a,b); the phase is G-invariant, and
+     since t:(a,b)->(a,a-b) commutes with the diagonal Sp action, the averaged
+     relation c_{f(o)}=i^{sym(o)} c_o holds for every G-averaged Gamma.
+     (Ties to the local computation below: t maps the 16 local orbit types by
+     f1tab=[0,1,2,4,3,6,5,10,9,8,7,13,12,11,14,15] with unit phases.)
+   - Local structure (n4_f1_local.npz, from n4_local.npz basis L_t):
+     R: (RX)_{ab}=X_{t(a,b)} acts on the local algebra basis by R(L_t)=L_{f1tab[t]}
+        (unit coefficients; membership in A_1 at 1.6e-15).
+     D: (DX)_{ab}=i^{sym(a,b)} X_{ab} is DIAGONAL in the L_t basis with
+        lambda = [1,1,1,1,1,1,1,-i,-1,-1,i,1,1,1,-1,1]
+        (a direct check that sym is constant on local orbits).
+     U = D^{-1} R is an involution (||U^2-I||=0); on the 16-dim A_1 it has
+        10 eigenvalues +1 and 6 eigenvalues -1 (Tr U=4).
+     R is NOT an algebra automorphism (structure-constant residual 12.0), and U_s
+     does NOT preserve the local Wedderburn blocks M_3, M_2, C^3 (relative
+     leakage 1.3-4.3).  Hence f1 is not a simple block permutation; its
+     block-space action is genuinely mixing.
+   - Global constraint strength: U_global=U_s^{otimes 7} on A=Sym^7(A_1).
+     Cycle-index trace with t_L=Tr(U_s^L)=4 (L odd), 16 (L even):
+       Tr_A(U) = 1100, dim A = 170544,
+       dim ker(U-1) = (170544+1100)/2 = 85822,
+       codim f1 = 84722.
+     The locked commutation-conditional reduction (Eq65 plus the triple-permutation
+     and other linear identities) has codim 170544-109055 = 61489; the lambda=1
+     f1 relations are its phase-one part; the non-commuting phased relations add 23233
+     further independent constraints.  f1 alone reduces the full space to
+     dim ker(U-1) = 85822, so the relaxation with f1 AND the locked set
+     has at most 85822 free components (the locked set can reduce further).
+     Thus f1 is a major missing constraint of the
+     team's locked relaxation (larger than Eq65's reduction), but not
+     by itself decisive.
+   - Implementation status: imposing f1 needs the action of U on the
+     Wedderburn block basis, i.e. the orbit<->block transform; the local
+     block-mixing result rules out a simple permutation/conjugation
+     implementation.  The full transform remains compute-blocked (the
+     forward map costs 1e11-1e12 ops per application).  The extended POCS
+     remains stopped per the memory instruction.  AME(8,4) remains OPEN.
+
+   - SOURCE DEFINITION CONFIRMED (2026-12-07): the MNH paper (arXiv:2408.10323)
+     Eq. (56) defines Gamma_ab = <E_a^dag> <E_b> <E_a E_b^dag>, i.e. the
+     factors are the STATE's single-letter expectations (<E_A>), matching the
+     project convention.  The phased identity is therefore a valid linear
+     constraint of the source relaxation, not merely of a rederived object.
+     The note ame84_note_v57.pdf (22 pages, built 2026-12-07) now records
+     this validity result and the 85,822/84,722 dimension count; README
+     updated.  AME(8,4) remains OPEN: the block-space implementation of the
+     involution remains the obstruction.
+
+20. FAST ORBIT<->BLOCK TRANSFORM: FACTORIZATION FOUND AND VALIDATED AT n=4 (2026-12-07)
+   - Local bases: L_t (16 local orbit sums, the code's type basis) and b_mu
+     (16 local Wedderburn matrix units: 9 M3 units, 4 M2 units, 3 scalar
+     idempotents).  V[t,mu] expands b_mu in L_t; U=V^{-1}, so
+     L_t = sum_mu U[mu,t] b_mu.  Blockwise checks: sum_t V[t,mu] B0/B1/lam
+     reproduces the code's local blocks to 1e-15, and sum_mu U[mu,t] b_mu = L_t.
+   - The L-orbit raw-sum coefficients c_L map to b-raw-sum coefficients via
+       c_b(nu) = ord(nu)^{-1} [ Sub_{M=U^T}( ord(o) c_L ) ](nu),
+     ord(m)=n!/prod_t m_t!, and Sub the ordinary linear polynomial substitution.
+     This is exact against the tensor matching formula
+       C_{o,nu}=sum_{tau in perms(o)} prod_s U[nu_s,t_{tau(s)}]
+     (rel. dev. <= 1e-13 for dim 2..16, degree 1..4).
+   - Sub is implemented by Gaussian elimination of M into elementary shears,
+     scalings and permutations: 256 elementary maps for dim=16; each shear
+     acts on the monomial array in O(N*multiplicity).  At n=7 (N=170544)
+     one substitution application is ~6e7 complex operations, versus the
+     team's 1e11-1e12 estimate for the forward block map.
+   - b-raw-sum coefficients map to block coordinates by x = c_b^T R_b.  R_b is
+     block-diagonal over site-count sectors: a product of local matrix units
+     in given local blocks has components only in the matching count sector
+     (verified directly).  R_b was built explicitly at n=4 (n4_Rb.npy) and
+     matches the direct product formula exactly (rows = wedge-multiset blocks).
+   - End-to-end at n=4: factored transform vs direct block_of_orbit on random
+     orbits gives relative deviation <= 1.6e-10 (exact-expansion route 1e-15).
+     (An apparent earlier failure was a matrix transpose error: x=c_b @ R_b.)
+   - n=7 status: sectors = compositions of 7 into 5 parts (330); local
+     transforms R_alpha(c) have size C(c+n_alpha^2-1,c), the largest being
+     R_0(7) at 6435 (dense ~0.66 GB).  Estimated R_b application cost ~1e9
+     complex ops, i.e. 100-1000x below the team's forward-map estimate.
+     Remaining work: the n=7 local Schur transforms and inverses, then the
+     f1-augmented POCS.  AME(8,4) remains OPEN until that computation is run.
+   - INVERSE AND COST DETAILS (2026-12-07, after the n=4 full-T build):
+     * The wedge raw-sum basis is not orthogonal in the block pairing: the
+       Gram R_b R_b^dagger is NOT diagonal (off-diagonal norm 95.6 at n=4),
+       so the simple dual formula c_nu=<R_b[nu],x>/ord(nu) is INVALID
+       (round-trip error 0.81).  The inverse requires the local transforms.
+     * Global sector cost: sum over compositions of 7 into 5 parts of
+       D*sum_alpha d_alpha = 1.807e8 complex multiplications per R_b
+       application (D=prod d_alpha, d_alpha=C(c_alpha+n_alpha^2-1,c_alpha));
+       total dimension over sectors is 170544 = C(22,7).  Largest sector
+       dim 12870 at counts (5,2,0,0,0); largest local transform R_0(7)
+       has size 6435.  Substitution ~6.3e7.  So one transform application
+       is ~2.4e8 complex mults, feasible.
+     * To apply the inverse, precompute the local transforms R_alpha(c)
+       (sizes <=6435) and their inverses (LU; the 6435^2 matrix is ~0.66 GB
+       dense, inversion ~1e11 flops, feasible offline).  The remaining
+       software task is an efficient construction of R_0(c) for c<=7 (the
+       Schur-Weyl matrix between wedge multisets and Young/Schur block
+       coordinates); a naive per-sequence build costs ~3e10 ops at c=7
+       and needs optimization.  Once available, T and T^{-1} cost ~2.4e8
+       per application and the f1-augmented POCS becomes feasible.
+     * Explicit n=4 T (n4_T.npy) completed; it is the all-orbit ground
+       truth for further transform checks.  AME(8,4) remains OPEN until the
+       n=7 implementation and run; no claim beyond the n=4 validation.
+   - LOCAL SCHUR-WEYL TRANSFORMS (2026-12-07, continued):
+     * R_0(c) construction by summing outer products conj(Q[I,:])(x)Q[J,:]
+       over ordered unit sequences; validated at c=4 against the direct
+       matrix M=sum_nu c_nu sum_{orderings}|I><J| projected by Q: rel dev
+       3e-16, cond 4.7.  Build times: c=3 165 (0.0s), c=4 495 (0.1s),
+       c=5 1287 (1.8s); extrapolated c=7 (6435) ~13 min.  Background build
+       of R_0(c), R_1(c) for c=0..7 launched (n7_local_build.py), saving
+       n7_local_R{alpha}_c{c}.npz.
+     * GLOBAL ASSEMBLY at n=4: the sector Kronecker product R_0(c0)(x)R_1(c1)
+       has the right structure but a direct contiguous comparison FAILS
+       (rel dev ~1.4) for two ordering reasons: (i) blocks with equal counts
+       are NON-CONTIGUOUS in the code's enumeration (parts[0] is outside the
+       deeper counts loops), so the sector's rows must be scattered to the
+       global offsets; (ii) the raveled block matrix uses the Kronecker
+       row/column ordering (R=((r0*s1+r1)*s2+r2)...), not the mixed-radix
+       of the local FLAT matrix indices a_alpha=r_alpha*s_alpha+c_alpha.
+       The remaining task is the explicit row/column permutation for each
+       block (a bookkeeping map, not new mathematics).  With it, the n=7
+       forward and inverse transforms are assembleable from the local
+       transforms.  AME(8,4) remains OPEN.
+   - N=7 FAST MAP IMPLEMENTED (2026-12-07, continued):
+     * n7_fast_map.py: builds the 330 count sectors, the gather G (global
+       b-multiset index -> concatenated product index) and scatter P
+       (product index -> global block position, 815 blocks of the code
+       order).  apply_Bb / apply_Bb_inv apply the sector tensor products
+       R_0(c0)(x)R_1(c1) with the local transforms and their inverses.
+       Construction 0.9 s; forward 0.8 s, inverse 0.4 s; round trip
+       2.5e-16 (after fixing the inverse gather permutation: cb=out[G]).
+     * The n=4 assembly permutation structure was validated exactly
+       (190 tests, worst 1.1e-16) using the dense-SVD local transforms
+       and the n4 direct product formula.
+     * BASIS DISCOVERY: the first n=7 uniform-orbit check against the code's
+       orbit_blocks FAILED (rel 1.4) because the dense-SVD Young bases used
+       in young_basis differ by orthogonal transformations (per partition)
+       from the code's n7_setup.pkl Qs used to build the R1/W1 rows and the
+       direct blocks.  The local transforms were rebuilt with the code's 75
+       Qs (n7_local_build_codebasis.py; R_0(c<=7), R_1(c<=7), plus inverses;
+       old dense-basis files moved to old_svd_basis/).  The reconstruction
+       then continues with the uniform-orbit check.
+     * Local inverses in the dense basis: R_0(7) cond_est 1.7e4, inversion
+       14 s; well-conditioned.  AME(8,4) remains OPEN.
+   - F1 PERMUTATION AT n=7 (2026-12-07): n7_f1_perm.npz contains perm
+     (length 170544, orbit multiset -> f1 image multiset via f1tab) and
+     phase = i^{sum_t symtab[t]} mod 4.  Checks: perm is an involution
+     (perm[perm]=identity), and phase[perm]*phase = 1 exactly
+     (lambda_{f(o)} lambda_o = 1, the consistency of the phased relation).
+     This gives the f1 involution in the orbit-coefficient basis; combined
+     with the fast orbit<->block map it yields the block-space involution
+     U = T P T^{-1} needed for the f1 projection.  The code-basis local
+     transform rebuild (n7_local_build_codebasis.py) is running to make T
+     consistent with the n7_setup Q bases used by the constraint rows.
+     AME(8,4) remains OPEN.
+   - N=7 CODE-BASIS VALIDATION AND NUMERICAL CONDITIONING (2026-12-07):
+     * After rebuilding the local transforms with n7_setup.pkl Qs, uniform
+       orbits match the direct product formula to 5e-15 (t=0,4,7,13,15),
+       and the full chain (L->b substitution + assembly) matches direct
+       orbit_blocks for (0^6,1): 5.9e-16, (0^5,1,1): 9.2e-16, and
+       (4,4,5,5,7,7,8): 1.5e-9.  The n=7 fast map is ALGEBRAICALLY
+       validated in the code basis.
+     * Vectorized substitution (n7_subst.py): pair-multiplicity block
+       algorithm; three-way consistency (S.apply = stepwise fast = slow
+       elementary maps) exact op-by-op; 0.3 s per dense application after
+       ~7 s precomputation.
+     * NUMERICAL OBSTACLE: the substitution is Sym^7(U) with singular
+       values of U in [1,6.4545]; cond(Sym^7(U))=(6.45)^7=4.67e5.  The
+       dense forward/inverse round trip fails (Sf then Si: rel err 1e3
+       sparse / 8e8 dense; full T round trip 2e8), i.e. the transforms
+       are ill-conditioned.  The block-space f1 involution U=T P T^{-1}
+       would SQUARE this conditioning and is not numerically usable in
+       double precision as formulated.  Possible mitigations (not yet
+       implemented): rescale the intermediate b basis to equilibrate U
+       (redistributes but may not remove the intrinsic condition of the
+       orbit<->code-block basis pair); use extended precision; or a
+       primal-dual/ADMM formulation that avoids T^{-1}.  The local
+       R_alpha have Frobenius condition estimates <=1.7e4.
+     * AME(8,4) remains OPEN.  The decisive f1-augmented POCS requires
+       resolving the conditioning (or avoiding the inverse).
+   - N=7 CODE-BASIS VALIDATION AND NUMERICAL CONDITIONING (2026-12-07):
+     * After rebuilding the local transforms with n7_setup.pkl Qs, uniform
+       orbits match the direct product formula to 5e-15 (t=0,4,7,13,15),
+       and the full chain (L->b substitution + assembly) matches direct
+       orbit_blocks for (0^6,1): 5.9e-16, (0^5,1,1): 9.2e-16, and
+       (4,4,5,5,7,7,8): 1.5e-9.  The n=7 fast map is ALGEBRAICALLY
+       validated in the code basis.
+     * Vectorized substitution (n7_subst.py): pair-multiplicity block
+       algorithm; three-way consistency (S.apply = stepwise fast = slow
+       elementary maps) exact op-by-op; 0.3 s per dense application after
+       ~7 s precomputation.
+     * NUMERICAL OBSTACLE: the substitution is Sym^7(U) with singular
+       values of U in [1,6.4545]; cond(Sym^7(U))=(6.45)^7=4.67e5.  The
+       dense forward/inverse round trip fails (Sf then Si: rel err 1e3
+       sparse / 8e8 dense; full T round trip 2e8), i.e. the transforms
+       are ill-conditioned.  The block-space f1 involution U=T P T^{-1}
+       would SQUARE this conditioning and is not numerically usable in
+       double precision as formulated.  Possible mitigations (not yet
+       implemented): rescale the intermediate b basis to equilibrate U
+       (redistributes but may not remove the intrinsic condition of the
+       orbit<->code-block basis pair); use extended precision; or a
+       primal-dual/ADMM formulation that avoids T^{-1}.  The local
+       R_alpha have Frobenius condition estimates <=1.7e4.
+     * AME(8,4) remains OPEN.  The decisive f1-augmented POCS requires
+       resolving the conditioning (or avoiding the inverse).
+   - NUMERICAL OBSTACLE RESOLVED: STABLE SVD+GIVENS SUBSTITUTION (2026-12-07):
+     * n7_subst_stable.py: M=U_s S Vh; substitutions apply first-leftmost
+       (order U_s, then S, then Vh); each unitary factor is applied as a
+       product of Givens rotations (symmetric powers Sym^s(G), norm-
+       preserving), with the diagonal S applied as exact monomial weights.
+     * Validation: uniform-orbit forward vs ord*PiU 9.6e-15; sparse vs the
+       (unstable) shear substitution 3.9e-14; substitution round trip 1.5e-14
+       (sparse and dense); full chain round trip 2.2e-11; uniform forward vs
+       B_b(PiU) 1.2e-14.  Forward 4.7 s, inverse 4.8 s.
+     * The earlier failure (1e3-8e8) was the unstable elementary-shear
+       realization with unchecked intermediate growth, not the intrinsic
+       condition (cond Sym^7(U)=4.7e5); the SVD/Givens route reaches
+       machine precision.  The block-space f1 involution
+       U_block = T P T^{-1} is now numerically usable.
+     * Next: f1 involution projection test and the f1-augmented POCS.
+       AME(8,4) remains OPEN until that run produces a result.
+   - F1 BLOCK-SPACE INVOLUTION AND POCS (2026-12-07):
+     * P on orbit coefficients: P(c)[f(o)]=lambda_o c[o]; P^2 error 0.0.
+     * U_block(x)=T P T^{-1} x: involution error 5.8e-14, fixed-space
+       projection error 4.1e-14, coefficient check 3.4e-11; 5.2 s per
+       application.  The f1 projection is numerically exact.
+     * n7_pocs_f1.py launched (background, 30 iterations first): starts from
+       the verified R1+W1 feasible point n7_w1_gram_solution.npy and cycles
+       affine(Gram R1+W1) -> KL -> PSD -> P_int support -> f1 projection
+       x<-(x+U_block x)/2.  Reports every 5 iters; checkpoints n7_f1_ckpt.npy.
+       Convergence would show R1+W1+f1 feasible (no no-go at this level);
+       stalling would be suggestive but not a proof of infeasibility (a
+       dual certificate would be needed).  AME(8,4) remains OPEN pending the
+       run.
+   - F1-POCS DIVERGES: OBLIQUE PROJECTION DIAGNOSIS (2026-12-07):
+     * Run n7_pocs_f1.py (30 iters, from the verified R1+W1 point): joint
+       eq 9.64e-08 -> 5.67e+04; ineq -> -8.9e3; mineig -> -5.95e+04.
+       Clearly divergent, not converging.
+     * Cause: (I+U_block)/2 with U_block=T P T^{-1} is an OBLIQUE
+       projection (orthogonal only if T is unitary).  On the W1 point:
+       ||x||=71.5, ||c=T^{-1}x||=5.92, ||U_block x||/||x||=293,
+       ||(x+y)/2||/||x||=147.  The projection amplifies by ~1e2 per
+       application and is not nonexpansive in the block metric, so cyclic
+       projections diverge.
+     * This is an ALGORITHM failure, NOT evidence of infeasibility.
+       The intersection S ∩ (affine ∩ PSD ∩ support) with S=T(fix P)
+       (dim 85822 of 170544) is likely nonempty, but settling it requires
+       a metric-correct method:
+       (i) the orthogonal projection onto S needs the normal equations
+           on the f1-fixed subspace, with Gram T^dag T (condition~cond(T)^2,
+           ill-conditioned);
+       (ii) or a primal-dual/convex feasibility optimization using T and
+           its adjoint T^dag (implementable from the stable factors),
+           with the f1 constraint enforced by c=(I+P)c/2;
+       (iii) or block congruences to equilibrate the T metric.
+     * AME(8,4) remains OPEN.  No feasibility conclusion at the f1 level.
+   - ADJOINT TRANSFORM T^dag IMPLEMENTED AND VALIDATED (2026-12-07):
+     * The adjoint of a pair substitution is NOT another substitution: it is
+       the conjugate transpose of the symmetric-power matrix M_s(G) applied
+       per split block (out=blk@conj(M_s(G))).  A unitary substitution's
+       adjoint applies D^dag first, then the pair adjoints in reverse order.
+     * StableSubst7.apply_adjoint: inner-product test <Sc,x>=<c,S^dag x>
+       3.1e-15.  FastMap7.apply_Bb_adjoint (sector adjoints conj(R_alpha)^T
+       plus the P/G gather permutations): B-adjoint test 1.9e-15.
+     * Full T^dag x = ords * S^dag( B^dag(x)/ords ): <Tc,x>=<c,T^dag x>
+       1.2e-14 (T^dag ~2.6 s).
+     * This enables metric-correct primal-dual feasibility methods that use
+       only T and T^dag (no oblique projection, no normal-equation solve):
+       e.g. Chambolle-Pock with separate duals for the affine set, the PSD
+       cone and the support subspace, and c=(I+P)c/2 enforced exactly.
+       A dual-certificate search (Farkas) also only needs T and T^dag.
+       AME(8,4) remains OPEN; f1-level feasibility still undecided.
+   - NORM/CONDITIONING OF T AND PRIMAL-DUAL FEASIBILITY (2026-12-07):
+     * Power iteration (T^dag T, random start): ||Tu|| grows 7.2e4 ->
+       3.77e6 -> 4.34e6; lower bound ||T|| >= 4.34e6 (true norm likely
+       ~1e7).  Hence cond(T) >= ~1e10.
+     * Chambolle-Pock for min iota_W(c)+iota_K(Tc) needs step sizes
+       sigma*tau < 1/||T||^2 ~ 5e-14; first-order iterations would be
+       prohibitive in number (each ~5-10 s).  The same norm controls the
+       Lipschitz constant of any gradient/dual-ascent method.
+     * Conclusion: a decisive f1-level (full ell=2) feasibility or
+       certificate computation REQUIRES PRECONDITIONING/equilibration.
+       Legitimate transformations: block congruence X_rho->D_rho X_rho D_rho
+       (PSD-preserving) and coefficient scaling c->E c (f1 becomes
+       c=(I+E^{-1}PE)c/2, still an involution projection; affine/PSD/support
+       rows transform consistently).  Choose D,E to equilibrate T'=D T E
+       (row/column equilibration via sampled rows/columns using T, T^dag).
+       Whether equilibration reduces the norm enough (intrinsic vs scaling
+       ill-conditioning) is UNKNOWN; this is the next experiment.
+     * AME(8,4) remains OPEN; f1-level feasibility still UNDECIDED.
+   - COLUMN-NORM / PRECONDITIONING EXPERIMENT (2026-12-07):
+     * Uniform-orbit column norms ||T e_{t^7}|| for t=0..15:
+       1.00, 5985.97, 46.77, 5985.97, 18.17, 362.04, 18.17,
+       25219.57, 18918.47, 768.0, 25219.57, 46.77, 362.04, 2.8284,
+       18918.47, 147.80.  Spread ~4 orders of magnitude.
+     * Multiplicative model ||T e_o|| ~ prod_s f(t_s), f=norm^(1/7), was
+       tested on mixed orbits: ratios actual/model = 2.65, 4.58, 42.5,
+       2.54, 1.47.  The product model FAILS (up to x42), so the symmetric
+       projection/arrangement structure matters, not just local factors.
+     * Implication: a simple per-site diagonal preconditioner E_o=1/prod f
+       is only crude; a data-driven column equilibration would need
+       per-orbit norms (cost ~1-5 s each, ~170k orbits: infeasible).
+       Alternative: LOCAL equilibration around the W1 point x0: block
+       congruence D_rho,i = 1/sqrt(x0_ii) (normalize PSD diagonals),
+       transforming the stored rows M->DMD (blockwise) and testing the
+       amplified involution U'=D T P T^{-1} D^{-1} on the normalized
+       point.  This is the next experiment.
+     * AME(8,4) remains OPEN; f1-level feasibility UNDECIDED.
+   - LOCAL EQUILIBRATION FAILS (2026-12-07):
+     * D_rho=1/sqrt(diag(x0)) (normalize the W1 point's PSD diagonals).
+       Unpreconditioned involution amplification ||U x||/||x|| = 3.57e2;
+       preconditioned ||D U x D||/||D x D|| = 4.55e11 (WORSE by 1e9).
+       Reason: tiny diagonal entries of x0 produce huge D entries, which
+       amplify the off-diagonal parts catastrophically.
+     * The projected-point norm likewise blows up (2.27e11 vs 1.79e2).
+       This diagonal choice is unusable; the search for a good
+       preconditioner remains open (the multiplicative column model also
+       failed at x42 on mixed orbits).
+     * STATUS: the full ell=2 (R1+W1+f1) feasibility is UNDECIDED.  The
+       transform is algebraically validated but numerically ill-scaled
+       (||T||>=4.3e6); the oblique POCS diverges and simple equilibration
+       fails.  AME(8,4) remains OPEN.  No claim of solution or of
+       impossibility; the decisive computation requires a better
+       preconditioned/dual formulation than those implemented here.
+   - CONDITIONING DIAGNOSTICS AND NEXT ALGORITHM (2026-12-07):
+     * Forward adjoints validated: B^dag 1.9e-15, S^dag 3.1e-15,
+       T^dag 1.2e-14.  These suffice for a primal-dual feasibility
+       method; T^{-1} is also validated (full roundtrip 2.2e-11).
+     * The adjoint of T^{-1} (needed only for the sigma_min power
+       iteration) has an unresolved composition-convention issue: sector
+       adjoints and permutation adjoints are individually exact, but the
+       global composition fails the inner-product test.  Not pursued
+       further; the forward T^dag is what CP needs.
+     * Diagnostic: applying T^{-1} to random vectors CONTRACTS them
+       (||T^{-1}u|| ~ 7e-3 to 1e-2), so typical singular directions are
+       well-behaved; the bound sigma*tau<1/||T||^2 based on the operator
+       norm (||T||>=4.3e6) is likely overly conservative for the ACTIVE
+       POCS directions.  This motivates running Chambolle-Pock with an
+       empirically tuned step size and monitoring, rather than ruling it
+       out from the norm bound.
+     * NEXT: CP with proj_K via Dykstra (affine Gram + PSD + support),
+       proj_W=(I+P)/2, T and T^dag, empirical step adaptation.  Decision
+       criterion: convergence -> f1-level feasible; stalling -> suggestive
+       only; a certificate requires the dual variables.
+     * AME(8,4) remains OPEN; f1-level feasibility UNDECIDED.
+   - NON-NORMALITY OF THE SUBSTITUTION (2026-12-07):
+     * U=V^{-1} is diagonalizable: eigenvalues moduli in [1.7385,3.5157]
+       (max/min 2.022; 2.022^7=138.3), eigenvector matrix cond 5.68,
+       residual ||UV-V diag||=2.5e-15.
+     * Singular values of U have spread 6.455 (6.455^7=4.67e5).
+       The substitution Sym^7(U) is therefore STRONGLY NON-NORMAL: its
+       eigenvalue spread is only ~138 while its singular-value spread is
+       ~4.7e5.  The enormous amplification/conditioning comes from the
+       eigenbasis changes (non-normality), NOT from the eigenvalue
+       magnitudes.
+     * Concrete preconditioning avenue: factor
+         T = (B D_b^{-1} E) Lambda (E^{-1} D_L),   E=Sym^7(W),
+       Lambda = diag(products of eigenvalues), spread only 138.
+       Equilibrate/scale the eigenbasis factors (E, E^{-1}) and the local
+       transforms; if the factored pieces are well-conditioned, the
+       normalized primal-dual or oblique iterations may become stable.
+       This is the next experiment; the deciding run is still not done.
+     * AME(8,4) remains OPEN; f1-level feasibility UNDECIDED.
+   - BALANCED EIGENCOORDINATES BREAKTHROUGH; CP LAUNCHED (2026-12-07):
+     * Eigenfactorization S=W Lambda W^{-1} validated (2.1e-14); cond(W)=5.68;
+       Lambda eigenvalue spread 2.022^7=138.  Norm flow on the W1 point:
+       c0 5.9 -> D_L 568 -> E^-1 1.08e4 -> Lambda 4.76e6 -> E 4.86e4
+       -> D_b^-1 56.5 -> B 71.5: the huge Lambda is cancelled by E
+       (non-normality).
+     * Balanced coordinates c~=Lambda^{-1/2}E^{-1}c: transformed map
+       T~=B D_b^{-1}E Lambda^{1/2}.  Power iteration: ||T~ u|| = 0.50 ->
+       48.3 -> 53.0, i.e. ||T~|| ~ 53 (vs ||T||>=4.3e6).  T~^dag validated
+       to 7.9e-16.  The f1 involution P~=Lambda^{-1/2}E^{-1}PE Lambda^{1/2}
+       has amplification 0.79 on the W1 point (vs 293 in block
+       coordinates).  CP step sizes sigma=tau~0.9/L~1.5e-2 are workable.
+     * n7_cp_balanced.py launched (background, 100 iterations): CP with
+       proj_K by Dykstra (affine Gram R1+W1, PSD, P_int support) and
+       proj_W~=(I+P~)/2; monitors rank=||x-T~c~||, eq residual, mineig,
+       support, f1 residual; checkpoints n7_cp_balanced_ckpt.npz.
+       Decision: convergence -> f1-level feasible (no no-go); stalling ->
+       suggestive only; dual certificate needed for a proof.
+     * AME(8,4) remains OPEN pending the run's outcome.
+   - CP RUN STOPPED BY SYSTEM MEMORY REAPER (2026-12-07):
+     * n7_cp_balanced.py (100 iterations) was killed by the harness
+       memory-pressure reaper while the session was idle (NOT an algorithm
+       failure).  Log shows only the startup: L=6.00e+01,
+       sigma=tau=1.500e-02 at t=35 s; no iteration reports, no checkpoint
+       (first checkpoint would be at it 25).  No substantive CP result.
+     * Per the system instruction, the run is NOT restarted
+       autonomously; restart only when the user asks, with: cd to this
+       directory, PYTHONIOENCODING=utf-8 python n7_cp_balanced.py 100.
+       All prerequisites are ready (T~ norm 53, T~^dag 8e-16, ptilde
+       amplification 0.79, Dykstra projections).
+     * AME(8,4) remains OPEN; f1-level feasibility UNDECIDED.
+   - N=4 ORBIT-LEVEL F1 VALIDATION ON THE PHYSICAL STATE (2026-12-07):
+     * n4_ame44_gamma_avg.npy (the group-averaged AME(4,4) Gamma orbit
+       coefficient vector; 1453 nonzeros, ||c||=1.001) satisfies
+       c[perm]=phase*c EXACTLY: relative residual 0.00e+00 with
+       phase=i^{sym}; the conjugate phase leaves 1.25e-3.
+     * The RAW (non-averaged) orbit vector n4_ame44_gamma.npy (41
+       nonzeros) does NOT satisfy it (rel 5.6e-1), as expected for an
+       unsymmetrized object.
+     * This is a direct, exact confirmation of the orbit-level f1
+       constraint on a genuine physical AME(4,4) state, independent of
+       the raw-pair checks.
+     * n4_T cond = 4.03e+3 (moderate); the dense solve is feasible.
+       The older witness-block file normalizations differ from the T4
+       orbit-basis expansion (cs/osize vs cfile residual 4.2e-2); a
+       bookkeeping convention difference that does not affect the f1
+       validation.
+     * AME(8,4) remains OPEN; the n=7 f1-level CP run is still blocked
+       by the system memory instruction (no restart without request).
+   - N=4 F1-AUGMENTED POCS VALIDATION (2026-12-07, low memory):
+     * Correct witness found: x_avg=c_avg@T4 (c_avg = the f1-exact
+       averaged orbit vector) is Hermitian (5.3e-16), PSD (mineig
+       -3.45e-16) and normalized c[0]=1.  The older
+       n4_ame44_state_blocks.npy is NOT the PSD witness (mineig -20.9).
+     * POCS with f1 projection (I+P)/2, normalization c[0]=1, and PSD
+       projection (via c@T4 and the dense solve) from a 10 percent
+       Hermitian perturbation of the witness (||x||~2.06):
+       it0 f1 8.4e-3 c0dev 4.2e-3; it10 5.3e-4/1.2e-3; it20
+       2.3e-4/4.2e-4; it39 1.47e-4/1.1e-4; mineig ~ -1e-16 throughout;
+       ||x|| stable 2.046.  Monotone convergence toward the known
+       feasible set.
+     * This validates the f1-augmented alternating-projection machinery
+       (f1 permutation, normalization, PSD via T/solve) in the
+       well-conditioned regime (cond T4=4e3; oblique amplification 1-3).
+       The n=7 difficulty is conditioning, addressed by the balanced
+       eigencoordinates (||T~||~53).
+     * n=7 CP remains stopped by the system memory instruction (no
+       restart without request).  AME(8,4) remains OPEN; f1-level
+       feasibility still UNDECIDED.
+   - TEAMMATE LITERATURE STATUS (nonstab-pueb, 2026-12-07; data):
+     * No AME(8,4) construction, no exclusion, no 2026 existence/
+       nonexistence claim verified.  Problem remains OPEN.
+     * VERIFIED (arXiv abstracts fetched by the teammate):
+       - Wojcik, Makuta, Bruzda, Augusiak, arXiv:2603.18193: AME(4n,d)
+         with even d cannot be canonical Z_d graph states; for d=2 mod 4
+         excludes all pure stabilizer AME states.  For d=4 it excludes the
+         canonical graph-state class only (consistent with the known
+         stabilizer no-go), NOT all states.
+       - Shi, Zhang, Zhao, Li, arXiv:2608.01011: AME(7,d) exists iff
+         d >= 3 (seven parties only); asserts nothing about AME(8,4).
+     * The teammate's measured n=7 forward-map cost (~1.6e12 ops per
+       application) is superseded by this project's fast factorized
+       transform (~2.4e8).
+     * Project status unchanged: f1-level (full ell=2) feasibility
+       UNDECIDED; n=7 balanced CP awaiting explicit restart authorization
+       (system memory instruction).  AME(8,4) OPEN.
+   - TEAMMATE CONSTRUCTION STATUS (tensor-code, 2026-12-07; data):
+     * [V-today] No construction with exact zero loss; no AME(8,4).
+       Best 35-cut loss 3.000000/256 (34/35 cuts <1e-9, one rank-64
+       uniform defect; enphased T=7 state and the dense near-solution).
+       Enphased/generic AME(4,4) network scans CLOSED; no family beat
+       3/256.  Rank-128 state 5/256; GF4 graph state 15/256; generic
+       gen0 15.510832/256; O16 18.736960/256.
+     * [V-today] Rigorous rank/loss bound: L = sum_C ||rho_C-I/256||_F^2;
+       a rank-r cut has dev >= 1/r - 1/256; rank <= 64 => L >= 3/256;
+       any L < 3/256 requires EVERY 4-cut rank >= 65.  This explains the
+       observed plateau but does not exclude AME(8,4).
+     * No new exclusion of AME(8,4).  Union-stabilizer, anyon D=4,
+       Z4-Weyl CSP and Bush-bound exclusions all have narrower scope.
+       [V-lit] BMS no stabilizer [[8,0,5]]_4; arXiv:2608.01011 AME(7,d)
+       iff d>=3; survey arXiv:2508.04777 lists (8,4) open.
+     * Relevance to this project: none of these supplies a construction
+       or exclusion; the decisive f1-level (full ell=2) feasibility at
+       n=7 remains UNDECIDED, pending the balanced-coordinate CP restart
+       (system memory instruction).  AME(8,4) OPEN.
+   - INVERSE-FREE FARKAS DUAL FORMULATION (2026-12-07):
+     * Primal: x=Tc, c in fix(P), A x=b, x in PSD (blockwise), x in
+       support S0.  Lagrangian with duals y (affine), z (f1), M>=0
+       (PSD) gives stationarity
+         T^dag M = T^dag A^dag y + (I - P^dag) z,
+       objective b.y.  Crucially, only T and T^dag appear -- NO T^{-1}.
+     * Thus a dual/Farkas certificate search avoids the ill-conditioned
+       inverse; it is a conic feasibility in (y,z,M) with the linear
+       stationarity T^dag(M - A^dag y) = (I - P^dag)z.  z lives in the
+       -1 eigenspace of P^dag (dim 84722).  This is a concrete,
+       inverse-free route for a future run (still requires the decisive
+       computation and is not executed here).
+     * AME(8,4) remains OPEN; f1-level feasibility UNDECIDED; n=7 CP
+       awaits explicit restart authorization (system memory instruction).
+   - AUTHORIZED CP RUNS: NO CONVERGENCE (2026-12-07):
+     * Run 1 (original init/monitoring, 100 iters): f1 exact 1.7e-14;
+       the monitored dual x stayed in K, but the PRIMAL point T~c failed
+       (affine max residual 46.3, mineig -2.67, support 0.112).
+       Monitoring error: the original log checked the dual variable.
+     * Run 2 (consistent init x=T~c, primal monitoring, 100 iters):
+       f1 exact 1.7e-14 throughout; dual x bounded ~71.8, PSD/support
+       held; but PRIMAL T~c: affine residual FLAT at 4.63e1, mineig
+       improving only -4.4 -> -3.1, support 0.075 -> 0.107; |c| grows
+       linearly 208 -> 557.  NO convergence in 100 iterations.
+     * Interpretation: the CP as implemented (Dykstra proj_K with 3
+       sweeps, last-iterate recovery) does not drive T~c into K.  This
+       is an ALGORITHM failure, not evidence of feasibility or
+       infeasibility.  Possible causes: approximate Dykstra projection
+       breaking CP theory; ergodic vs last-iterate primal recovery;
+       step/preconditioning; or genuine infeasibility (not supported by
+       the bounded dual, which would be expected to grow).
+     * Next needed: fix the CP/Dykstra (exact projection or more sweeps,
+       ergodic averaging, gap monitoring) or a direct SDP solver; the
+       f1-level (full ell=2) feasibility remains UNDECIDED; AME(8,4)
+       remains OPEN.  No construction and no impossibility proof.
+   - SPLIT-DUAL CP FAILS; RESIDUAL CONDITIONING DIAGNOSIS (2026-12-07):
+     * n7_cp_split.py (exact projections for affine/PSD/support, separate
+       duals, step 5.0e-3, 200 iters): f1 exact 1.8e-14; but PRIMAL
+       T~c affine residual FLAT at 4.60e1, mineig oscillating -1..-6.7,
+       support 0.15-0.22; |c| grows 204 -> 426 while |T~c| stays ~7-9.
+       Consensus residuals (y_i vs T~c) ~1-10, not converging.
+     * DIAGNOSIS: T~ is still ill-conditioned.  T~^{-1} verified
+       (T~inv(T~c)=c to 4.5e-12); ||T~^{-1} x|| ~ 9.6e2-1.0e3 on random
+       unit vectors => sigma_min(T~) <= 1e-3, cond(T~) >= ~6e4.  The
+       CP iterates drift into near-kernel directions: the saved c has
+       ||T~c||/||c|| = 1.7e-2.  CP convergence is therefore very slow /
+       stalled; the primal image never reaches the affine scale (~70).
+     * The balanced eigencoordinates fixed the LARGE norm (4.3e6 -> 57.5)
+       but not the smallest singular value; the residual conditioning
+       (~6e4+) remains the barrier for first-order primal-dual methods.
+     * Possible next routes (not executed): (i) solve the LINEAR system
+       A T~ c~=b, c~=P~c~ by CG in the 794-dim row space (needs only T~,
+       T~^dag; ~10 s per CG iteration), then check PSD/support of the
+       solution; (ii) stronger preconditioning of the coefficient metric
+       (whitening by T~^dag T~, ill-conditioned); (iii) direct SDP
+       solver.  AME(8,4) remains OPEN; f1-level feasibility UNDECIDED.
+   - ROW-SPACE LINEAR CG DIVERGES; STOPPED BY REAPER (2026-12-07):
+     * n7_lin_cg.py (794-dim normal equations G y=b,
+       G=A T P_f1 T^dag A^dag, eps=1e-14): |r|/|b| sequence
+       cg5 2.08e1, cg10 2.08e1, cg15 2.52e1, cg20 6.19e1,
+       cg25 4.04e1, cg30 5.84e1, cg35 2.35e1, cg40 2.26e1.  The
+       residual NEVER decreases (initial |b|=4.59e1); CG oscillates
+       and diverges due to the ill-conditioned G (roundoff dominates
+       in near-singular directions).
+     * The process was then stopped by the system memory-pressure
+       reaper (not an algorithmic failure); no checkpoint/result was
+       written.  Per the instruction, it is not restarted without an
+       explicit user request.
+     * CONCLUSION OF THE NUMERICAL CAMPAIGN: all implemented routes
+       (oblique POCS; CP with Dykstra; split-dual CP with exact
+       projections; row-space linear CG) fail on the intrinsic
+       conditioning of the orbit<->block transform.  This is NOT
+       evidence for feasibility or infeasibility of the f1 level.
+       Deciding it requires a substantially better preconditioner, a
+       direct SDP solver with ample memory/time, or new mathematics.
+     * AME(8,4) remains OPEN; full ell=2 (R1+W1+f1) feasibility
+       UNDECIDED.  No construction, no impossibility proof.
+   - PAPER UPDATE v58 (2026-12-07):
+     * D:\lefttosolve\paper\ame84_note.tex updated and rebuilt as
+       ame84_note_v58.pdf (23 pages; MiKTeX 25.12, two passes, exit 0;
+       occasional pre-existing overfull hbox and duplicate eq:rankbound
+       label remain, no new warnings from the edit).
+     * Revised the claim that the forward block map costs 1e11-1e12 ops
+       and puts iterative solves out of reach: the note now states the
+       fast factorized transform (~2.4e8 complex mults per application,
+       adjoint 1e-14, inverse roundtrip 2e-11).
+     * Replaced the statement that the block-space involution is not a
+       block permutation and the ell=2 level is unaddressed: the note now
+       reports U_blk=T P T^{-1}, its implementation, the n=4 exact
+       orbit-level validation, the numerical campaign (oblique POCS,
+       Dykstra CP, split-dual CP, row-space CG), the balanced-coordinate
+       conditioning diagnosis (||T||=57.5, cond >= 6e4) and the
+       inverse-free Farkas dual stationarity.
+     * Also added the previously unrecorded W2-cheap result (n7_w2_run_log
+       of 2026-12-07 10:52): imposing the 432 cheap non-commuting
+       difference-weight-2 zeros gives a 1,640-row joint system whose
+       cyclic projection reached normalized residual 4.75e-6 with block
+       eigenvalues >= -1.4e-15 and support 3e-18 before the run stopped;
+       the paper now states this honestly and leaves 1,479 + 6,825
+       weight-2/3 orbits and Eq. (65) unimplemented.
+     * README.md updated: current version v58, new scripts and status.
+     * AME(8,4) remains OPEN; phase-augmented (full ell=2) feasibility
+       UNDECIDED.  No construction, no impossibility proof.
+   - LITERATURE RECHECK AND PRODUCT-FORM NEGATIVE (2026-12-07, post-v58):
+     * New paper found: Bevins & Bidav, arXiv:2608.05781, treats five
+       open cases (12,5),(18,11),(18,13),(17,11),(17,13) -- NOT (8,4).
+       No new AME(8,4) construction or exclusion.  The QIQC-OP page
+       (literature check through 2026-09-15), the shoal problem page
+       (2026-11-14) and the 2026 review all list (8,4) open.  AME(8,4)
+       remains OPEN.
+     * Re-confirmed the earlier negative finding (STATE_OF_ATTACK:
+       "U_s does NOT preserve the local Wedderburn blocks, relative
+       leakage 1.3-4.3; f1 has no simple block-permutation
+       implementation") with the exact basis relation and rank groups.
+       n4_wedderburn_basis.npz: b[mu] = sum_t V[mu,t] L[t] (residual
+       3e-15); by operator rank the groups are [0-8] M3 units (rank 1),
+       [9-12] M2 units (rank 2), [13-15] scalar idempotents (rank 3);
+       cond(V)=6.45.  The transported local involution V M V^-1 (and all
+       transpose/orientation variants) has off-component norm 1.9-2.6
+       versus on-component norms 1.0-3.2 (relative 1.3-4.3): it MIXES
+       the three Wedderburn components.  Consistent with theory: the
+       involution commutes with the Sp conjugation action, but the
+       Wedderburn components are not its isotypic components (they share
+       the trivial isotypic part), so no site-by-site product formula
+       exists and the full T remains necessary.  The conditioning barrier
+       is intrinsic to the f1 representation, not an implementation bug.
+     * Paper updated with this negative structural fact; rebuilt as
+       ame84_note_v59.pdf (canonical ame84_note.pdf refreshed).
+     * AME(8,4) remains OPEN; full ell=2 feasibility UNDECIDED.  No
+       construction, no impossibility proof.
+   - CODING-THEORY LITERATURE RECHECK (2026-12-07):
+     * The equivalence is to a ((7,K=4,d=4))_4 code (K=4 states, i.e.
+       k=log_4 K=1), which saturates the quantum Singleton bound
+       K <= 4^{7-2(4-1)} = 4; the parameters are allowed.  (An automated
+       web summary that applied k <= n-2d+2 with k=4 misreads the
+       ((n,K,d))_q notation; K is the code-space dimension, not q^k.)
+     * No theorem bounding the length of NONADDITIVE quantum MDS codes
+       was found.  The q^2+1/q^2+2 length bounds and the quantum MDS
+       conjecture concern additive/stabilizer codes (Grassl-Roetteler,
+       arXiv:1502.05267; Huber-Grassl, Quantum 4, 284 (2020)).
+       Nonadditive QMDS constructions are documented mainly at small
+       distance (d=2,3), not in the MDS regime relevant here.
+     * Hence coding theory supplies no new nonexistence proof for
+       ((7,4,4))_4 and no construction; AME(8,4) remains OPEN.
+   - AUTOMATED CAMPAIGN PAUSED BY USER DECISION (2026-12-08):
+     * The user was asked whether to authorize a decisive heavy run
+       (dense Gram+SVD or memory-lean GMRES) under the memory-safety
+       directive.  The user chose "stop the automatic loop": accept that
+       AME(8,4) remains OPEN and pause the /goal auto-continuation,
+       awaiting new mathematics or external results.
+     * No heavy run was started or authorized.  Status stands as of paper
+       v59: AME(8,4) OPEN; f1-level (full ell=2) feasibility UNDECIDED;
+       no construction, no impossibility proof.
+     * Resume only on an explicit new user request; the turnkey options
+       remain RESTART_CP.md and the dense-G / lean-GMRES plans.

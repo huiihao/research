@@ -1,0 +1,2 @@
+seed failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+pair (0,1): A total 3.00000/256 max 3.0000 | B fail 0.00000/256, B total 26.3000/256, B good<1e-10 1/35

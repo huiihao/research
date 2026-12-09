@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 107, in <module>
+    scan(T,N,mode,seed)
+    ~~~~^^^^^^^^^^^^^^^
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 89, in scan
+    S=contract(tens,bonds,phys,log)
+  File "D:\lefttosolve\agents\tensor_code\ame44_family\net_scan.py", line 34, in contract
+    S=torch.einsum(eq,*tt)
+  File "C:\Users\ysnly\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\functional.py", line 373, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 68719476736 bytes.

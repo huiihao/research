@@ -1,0 +1,15 @@
+=== sparse 0 1e-3 1e-5 60 0.005 ===
+[sparse s0 e0.001 l1e-05] it 40 L2 0.011730791 (3.0031/256) maxd 3.0000/256 minEv 2.50e-12 ranks [256] lam 9.25e-08 [55s]
+[sparse s0 e0.001 l1e-05] it 50 L2 0.011722638 (3.0010/256) maxd 3.0000/256 minEv 6.39e-14 ranks [255, 256] lam 2.87e-08 [67s]
+[sparse s0 e0.001 l1e-05] it 59 L2 0.011720911 (3.0006/256) maxd 3.0000/256 minEv 1.27e-12 ranks [256] lam 1.00e-08 [79s]
+[sparse s0] DONE best L2 0.011718750 (3.000000/256) maxd 1.171875e-02 minEv -1.226e-17 ranks [64, 256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_sparse_s0_e0.001_l1e-05.npy
+=== near 0 1e-3 1e-5 60 0.005 ===
+[near s0 e0.001 l1e-05] it 40 L2 0.011897726 (3.0458/256) maxd 2.9961/256 minEv 2.06e-11 ranks [256] lam 9.25e-08 [28s]
+[near s0 e0.001 l1e-05] it 50 L2 0.011781729 (3.0161/256) maxd 2.9986/256 minEv 3.71e-11 ranks [256] lam 2.87e-08 [33s]
+[near s0 e0.001 l1e-05] it 59 L2 0.011743911 (3.0064/256) maxd 2.9994/256 minEv 5.48e-12 ranks [256] lam 1.00e-08 [39s]
+[near s0] DONE best L2 0.011743911 (3.006441/256) maxd 1.171658e-02 minEv 5.484e-12 ranks [256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_near_s0_e0.001_l1e-05.npy
+=== sparse 0 1e-2 1e-4 60 0.005 ===
+[sparse s0 e0.01 l0.0001] it 40 L2 0.011732057 (3.0034/256) maxd 2.9998/256 minEv 5.09e-12 ranks [256] lam 9.25e-07 [35s]
+[sparse s0 e0.01 l0.0001] it 50 L2 0.011724602 (3.0015/256) maxd 2.9999/256 minEv 2.70e-12 ranks [256] lam 2.87e-07 [40s]
+[sparse s0 e0.01 l0.0001] it 59 L2 0.011721523 (3.0007/256) maxd 3.0000/256 minEv 2.66e-14 ranks [253, 256] lam 1.00e-07 [44s]
+[sparse s0] DONE best L2 0.011718750 (3.000000/256) maxd 1.171875e-02 minEv -1.243e-17 ranks [64, 256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_sparse_s0_e0.01_l0.0001.npy

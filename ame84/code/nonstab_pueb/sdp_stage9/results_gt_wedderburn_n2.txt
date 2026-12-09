@@ -1,0 +1,53 @@
+GROUND-TRUTH n=2 WEDDERBURN DECOMPOSITION (2026-12-04)
+=====================================================
+
+Inputs/scripts:
+  stage9_n2_wedderburn_gt.py   structure constants + center (gt_Cst.npy, gt_Zb.npy)
+  debug_center_idem.py         accurate minimal central idempotents (gt_center_idem.npy)
+  stage9_n2_blocks_gt.py       component basis, left ideal, ground-truth blocks
+                               (gt_n2_block_q16.npz)
+
+1. STRUCTURE CONSTANTS. 136 orbitals (sorted local-type multisets). Cst[i,j,k]
+   with E_i E_j = sum_k Cst[i,j,k] E_k; reconstruction error 0.0 (sample). The
+   coefficient extraction needs division by the orbit size (a plain bincount
+   gives v_k*|orbit_k|).
+
+2. CENTER AND IDEMPOTENTS. Center dimension 17. The minimal central idempotents
+   are the common eigenvectors v of the center multiplication, scaled as e=v/chi
+   with v*v = chi*v (NOT v/sqrt(chi)). Results:
+     e_q e_r = delta_qr e_q      (max error 3.3e-15)
+     sum_q e_q = identity        (7.9e-15)
+   Saved as E-coefficients (17 x 136) in gt_center_idem.npy.
+
+3. COMPONENTS (algebra dim m^2, trace m*d) and assembly labels:
+     (1,4)            S2M2_11
+     (1,18) x3        sij
+     (1,9)  x3        sii
+     (4,24) x3        M2s_i
+     (9,18) x3        M3s_i
+     (9,3)            S2M3_11
+     (9,12)           S2M2_2
+     (36,24)          M3M2
+     (36,6)           S2M3_2   (the failing block)
+   In component order: (1,4),(1,18),(1,18),(1,18),(1,9),(1,9),(1,9),(4,24),
+   (9,18),(9,18),(9,18),(4,24),(4,24),(9,3),(9,12),(36,24),(36,6).
+
+4. GROUND-TRUTH BLOCKS FOR S2M3_2 (component q16, m=6). Left-ideal method:
+   basis Bc of the component (36x136, rows orthonormal), component multiplication
+   mst[a,b,c], generic element, clustered eigenvalues -> minimal idempotent f,
+   left ideal W=span{Bc_a f} (6x136, orthonormal), and
+     B(E_j)[a,b] = sum_k conj(W[a,k]) p_j[b,k],
+     p_j[b,k] = sum_l W[b,l] Cst[j,l,k].
+   Results: left ideal dim 6; multiplicativity over all 136^2 pairs max error
+   5.0e-12; the 6 block eigenvalues are contained in the actual 256x256 spectrum
+   of E_j for all 136 orbitals. Saved in gt_n2_block_q16.npz (W, B_all).
+
+5. PITFALLS (encountered and fixed):
+   - Hermitian matrix elements need conj(W) p^T.
+   - Left-ideal product uses mst[a,b,c] (Bc_a Bc_b), not the transpose.
+   - The regular representation repeats each eigenvalue m times; cluster before
+     building the spectral projector.
+   - The component identity is e_q, not the global identity, when normalizing f.
+
+6. STATUS: the S2M3_2 ground truth is ready for diffing against the assembly;
+   other components can be extracted with the same script by changing q.

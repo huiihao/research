@@ -1,0 +1,18 @@
+=== sparse 0 1e-3 1e-4 60 0.005 ===
+[sparse s0 e0.001 l0.0001] it 30 L2 0.011815246 (3.0247/256) maxd 3.0001/256 minEv 7.46e-12 ranks [256] lam 2.98e-06 [61s]
+[sparse s0 e0.001 l0.0001] it 40 L2 0.011740119 (3.0055/256) maxd 3.0000/256 minEv 1.22e-15 ranks [254, 256] lam 9.25e-07 [75s]
+[sparse s0 e0.001 l0.0001] it 50 L2 0.011736781 (3.0046/256) maxd 3.0000/256 minEv 9.08e-14 ranks [252, 256] lam 2.87e-07 [88s]
+[sparse s0 e0.001 l0.0001] it 59 L2 0.011726557 (3.0020/256) maxd 3.0000/256 minEv 6.22e-15 ranks [250, 256] lam 1.00e-07 [100s]
+[sparse s0] DONE best L2 0.011718750 (3.000000/256) maxd 1.171875e-02 minEv -1.533e-17 ranks [64, 256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_sparse_s0_e0.001_l0.0001.npy
+=== near 0 1e-3 1e-4 60 0.005 ===
+[near s0 e0.001 l0.0001] it 30 L2 0.012358759 (3.1638/256) maxd 2.9854/256 minEv 1.04e-10 ranks [256] lam 2.98e-06 [48s]
+[near s0 e0.001 l0.0001] it 40 L2 0.011941673 (3.0571/256) maxd 2.9955/256 minEv 1.35e-11 ranks [256] lam 9.25e-07 [61s]
+[near s0 e0.001 l0.0001] it 50 L2 0.011803911 (3.0218/256) maxd 2.9981/256 minEv 5.66e-11 ranks [256] lam 2.87e-07 [75s]
+[near s0 e0.001 l0.0001] it 59 L2 0.011752253 (3.0086/256) maxd 2.9992/256 minEv 1.82e-12 ranks [256] lam 1.00e-07 [85s]
+[near s0] DONE best L2 0.011752253 (3.008577/256) maxd 1.171573e-02 minEv 1.822e-12 ranks [256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_near_s0_e0.001_l0.0001.npy
+=== gf4 0 1e-3 1e-4 60 0.005 ===
+[gf4 s0 e0.001 l0.0001] it 30 L2 0.059718021 (15.2878/256) maxd 15.0008/256 minEv 1.53e-14 ranks [248, 256] lam 2.98e-06 [38s]
+[gf4 s0 e0.001 l0.0001] it 40 L2 0.058958052 (15.0933/256) maxd 15.0002/256 minEv 1.27e-14 ranks [248, 256] lam 9.25e-07 [57s]
+[gf4 s0 e0.001 l0.0001] it 50 L2 0.058663575 (15.0179/256) maxd 15.0001/256 minEv 1.10e-18 ranks [248, 256] lam 2.87e-07 [71s]
+[gf4 s0 e0.001 l0.0001] it 59 L2 0.058664686 (15.0182/256) maxd 15.0000/256 minEv 1.13e-15 ranks [246, 256] lam 1.00e-07 [82s]
+[gf4 s0] DONE best L2 0.058593750 (15.000000/256) maxd 5.859375e-02 minEv -1.087e-16 ranks [16, 256] saved D:/lefttosolve/agents/nonstab_pueb/rank_region/barrier_gf4_s0_e0.001_l0.0001.npy

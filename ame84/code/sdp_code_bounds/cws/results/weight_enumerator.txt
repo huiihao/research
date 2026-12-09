@@ -1,0 +1,27 @@
+Forced self-dual weight enumerator of any pure ((7,1,4))_4 = [[7,0,4]]_4 state
+(K=1, n=7, D=4, Q=D^2=16, distance 4; A_j=0 for 1<=j<=3):
+
+A = [1, 0, 0, 0, 105, 1008, 4830, 10440],  sum = 16384 = 4^7.
+
+Derivation: A_j = D^{-n} sum_i K_j(i;n,Q) A_i (self-dual quantum MacWilliams
+for K=1), with A_0=1 and A_1=A_2=A_3=0.  The +1 eigenspace of the transform
+T_{ji}=D^{-n}K_j(i;7,16) is 4-dimensional; imposing A_0=1, A_1=A_2=A_3=0
+gives the unique solution above (verified exactly/numerically; T A = A).
+
+This is the weight distribution of ANY such state, stabilizer or not; the known
+non-stabilizer 3-uniform 7-ququart state (Huang et al., Laser Phys. 31, 015201,
+2021) must have it.
+
+Correct qudit shadow inequalities (Huber-Grassl Eq. shadow_inequality /
+Eq. Shadow_coeff_in_Krawtchouk, using the coarse-grained A'_j = sum_{|S|=j}
+tr[tr_{S^c}(Pi)^2], not the Pauli enumerator):
+A'_j = C(7,j) * 4^{-min(j,7-j)}
+     = [1, 7/4, 21/16, 35/64, 35/64, 21/16, 7/4, 1].
+S_j = sum_l K_{7-j}(l,7) A'_l
+    = [0, 105/32, 0, 1365/32, 0, 2331/32, 0, 295/32] >= 0.
+So the forced weight enumerator satisfies the general-code shadow inequalities;
+there is no LP/shadow no-go.
+
+Naive quaternary-Krawtchouk shadow transform of A (the qubit formula applied
+without change to qudits) gives negative/non-integer values; that formula is NOT
+the correct qudit shadow and must not be used as a no-go.

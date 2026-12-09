@@ -1,0 +1,24 @@
+﻿W1 rows 794
+W2 orbits (432, 170544)
+orbit 0 rows so far 796 t=1
+orbit 50 rows so far 896 t=2
+orbit 100 rows so far 996 t=3
+orbit 150 rows so far 1096 t=4
+orbit 200 rows so far 1193 t=5
+orbit 250 rows so far 1287 t=5
+orbit 300 rows so far 1387 t=6
+orbit 350 rows so far 1487 t=7
+orbit 400 rows so far 1578 t=8
+total rows M=1640; computing Gram
+Gram block 0 t=17
+Gram block 160 t=39
+Gram block 320 t=56
+Gram block 480 t=75
+Gram block 640 t=92
+Gram block 800 t=108
+Gram block 960 t=125
+Gram block 1120 t=141
+Gram block 1280 t=157
+Gram block 1440 t=173
+Gram block 1600 t=189
+Gram cond 1.41e+19; done t=198

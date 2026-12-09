@@ -1,0 +1,24 @@
+failing cut (0, 5, 6, 7) loss 2.9999999999999996 /256
+form check: direct=1.003604945922 form=0.003090870237 diff=1.00e+00
+form check: direct=1.004338956806 form=0.003501716549 diff=1.00e+00
+form check: direct=1.004371016756 form=0.004795256642 diff=1.00e+00
+pair (0,1): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=5s
+pair (0,2): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=9s
+pair (0,3): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=15s
+pair (0,4): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=25 worst=(0, 5, 6, 7):3.0000/256 t=20s
+pair (5,1): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=25s
+pair (5,2): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=30s
+pair (5,3): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=26 worst=(0, 5, 6, 7):3.0000/256 t=34s
+pair (5,4): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=39s
+pair (6,1): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=44s
+pair (6,2): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=49s
+pair (6,3): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=53s
+pair (6,4): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=58s
+pair (7,1): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=62s
+pair (7,2): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=28 worst=(0, 5, 6, 7):3.0000/256 t=66s
+pair (7,3): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=70s
+pair (7,4): sep=20 form-loss=1.1719e-02 total=3.00000/256 good=34 worst=(0, 5, 6, 7):3.0000/256 t=75s
+
+BEST pair: 0 2 total 2.9999999999999996 /256
+phases [np.float64(0.0), np.float64(0.0), np.float64(0.0)] form-loss 0.01171875 norm 1.0
+cuts: [((0, 5, 6, 7), 3.0), ((0, 4, 6, 7), 0.0), ((0, 4, 5, 7), 0.0), ((0, 4, 5, 6), 0.0), ((0, 3, 6, 7), 0.0), ((0, 3, 5, 7), 0.0), ((0, 3, 5, 6), 0.0), ((0, 3, 4, 7), 0.0)]

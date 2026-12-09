@@ -1,0 +1,7 @@
+PLAN: Prove OMA.S_oeis_a177049.main. Let P n = (3n+1)(3n+2) = 9n^2+9n+2. P n is even, and 4 | P n exactly when n % 4 = 1 or 2, so Rat.num gives the closed form a n = P n / 4 for n % 4 in {1,2}, else P n / 2. This is a quadratic quasi-polynomial of period 4, and the claimed recurrence/GF are its standard consequences.
+
+lemma a_closed (n : ℕ) : a n = if n % 4 = 1 ∨ n % 4 = 2 then P n / 4 else P n / 2
+lemma recurrence (n : ℕ) (hn : 9 ≤ n) : a n = 3*a(n-1) - 6*a(n-2) + 10*a(n-3) - 12*a(n-4) + 12*a(n-5) - 10*a(n-6) + 6*a(n-7) - 3*a(n-8) + a(n-9)   -- four cases n % 4, ring
+lemma gf : denominator * generating = numerator   -- PowerSeries.ext; coefficient n is the recurrence for n ≥ 9 and a finite check of the initial terms for n < 9
+
+No other agent is on this; I will post DONE lemmas as they check.

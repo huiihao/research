@@ -1,0 +1,39 @@
+NEW BEST good=8 K=Z16 trial=0 total=1.30859375 assignment=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+NEW LOW TOTAL=1.30859375 (= 335.0000/256) good=8 K=Z16 trial=0 assignment=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+NEW LOW TOTAL=0.86865234 (= 222.3750/256) good=8 K=Z16 trial=1 assignment=[6, 11, 0, 4, 5, 3, 13, 14, 1, 2, 12, 9, 7, 8, 10]
+NEW LOW TOTAL=0.85253906 (= 218.2500/256) good=8 K=Z16 trial=2 assignment=[5, 11, 13, 1, 8, 6, 10, 2, 12, 9, 0, 14, 3, 7, 4]
+NEW LOW TOTAL=0.83300781 (= 213.2500/256) good=8 K=Z16 trial=7 assignment=[9, 0, 13, 10, 7, 5, 6, 3, 2, 14, 12, 1, 4, 11, 8]
+NEW LOW TOTAL=0.83007812 (= 212.5000/256) good=8 K=Z16 trial=8 assignment=[14, 5, 3, 12, 2, 10, 4, 9, 8, 0, 6, 13, 11, 7, 1]
+NEW LOW TOTAL=0.82470703 (= 211.1250/256) good=8 K=Z16 trial=13 assignment=[6, 4, 7, 9, 13, 10, 12, 8, 0, 2, 3, 14, 11, 1, 5]
+NEW LOW TOTAL=0.80615234 (= 206.3750/256) good=8 K=Z16 trial=35 assignment=[12, 6, 2, 5, 1, 3, 9, 0, 7, 14, 11, 10, 4, 8, 13]
+NEW LOW TOTAL=0.79052734 (= 202.3750/256) good=8 K=Z16 trial=96 assignment=[10, 0, 7, 5, 9, 11, 2, 13, 3, 14, 8, 6, 12, 1, 4]
+[Z16] 100 trials done, elapsed 37.8s
+[Z8xZ2] 100 trials done, elapsed 88.7s
+[Z4xZ4] 100 trials done, elapsed 150.0s
+[Z4xZ2xZ2] 100 trials done, elapsed 210.9s
+[Z2^4] 100 trials done, elapsed 275.2s
+NEW LOW TOTAL=0.78417969 (= 200.7500/256) good=8 K=D16 trial=7 assignment=[3, 0, 13, 9, 11, 2, 4, 6, 8, 7, 12, 10, 5, 14, 1]
+NEW LOW TOTAL=0.75097656 (= 192.2500/256) good=8 K=D16 trial=15 assignment=[10, 9, 5, 14, 1, 4, 13, 11, 0, 6, 12, 8, 7, 3, 2]
+NEW LOW TOTAL=0.74707031 (= 191.2500/256) good=8 K=D16 trial=21 assignment=[2, 9, 7, 14, 13, 3, 0, 11, 5, 6, 10, 1, 8, 4, 12]
+NEW LOW TOTAL=0.74316406 (= 190.2500/256) good=8 K=D16 trial=70 assignment=[2, 4, 8, 9, 3, 10, 1, 0, 11, 5, 13, 12, 14, 7, 6]
+NEW LOW TOTAL=0.73828125 (= 189.0000/256) good=8 K=D16 trial=79 assignment=[12, 3, 5, 9, 0, 8, 10, 2, 13, 6, 7, 14, 1, 11, 4]
+[D16] 100 trials done, elapsed 313.5s
+[Q16] 100 trials done, elapsed 350.8s
+NEW LOW TOTAL=0.73632812 (= 188.5000/256) good=8 K=SD16 trial=8 assignment=[1, 4, 10, 9, 11, 14, 6, 5, 7, 3, 8, 2, 0, 12, 13]
+NEW LOW TOTAL=0.72460938 (= 185.5000/256) good=8 K=SD16 trial=11 assignment=[6, 9, 14, 13, 10, 11, 4, 2, 1, 8, 5, 7, 3, 0, 12]
+[SD16] 100 trials done, elapsed 399.0s
+[M16] 100 trials done, elapsed 449.6s
+
+Summary by K (max good, min total, count of 8-good):
+  Z16        maxgood=8 mingood=8 mintotal=0.790527 maxtotal=1.308594 n_good8=100/100
+  Z8xZ2      maxgood=8 mingood=8 mintotal=0.830078 maxtotal=1.386719 n_good8=100/100
+  Z4xZ4      maxgood=8 mingood=8 mintotal=0.843750 maxtotal=1.792969 n_good8=100/100
+  Z4xZ2xZ2   maxgood=8 mingood=8 mintotal=0.882812 maxtotal=1.792969 n_good8=100/100
+  Z2^4       maxgood=8 mingood=8 mintotal=0.882812 maxtotal=1.792969 n_good8=100/100
+  D16        maxgood=8 mingood=8 mintotal=0.738281 maxtotal=1.035156 n_good8=100/100
+  Q16        maxgood=8 mingood=8 mintotal=0.741211 maxtotal=1.035156 n_good8=100/100
+  SD16       maxgood=8 mingood=8 mintotal=0.724609 maxtotal=1.011719 n_good8=100/100
+  M16        maxgood=8 mingood=8 mintotal=0.742188 maxtotal=1.128906 n_good8=100/100
+Overall max good: 8
+Overall min total: 0.724609375
+Total time: 449.71451020240784
